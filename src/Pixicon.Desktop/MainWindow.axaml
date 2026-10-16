@@ -7,12 +7,12 @@
         Title="Pixicon" Icon="/pixicon.ico" Width="1120" Height="760" MinWidth="820" MinHeight="600"
         Background="#F8FAFE" FontFamily="Inter" FontSize="14"
         WindowStartupLocation="CenterScreen" WindowDecorations="BorderOnly"
-        ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="42">
-  <Grid Margin="{Binding WindowDecorationMargin, RelativeSource={RelativeSource AncestorType=Window}}" RowDefinitions="42,*" ColumnDefinitions="276,*">
+        ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="48">
+  <Grid Margin="{Binding WindowDecorationMargin, RelativeSource={RelativeSource AncestorType=Window}}" RowDefinitions="48,*" ColumnDefinitions="276,*">
     <Grid Grid.Row="0" Grid.Column="1" ColumnDefinitions="*,Auto" Background="#F8FAFE">
       <Border Background="Transparent" chrome:WindowDecorationProperties.ElementRole="TitleBar" />
       <StackPanel Grid.Column="0" Margin="24,0,12,0" VerticalAlignment="Center" Spacing="1" IsHitTestVisible="False">
-        <TextBlock Text="Podgląd obrazu" Foreground="#263958" FontSize="14" FontWeight="SemiBold" />
+        <TextBlock Text="Podgląd obrazu" Foreground="#263958" FontSize="16" FontWeight="SemiBold" />
         <TextBlock Text="Przeciągnij plik tutaj lub wybierz go z dysku." Foreground="#71819E" FontSize="10" />
       </StackPanel>
       <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="3" Margin="0,0,7,0" VerticalAlignment="Center">
@@ -29,8 +29,8 @@
     </Grid>
 
     <Border Grid.RowSpan="2" Grid.Column="0" Background="#EEF3FA" BorderBrush="#E1E8F2" BorderThickness="0,0,1,0">
-      <Grid RowDefinitions="42,*">
-        <Border Grid.Row="0" Background="Transparent" Padding="22,8,18,0" chrome:WindowDecorationProperties.ElementRole="TitleBar">
+      <Grid RowDefinitions="48,*">
+        <Border Grid.Row="0" Background="Transparent" Padding="22,14,18,0" chrome:WindowDecorationProperties.ElementRole="TitleBar">
           <StackPanel Orientation="Horizontal" Spacing="11" VerticalAlignment="Center" IsHitTestVisible="False">
             <Border Width="33" Height="33" CornerRadius="10" Background="White" BorderBrush="#DCE5F2" BorderThickness="1" Padding="2" ClipToBounds="True">
               <Image Source="/pixicon.png" Stretch="Uniform" />
@@ -83,7 +83,7 @@
       </Grid>
     </Border>
 
-    <Grid Grid.Row="1" Grid.Column="1" RowDefinitions="*,Auto" Margin="24,0,24,16">
+    <Grid Grid.Row="1" Grid.Column="1" RowDefinitions="*,Auto" Margin="24,8,24,16">
       <Grid Grid.Row="0" Name="PreviewHost" ClipToBounds="True" SizeChanged="PreviewHost_SizeChanged">
         <Grid Name="PreviewViewport" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ClipToBounds="True">
           <Border Name="PreviewCanvas" Background="#FFFFFF" CornerRadius="12" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ClipToBounds="True" IsVisible="{Binding HasImage}">

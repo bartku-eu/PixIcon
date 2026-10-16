@@ -14,10 +14,8 @@ public sealed class MainWindowViewModel : ObservableObject
     private string _statusMessage = "Gotowy do pracy";
     private IconSizeOption _selectedSizeOption = SupportedSizes[6];
     private bool _preserveAlpha = true;
-    private string _selectedFormat = "ICO";
 
     public IReadOnlyList<IconSizeOption> Sizes => SupportedSizes;
-    public IReadOnlyList<string> Formats { get; } = ["ICO", "PNG"];
     public Bitmap? PreviewImage { get => _previewImage; private set => SetProperty(ref _previewImage, value); }
     public string? SourcePath { get => _sourcePath; private set => SetProperty(ref _sourcePath, value); }
     public string FileName { get => _fileName; private set => SetProperty(ref _fileName, value); }
@@ -26,7 +24,6 @@ public sealed class MainWindowViewModel : ObservableObject
     public IconSizeOption SelectedSizeOption { get => _selectedSizeOption; set { if (SetProperty(ref _selectedSizeOption, value)) { OnPropertyChanged(nameof(SelectedSize)); OnPropertyChanged(nameof(IsIcoAvailable)); } } }
     public int SelectedSize => SelectedSizeOption.Value;
     public bool PreserveAlpha { get => _preserveAlpha; set => SetProperty(ref _preserveAlpha, value); }
-    public string SelectedFormat { get => _selectedFormat; set => SetProperty(ref _selectedFormat, value); }
     public bool IsIcoAvailable => SelectedSize <= 256;
     public bool HasImage => PreviewImage is not null;
 

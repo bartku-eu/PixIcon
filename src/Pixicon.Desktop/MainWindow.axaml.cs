@@ -65,21 +65,21 @@ public partial class MainWindow : Window
     private static void Preview_DragOver(object? sender, DragEventArgs e) =>
         e.DragEffects = e.DataTransfer.Contains(DataFormat.File) ? DragDropEffects.Copy : DragDropEffects.None;
 
-    private void PreviewViewport_SizeChanged(object? sender, SizeChangedEventArgs e) => UpdatePreviewSize();
+    private void PreviewHost_SizeChanged(object? sender, SizeChangedEventArgs e) => UpdatePreviewSize();
 
     private void UpdatePreviewSize()
     {
-        if (_viewModel.PreviewImage is not { } image || PreviewViewport.Bounds.Width <= 0 || PreviewViewport.Bounds.Height <= 0)
+        if (_viewModel.PreviewImage is not { } image || PreviewHost.Bounds.Width <= 0 || PreviewHost.Bounds.Height <= 0)
         {
-            PreviewCanvas.Width = double.NaN;
-            PreviewCanvas.Height = double.NaN;
+            PreviewViewport.Width = double.NaN;
+            PreviewViewport.Height = double.NaN;
             return;
         }
 
-        // The preview canvas follows the source ratio, so a square image has no dotted side gutters.
+        // Resize the whole drop area to the image ratio, so square images have a square preview frame.
         var ratio = (double)image.PixelSize.Width / image.PixelSize.Height;
-        var maxWidth = Math.Max(80, PreviewViewport.Bounds.Width - 30);
-        var maxHeight = Math.Max(80, PreviewViewport.Bounds.Height - 30);
+        var maxWidth = Math.Max(80, PreviewHost.Bounds.Width - 24);
+        var maxHeight = Math.Max(80, PreviewHost.Bounds.Height - 24);
         var width = Math.Min(maxWidth, maxHeight * ratio);
         var height = width / ratio;
         if (height > maxHeight)
@@ -88,8 +88,8 @@ public partial class MainWindow : Window
             width = height * ratio;
         }
 
-        PreviewCanvas.Width = width;
-        PreviewCanvas.Height = height;
+        PreviewViewport.Width = width;
+        PreviewViewport.Height = height;
         PreviewCanvas.Background = _viewModel.PreserveAlpha ? CreateCheckerboard() : Brushes.White;
     }
 
@@ -105,8 +105,6 @@ public partial class MainWindow : Window
         return new DrawingBrush(visual) { TileMode = TileMode.Tile, DestinationRect = new RelativeRect(0, 0, 32, 32, RelativeUnit.Absolute) };
     }
 
-    private void PreviewImageControl_OnPointerPressed(object? sender, PointerPressedEventArgs e) { }
-
     private void RemoveImage_Click(object? sender, RoutedEventArgs e)
     {
         _viewModel.RemoveImage();
@@ -116,21 +114,12 @@ public partial class MainWindow : Window
     private async void SaveIcon_Click(object? sender, RoutedEventArgs e)
     {
         if (_viewModel.SourcePath is not { } source) return;
-        var format = _viewModel.SelectedFormat;
-        if (format == "ICO" && _viewModel.SelectedSize > 256)
-        {
-            format = "PNG";
-            _viewModel.SelectedFormat = "PNG";
-            _viewModel.StatusMessage = "Rozmiar powyżej 256 px wymaga formatu PNG.";
-        }
-
-        var extension = format.ToLowerInvariant();
         var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
             Title = "Zapisz ikonę",
-            SuggestedFileName = $"{Path.GetFileNameWithoutExtension(source)}-{_viewModel.SelectedSize}.{extension}",
-            DefaultExtension = extension,
-            FileTypeChoices = [new FilePickerFileType(format) { Patterns = [$"*.{extension}"] }]
+            SuggestedFileName = $"{Path.GetFileNameWithoutExtension(source)}-{_viewModel.SelectedSize}.ico",
+            DefaultExtension = "ico",
+            FileTypeChoices = [new FilePickerFileType("Ikona ICO") { Patterns = ["*.ico"] }]
         });
         if (file is null) return;
 

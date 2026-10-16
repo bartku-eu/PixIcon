@@ -25,7 +25,6 @@ public static class IconExportService
 
         if (Path.GetExtension(destinationPath).Equals(".ico", StringComparison.OrdinalIgnoreCase))
         {
-            if (size > 256) throw new InvalidOperationException("Format ICO obsługuje rozmiary do 256 × 256 px. Dla większego obrazu wybierz PNG.");
             await WriteIcoAsync(canvasBitmap, destinationPath, cancellationToken);
         }
         else
@@ -48,8 +47,8 @@ public static class IconExportService
         BinaryPrimitives.WriteUInt16LittleEndian(header.AsSpan(0, 2), 0);
         BinaryPrimitives.WriteUInt16LittleEndian(header.AsSpan(2, 2), 1);
         BinaryPrimitives.WriteUInt16LittleEndian(header.AsSpan(4, 2), 1);
-        header[6] = image.Width == 256 ? (byte)0 : (byte)image.Width;
-        header[7] = image.Height == 256 ? (byte)0 : (byte)image.Height;
+        header[6] = image.Width >= 256 ? (byte)0 : (byte)image.Width;
+        header[7] = image.Height >= 256 ? (byte)0 : (byte)image.Height;
         header[8] = 0;
         header[9] = 0;
         BinaryPrimitives.WriteUInt16LittleEndian(header.AsSpan(10, 2), 1);

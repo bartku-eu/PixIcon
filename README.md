@@ -5,11 +5,11 @@ Pixicon is a lightweight desktop image-to-icon converter built with C#, .NET 10,
 ## Features
 
 - Drag and drop an image or choose it from a file picker. A newly selected image replaces the previous one.
-- Live image preview that adapts to the image's aspect ratio; square images use a square preview with no side gutters.
-- ICO export up to 256 × 256 px and PNG export up to 1024 × 1024 px.
+- Live preview area adapts to the image's aspect ratio; square images use a square frame without side gutters.
+- ICO export from 16 × 16 px through 1024 × 1024 px.
 - Optional alpha preservation. When disabled, transparent pixels are composited onto white.
 - Resampling that preserves aspect ratio and centers non-square images on a square transparent or white canvas.
-- Custom minimize, maximize/restore, and close buttons.
+- A settings sidebar inspired by the Promptly layout, a custom Pixicon app icon, and custom minimize, maximize/restore, and close buttons.
 - Cross-platform desktop UI for Windows and Linux (Fedora and Ubuntu), x64 Intel and AMD.
 
 ## Run

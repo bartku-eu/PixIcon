@@ -9,7 +9,7 @@
         WindowStartupLocation="CenterScreen" WindowDecorations="BorderOnly"
         ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="42">
   <Grid Margin="{Binding WindowDecorationMargin, RelativeSource={RelativeSource AncestorType=Window}}" RowDefinitions="42,*" ColumnDefinitions="276,*">
-    <Grid Grid.Row="0" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto" Background="#F8FAFE">
+    <Grid Grid.Row="0" Grid.Column="1" ColumnDefinitions="*,Auto" Background="#F8FAFE">
       <Border Background="Transparent" chrome:WindowDecorationProperties.ElementRole="TitleBar" />
       <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="3" Margin="0,0,7,0" VerticalAlignment="Center">
         <Button Classes="caption minimize" Click="MinimizeWindow_Click" ToolTip.Tip="Minimalizuj" AutomationProperties.Name="Minimalizuj okno">
@@ -24,19 +24,22 @@
       </StackPanel>
     </Grid>
 
-    <Border Grid.Row="1" Grid.Column="0" Background="#EEF3FA" BorderBrush="#E1E8F2" BorderThickness="0,0,1,0">
-      <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="20,20,18,18">
-        <StackPanel Orientation="Horizontal" Spacing="11" VerticalAlignment="Center" Margin="2,0,0,20">
-          <Border Width="38" Height="38" CornerRadius="12" Background="White" BorderBrush="#DCE5F2" BorderThickness="1" Padding="3" ClipToBounds="True">
-            <Image Source="/pixicon.png" Stretch="Uniform" />
-          </Border>
-          <StackPanel Spacing="2" VerticalAlignment="Center">
-            <TextBlock Text="Pixicon" Foreground="#354A6B" FontSize="18" FontWeight="SemiBold" />
-            <TextBlock Text="KONWERTER IKON" Foreground="#8291A8" FontSize="9" FontWeight="Bold" />
+    <Border Grid.RowSpan="2" Grid.Column="0" Background="#EEF3FA" BorderBrush="#E1E8F2" BorderThickness="0,0,1,0">
+      <Grid RowDefinitions="42,*">
+        <Border Grid.Row="0" Background="Transparent" Padding="22,0,18,0" chrome:WindowDecorationProperties.ElementRole="TitleBar">
+          <StackPanel Orientation="Horizontal" Spacing="11" VerticalAlignment="Center" IsHitTestVisible="False">
+            <Border Width="33" Height="33" CornerRadius="10" Background="White" BorderBrush="#DCE5F2" BorderThickness="1" Padding="2" ClipToBounds="True">
+              <Image Source="/pixicon.png" Stretch="Uniform" />
+            </Border>
+            <StackPanel Spacing="1" VerticalAlignment="Center">
+              <TextBlock Text="Pixicon" Foreground="#354A6B" FontSize="17" FontWeight="SemiBold" />
+              <TextBlock Text="KONWERTER IKON" Foreground="#8291A8" FontSize="8" FontWeight="Bold" />
+            </StackPanel>
           </StackPanel>
-        </StackPanel>
-        <Border Grid.Row="1" Height="1" Background="#DDE5F0" Margin="0,0,0,18" />
-        <StackPanel Grid.Row="2" Spacing="6">
+        </Border>
+        <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*,Auto" Margin="20,15,18,18">
+        <Border Height="1" Background="#DDE5F0" Margin="0,0,0,18" />
+        <StackPanel Grid.Row="1" Spacing="6">
           <TextBlock Text="USTAWIENIA" Foreground="#8A99B1" FontSize="10" FontWeight="Bold" Margin="3,0,0,7" />
           <TextBlock Text="Rozmiar ikony" Foreground="#4F607A" FontSize="12" FontWeight="SemiBold" />
           <ComboBox Name="SizePicker" ItemsSource="{Binding Sizes}" SelectedItem="{Binding SelectedSizeOption}" Height="42" HorizontalAlignment="Stretch">
@@ -62,7 +65,7 @@
             <ToggleSwitch Grid.Column="1" IsChecked="{Binding PreserveAlpha}" VerticalAlignment="Center" AutomationProperties.Name="Zachowaj przezroczystość" />
           </Grid>
         </StackPanel>
-        <StackPanel Grid.Row="4" Spacing="10">
+        <StackPanel Grid.Row="3" Spacing="10">
           <Button Classes="primary" HorizontalAlignment="Stretch" Height="44" Click="SaveIcon_Click" IsEnabled="{Binding HasImage}">
             <StackPanel Orientation="Horizontal" Spacing="9" HorizontalAlignment="Center">
                   <Path Width="14" Height="14" Stroke="White" StrokeThickness="1.5" Data="M 7,1 L 7,9 M 4,6 L 7,9 L 10,6 M 2,11 L 12,11" />
@@ -72,6 +75,7 @@
           <TextBlock Text="Zapis do pliku ICO" Foreground="#8190A8" FontSize="10" TextAlignment="Center" />
           <TextBlock Text="{Binding StatusMessage}" Foreground="#8190A8" FontSize="10" TextWrapping="Wrap" MinHeight="24" Margin="2,4,2,0" />
         </StackPanel>
+        </Grid>
       </Grid>
     </Border>
 

@@ -16,7 +16,15 @@ public sealed class MainWindowViewModel : ObservableObject
     private bool _preserveAlpha = true;
 
     public IReadOnlyList<IconSizeOption> Sizes => SupportedSizes;
-    public Bitmap? PreviewImage { get => _previewImage; private set => SetProperty(ref _previewImage, value); }
+    public Bitmap? PreviewImage
+    {
+        get => _previewImage;
+        private set
+        {
+            if (SetProperty(ref _previewImage, value))
+                OnPropertyChanged(nameof(HasImage));
+        }
+    }
     public string? SourcePath { get => _sourcePath; private set => SetProperty(ref _sourcePath, value); }
     public string FileName { get => _fileName; private set => SetProperty(ref _fileName, value); }
     public string Dimensions { get => _dimensions; private set => SetProperty(ref _dimensions, value); }

@@ -1,46 +1,72 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:chrome="using:Avalonia.Controls.Chrome"
         xmlns:vm="using:Pixicon.Desktop.ViewModels"
         x:Class="Pixicon.Desktop.SettingsWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="{Binding SettingsWindowTitle}" Icon="/pixicon.ico"
         Width="440" Height="470" MinWidth="400" MinHeight="440"
         CanResize="False" WindowStartupLocation="CenterOwner"
+        WindowDecorations="BorderOnly" ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="42"
         Background="{DynamicResource AppBackground}" FontFamily="Inter" FontSize="14">
-  <Border Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1" Padding="24">
-    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="12">
-      <StackPanel Spacing="3">
-        <TextBlock Text="{Binding SettingsWindowTitle}" Foreground="{DynamicResource TextPrimary}" FontSize="21" FontWeight="SemiBold" />
-        <TextBlock Text="{Binding SettingsDescription}" Foreground="{DynamicResource TextMuted}" FontSize="12" TextWrapping="Wrap" />
-      </StackPanel>
+  <Border Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1.5" CornerRadius="18" Padding="1" ClipToBounds="True">
+    <Grid RowDefinitions="42,*">
+      <Grid Grid.Row="0" ColumnDefinitions="*,44" Background="{DynamicResource SidebarBackground}">
+        <Border Grid.Column="0" Background="Transparent" Padding="18,0,8,0" chrome:WindowDecorationProperties.ElementRole="TitleBar">
+          <TextBlock Text="{Binding SettingsWindowTitle}" Foreground="{DynamicResource TextPrimary}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </Border>
+        <Button Grid.Column="1" Classes="caption close" Click="CloseWindow_Click" ToolTip.Tip="{Binding CloseText}" AutomationProperties.Name="{Binding CloseText}">
+          <Path Width="11" Height="11" Stretch="Uniform" Stroke="{DynamicResource CaptionClose}" StrokeThickness="1.5" Data="M 1,1 L 11,11 M 11,1 L 1,11" />
+        </Button>
+      </Grid>
 
-      <StackPanel Grid.Row="1" Spacing="6">
-        <TextBlock Text="{Binding ThemeLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="12" FontWeight="SemiBold" />
-        <ComboBox ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding PendingThemeOption, Mode=TwoWay}" Height="44" HorizontalAlignment="Stretch">
-          <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
-        </ComboBox>
-      </StackPanel>
-
-      <StackPanel Grid.Row="2" Spacing="6">
-        <TextBlock Text="{Binding LanguageLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="12" FontWeight="SemiBold" />
-        <ComboBox ItemsSource="{Binding LanguageOptions}" SelectedItem="{Binding PendingLanguageOption, Mode=TwoWay}" Height="44" HorizontalAlignment="Stretch">
-          <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
-        </ComboBox>
-      </StackPanel>
-
-      <Border Grid.Row="3" Classes="card" Padding="14" VerticalAlignment="Bottom">
-        <StackPanel Spacing="5">
-          <TextBlock Text="{Binding AboutTitle}" Foreground="{DynamicResource TextMuted}" FontSize="10" FontWeight="Bold" />
-          <TextBlock Text="{Binding AppName}" Foreground="{DynamicResource TextPrimary}" FontSize="15" FontWeight="SemiBold" />
-          <TextBlock Text="{Binding CopyrightText}" Foreground="{DynamicResource TextSecondary}" FontSize="11" />
-          <TextBlock Text="{Binding BuildVersionText}" Foreground="{DynamicResource TextMuted}" FontSize="11" />
+      <Grid Grid.Row="1" Margin="22,18,22,20" RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="12">
+        <StackPanel Spacing="3">
+          <TextBlock Text="{Binding SettingsWindowTitle}" Foreground="{DynamicResource TextPrimary}" FontSize="21" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding SettingsDescription}" Foreground="{DynamicResource TextMuted}" FontSize="12" TextWrapping="Wrap" />
         </StackPanel>
-      </Border>
 
-      <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-        <Button Classes="quiet" Content="{Binding CancelText}" Click="Cancel_Click" MinWidth="96" />
-        <Button Classes="primary" Content="{Binding SettingsSaveText}" Click="Save_Click" MinWidth="112" />
-      </StackPanel>
+        <StackPanel Grid.Row="1" Spacing="6">
+          <TextBlock Text="{Binding ThemeLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="12" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding PendingThemeOption, Mode=TwoWay}" Height="44" HorizontalAlignment="Stretch">
+            <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+          </ComboBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Spacing="6">
+          <TextBlock Text="{Binding LanguageLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="12" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding LanguageOptions}" SelectedItem="{Binding PendingLanguageOption, Mode=TwoWay}" Height="44" HorizontalAlignment="Stretch">
+            <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+          </ComboBox>
+        </StackPanel>
+
+        <Border Grid.Row="3" Classes="card" Padding="14" VerticalAlignment="Bottom">
+          <Grid ColumnDefinitions="64,*" ColumnSpacing="14">
+            <Image Source="/pixicon.png" Width="60" Height="60" Stretch="Uniform" VerticalAlignment="Center" />
+            <StackPanel Grid.Column="1" Spacing="5" VerticalAlignment="Center">
+              <TextBlock Text="{Binding AboutTitle}" Foreground="{DynamicResource TextMuted}" FontSize="10" FontWeight="Bold" />
+              <TextBlock Text="{Binding AppName}" Foreground="{DynamicResource AccentPrimary}" FontSize="16" FontWeight="SemiBold" />
+              <TextBlock Text="{Binding CopyrightText}" Foreground="{DynamicResource TextSecondary}" FontSize="11" />
+              <TextBlock Text="{Binding BuildVersionText}" Foreground="{DynamicResource TextMuted}" FontSize="11" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <Grid Grid.Row="4" ColumnDefinitions="*,*" ColumnSpacing="10">
+          <Button Classes="quiet" Click="Cancel_Click" MinWidth="124">
+            <Grid ColumnDefinitions="26,*,26" VerticalAlignment="Center">
+              <Path Grid.Column="0" Width="13" Height="13" HorizontalAlignment="Center" Stroke="{DynamicResource TextSecondary}" StrokeThickness="1.6" Data="M 2,2 L 12,12 M 12,2 L 2,12" />
+              <TextBlock Grid.Column="1" Text="{Binding CancelText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Grid>
+          </Button>
+          <Button Grid.Column="1" Classes="primary" Click="Save_Click" MinWidth="124">
+            <Grid ColumnDefinitions="26,*,26" VerticalAlignment="Center">
+              <Path Grid.Column="0" Width="15" Height="15" HorizontalAlignment="Center" Stroke="{DynamicResource AccentForeground}" StrokeThickness="1.5" Data="M 2,1 L 10,1 L 13,4 L 13,13 L 1,13 L 1,1 Z M 4,1 L 4,5 L 10,5 L 10,1 M 4,9 L 10,9 L 10,13" />
+              <TextBlock Grid.Column="1" Text="{Binding SettingsSaveText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Grid>
+          </Button>
+        </Grid>
+      </Grid>
     </Grid>
   </Border>
 </Window>

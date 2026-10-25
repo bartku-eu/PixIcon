@@ -26,4 +26,12 @@ public partial class SettingsWindow : Window
 
         Close(false);
     }
+
+    private void CloseWindow_Click(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel)
+            viewModel.ResetPendingSettings();
+
+        Close(false);
+    }
 }

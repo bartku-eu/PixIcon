@@ -8,7 +8,7 @@
         Background="{DynamicResource AppBackground}" FontFamily="Inter" FontSize="14"
         WindowStartupLocation="CenterScreen" WindowDecorations="BorderOnly"
         ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="44">
-  <Border Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1">
+  <Border Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1.5" CornerRadius="20" Padding="1" ClipToBounds="True">
   <Grid Margin="{Binding WindowDecorationMargin, RelativeSource={RelativeSource AncestorType=Window}}" RowDefinitions="44,*" ColumnDefinitions="244,*">
     <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource SidebarBorder}" BorderThickness="0,0,1,0" chrome:WindowDecorationProperties.ElementRole="TitleBar" />
     <Grid Grid.Row="0" Grid.Column="1" ColumnDefinitions="*,Auto" Background="{DynamicResource AppBackground}">
@@ -27,18 +27,18 @@
     </Grid>
 
     <Border Grid.RowSpan="2" Grid.Column="0" Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource SidebarBorder}" BorderThickness="0,0,1,0">
-      <Grid RowDefinitions="52,*,Auto">
-        <Border Grid.Row="0" Background="Transparent" Padding="20,7,16,0" chrome:WindowDecorationProperties.ElementRole="TitleBar">
-          <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" IsHitTestVisible="False">
-            <Border Width="34" Height="34" CornerRadius="10" Background="{DynamicResource SurfaceBackground}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1.5" Padding="2" ClipToBounds="True">
-              <Image Source="/pixicon.png" Stretch="Uniform" />
-            </Border>
-            <StackPanel Spacing="1" VerticalAlignment="Center">
-              <TextBlock Text="{Binding AppName}" Foreground="{DynamicResource TextPrimary}" FontSize="17" FontWeight="SemiBold" />
-              <TextBlock Text="{Binding BrandTagline}" Foreground="{DynamicResource AccentPrimary}" FontSize="8" FontWeight="Bold" />
+      <Grid RowDefinitions="60,*,Auto">
+        <Grid Grid.Row="0" ColumnDefinitions="*,44" Margin="12,0,8,0">
+          <Border Grid.Column="0" Background="Transparent" Padding="4,0,4,0" chrome:WindowDecorationProperties.ElementRole="TitleBar">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" IsHitTestVisible="False">
+              <Image Source="/pixicon.png" Width="48" Height="48" Stretch="Uniform" />
+              <TextBlock Text="{Binding AppName}" Foreground="{DynamicResource AccentPrimary}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
             </StackPanel>
-          </StackPanel>
-        </Border>
+          </Border>
+          <Button Grid.Column="1" Classes="quiet settingsGear" Click="Settings_Click" ToolTip.Tip="{Binding SettingsWindowTitle}" AutomationProperties.Name="{Binding SettingsWindowTitle}" Width="42" Height="42" Padding="0" VerticalAlignment="Center">
+            <TextBlock Text="⚙" FontSize="21" Foreground="{DynamicResource AccentPrimary}" VerticalAlignment="Center" HorizontalAlignment="Center" />
+          </Button>
+        </Grid>
 
         <StackPanel Grid.Row="1" Margin="14,4,14,4" Spacing="4">
           <Border Height="1" Background="{DynamicResource SidebarBorder}" Margin="0,0,0,4" />
@@ -75,12 +75,7 @@
             </Grid>
           </Button>
           <TextBlock Text="{Binding SaveHintText}" Foreground="{DynamicResource TextMuted}" FontSize="9" TextAlignment="Center" />
-          <Grid ColumnDefinitions="*,Auto" MinHeight="42" Margin="0,4,0,0">
-            <TextBlock Text="{Binding StatusMessage}" IsVisible="{Binding HasStatusMessage}" Foreground="{DynamicResource TextMuted}" FontSize="9" TextWrapping="Wrap" VerticalAlignment="Center" Margin="2,0,4,0" />
-            <Button Grid.Column="1" Classes="quiet settingsGear" Click="Settings_Click" ToolTip.Tip="{Binding SettingsWindowTitle}" AutomationProperties.Name="{Binding SettingsWindowTitle}" Width="42" Height="42" Padding="0" VerticalAlignment="Center">
-              <TextBlock Text="⚙" FontSize="21" Foreground="{DynamicResource AccentPrimary}" VerticalAlignment="Center" HorizontalAlignment="Center" />
-            </Button>
-          </Grid>
+          <TextBlock Text="{Binding StatusMessage}" IsVisible="{Binding HasStatusMessage}" Foreground="{DynamicResource TextMuted}" FontSize="9" TextWrapping="Wrap" MinHeight="18" MaxHeight="36" VerticalAlignment="Center" Margin="2,4,2,0" />
         </StackPanel>
       </Grid>
     </Border>
@@ -88,7 +83,7 @@
     <Grid Grid.Row="1" Grid.Column="1" RowDefinitions="*,Auto" Margin="20,18,20,16">
       <Grid Grid.Row="0" Name="PreviewHost" ClipToBounds="True" SizeChanged="PreviewHost_SizeChanged">
         <Grid Name="PreviewViewport" HorizontalAlignment="Center" VerticalAlignment="Center" ClipToBounds="True">
-          <Border Name="PreviewCanvas" Background="{DynamicResource SurfaceBackground}" BorderBrush="{DynamicResource PreviewBorder}" BorderThickness="1.5" CornerRadius="14" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ClipToBounds="True" IsVisible="{Binding HasImage}">
+          <Border Name="PreviewCanvas" Background="{DynamicResource SurfaceBackground}" BorderBrush="{DynamicResource PreviewBorder}" BorderThickness="1.5" CornerRadius="18" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ClipToBounds="True" IsVisible="{Binding HasImage}">
             <Grid>
               <Image Name="PreviewImageControl" Source="{Binding PreviewImage}" Stretch="Uniform" />
               <Button Classes="imageRemove" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12" Click="RemoveImage_Click" AutomationProperties.Name="{Binding RemoveImageText}">
@@ -99,7 +94,7 @@
               </Button>
             </Grid>
           </Border>
-          <Border Name="DropOverlay" Background="{DynamicResource SurfaceAlt}" BorderBrush="{DynamicResource PreviewBorder}" BorderThickness="2" CornerRadius="14" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsVisible="{Binding !HasImage}">
+          <Border Name="DropOverlay" Background="{DynamicResource SurfaceAlt}" BorderBrush="{DynamicResource PreviewBorder}" BorderThickness="2" CornerRadius="18" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsVisible="{Binding !HasImage}">
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="9" Margin="16">
               <Border Width="56" Height="56" CornerRadius="18" Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1.5" HorizontalAlignment="Center">
                 <TextBlock Text="＋" Foreground="{DynamicResource AccentYellow}" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center" />

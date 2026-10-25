@@ -37,6 +37,28 @@
           <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed">#5335B5</SolidColorBrush>
           <SolidColorBrush x:Key="ToggleSwitchKnobFillOn">#FFFFFF</SolidColorBrush>
           <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxDropDownBackground">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush">#DDBB26</SolidColorBrush>
+          <Thickness x:Key="ComboBoxDropdownBorderThickness">1</Thickness>
+          <Thickness x:Key="ComboBoxDropdownBorderPadding">5</Thickness>
+          <CornerRadius x:Key="OverlayCornerRadius">14</CornerRadius>
+          <SolidColorBrush x:Key="ComboBoxItemBackground">Transparent</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForeground">#302544</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver">#E4DAF8</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBorderBrushPointerOver">Transparent</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundPointerOver">#302544</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected">#EEE8FC</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelected">#E6CC61</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundSelected">#7052D6</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver">#E4DAF8</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedPointerOver">#DDBB26</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPointerOver">#7052D6</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed">#E4DAF8</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBorderBrushPressed">Transparent</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundPressed">#302544</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed">#E4DAF8</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedPressed">#DDBB26</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPressed">#7052D6</SolidColorBrush>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
           <SolidColorBrush x:Key="AppBackground">#191622</SolidColorBrush>
@@ -70,6 +92,28 @@
           <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed">#8F72E8</SolidColorBrush>
           <SolidColorBrush x:Key="ToggleSwitchKnobFillOn">#211833</SolidColorBrush>
           <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver">#211833</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxDropDownBackground">#2A253A</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush">#B18E22</SolidColorBrush>
+          <Thickness x:Key="ComboBoxDropdownBorderThickness">1</Thickness>
+          <Thickness x:Key="ComboBoxDropdownBorderPadding">5</Thickness>
+          <CornerRadius x:Key="OverlayCornerRadius">14</CornerRadius>
+          <SolidColorBrush x:Key="ComboBoxItemBackground">Transparent</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForeground">#F6F2FD</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver">#463B63</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBorderBrushPointerOver">Transparent</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundPointerOver">#F6F2FD</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected">#382F50</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelected">#78652A</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundSelected">#A58AF5</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver">#463B63</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedPointerOver">#B18E22</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPointerOver">#B69FFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed">#463B63</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBorderBrushPressed">Transparent</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundPressed">#F6F2FD</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed">#463B63</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedPressed">#B18E22</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPressed">#B69FFF</SolidColorBrush>
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
     </ResourceDictionary>
@@ -142,13 +186,37 @@
       <Setter Property="CornerRadius" Value="12" />
     </Style>
     <Style Selector="ComboBox">
-      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="CornerRadius" Value="12" />
       <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
       <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
       <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtle}" />
+      <Setter Property="BorderThickness" Value="1" />
       <Setter Property="FontSize" Value="13" />
-      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="Padding" Value="13,9" />
       <Setter Property="MinHeight" Value="44" />
+    </Style>
+    <Style Selector="ComboBox:pointerover">
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentPrimary}" />
+    </Style>
+    <Style Selector="ComboBoxItem">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="Margin" Value="3,2" />
+      <Setter Property="MinHeight" Value="38" />
+      <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style Selector="ComboBoxItem:pointerover">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+    </Style>
+    <Style Selector="ComboBoxItem:selected">
+      <Setter Property="Background" Value="{DynamicResource AccentSoft}" />
+      <Setter Property="Foreground" Value="{DynamicResource AccentPrimary}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="ComboBoxItem:selected:pointerover">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
     </Style>
     <Style Selector="ToggleSwitch">
       <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />

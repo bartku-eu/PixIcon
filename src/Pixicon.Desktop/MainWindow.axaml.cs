@@ -32,6 +32,7 @@ public partial class MainWindow : Window
         {
             UpdateRoundedClips();
             UpdatePreviewSize();
+            RoundedWindowRegion.Apply(this, 20);
         };
     }
 
@@ -72,17 +73,30 @@ public partial class MainWindow : Window
 
     private void PreviewHost_SizeChanged(object? sender, SizeChangedEventArgs e) => UpdatePreviewSize();
 
+    private void MainWindowFrame_SizeChanged(object? sender, SizeChangedEventArgs e)
+    {
+        ApplyRoundedClip(MainWindowFrame, 20);
+        RoundedWindowRegion.Apply(this, 20);
+    }
+
     private void WindowContent_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(WindowContent, 19);
 
     private void PreviewImageContent_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(PreviewImageContent, 16);
 
     private void DropContentClip_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(DropContentClip, 16);
 
+    private void PreviewCanvas_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(PreviewCanvas, 18);
+
+    private void DropOverlay_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(DropOverlay, 18);
+
     private void UpdateRoundedClips()
     {
+        ApplyRoundedClip(MainWindowFrame, 20);
         ApplyRoundedClip(WindowContent, 19);
         ApplyRoundedClip(PreviewImageContent, 16);
         ApplyRoundedClip(DropContentClip, 16);
+        ApplyRoundedClip(PreviewCanvas, 18);
+        ApplyRoundedClip(DropOverlay, 18);
     }
 
     private static void ApplyRoundedClip(Control control, double radius)

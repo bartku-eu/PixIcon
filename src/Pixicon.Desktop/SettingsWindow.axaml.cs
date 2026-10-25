@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Pixicon.Desktop.Services;
 using Pixicon.Desktop.ViewModels;
 
 namespace Pixicon.Desktop;
@@ -11,20 +12,31 @@ public partial class SettingsWindow : Window
     public SettingsWindow()
     {
         InitializeComponent();
-        Opened += (_, _) => ApplyRoundedClip();
+        Opened += (_, _) =>
+        {
+            ApplyRoundedClip(SettingsWindowFrame, 18);
+            ApplyRoundedClip(SettingsContent, 17);
+            RoundedWindowRegion.Apply(this, 18);
+        };
     }
 
-    private void SettingsContent_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip();
-
-    private void ApplyRoundedClip()
+    private void SettingsWindowFrame_SizeChanged(object? sender, SizeChangedEventArgs e)
     {
-        var width = SettingsContent.Bounds.Width;
-        var height = SettingsContent.Bounds.Height;
+        ApplyRoundedClip(SettingsWindowFrame, 18);
+        RoundedWindowRegion.Apply(this, 18);
+    }
+
+    private void SettingsContent_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(SettingsContent, 17);
+
+    private static void ApplyRoundedClip(Control control, double radius)
+    {
+        var width = control.Bounds.Width;
+        var height = control.Bounds.Height;
         if (width <= 0 || height <= 0)
             return;
 
-        var radius = Math.Min(17, Math.Min(width, height) / 2);
-        SettingsContent.Clip = new RectangleGeometry(new Rect(0, 0, width, height), radius, radius);
+        var safeRadius = Math.Min(radius, Math.Min(width, height) / 2);
+        control.Clip = new RectangleGeometry(new Rect(0, 0, width, height), safeRadius, safeRadius);
     }
 
     private void Save_Click(object? sender, RoutedEventArgs e)

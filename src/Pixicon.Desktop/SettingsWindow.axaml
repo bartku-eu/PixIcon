@@ -9,7 +9,7 @@
         CanResize="False" WindowStartupLocation="CenterOwner"
         WindowDecorations="BorderOnly" ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="42"
         Background="Transparent" TransparencyLevelHint="Transparent" FontFamily="Inter" FontSize="14">
-  <Border Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1.5" CornerRadius="18" Padding="1" ClipToBounds="True">
+  <Border Name="SettingsWindowFrame" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1.5" CornerRadius="18" Padding="1" ClipToBounds="True" SizeChanged="SettingsWindowFrame_SizeChanged">
     <Grid Name="SettingsContent" RowDefinitions="42,*" ClipToBounds="True" SizeChanged="SettingsContent_SizeChanged">
       <Grid Grid.Row="0" ColumnDefinitions="*,44" Background="{DynamicResource SidebarBackground}">
         <Border Grid.Column="0" Background="Transparent" Padding="18,0,8,0" chrome:WindowDecorationProperties.ElementRole="TitleBar">

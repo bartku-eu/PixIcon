@@ -8,7 +8,7 @@
         Background="Transparent" TransparencyLevelHint="Transparent" FontFamily="Inter" FontSize="14"
         WindowStartupLocation="CenterScreen" WindowDecorations="BorderOnly"
         ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="44">
-  <Border Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1.5" CornerRadius="20" Padding="1" ClipToBounds="True">
+  <Border Name="MainWindowFrame" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1.5" CornerRadius="20" Padding="1" ClipToBounds="True" SizeChanged="MainWindowFrame_SizeChanged">
   <Grid Name="WindowContent" Margin="{Binding WindowDecorationMargin, RelativeSource={RelativeSource AncestorType=Window}}" RowDefinitions="44,*" ColumnDefinitions="244,*" ClipToBounds="True" SizeChanged="WindowContent_SizeChanged">
     <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource SidebarBorder}" BorderThickness="0,0,1,0" chrome:WindowDecorationProperties.ElementRole="TitleBar" />
     <Grid Grid.Row="0" Grid.Column="1" ColumnDefinitions="*,Auto" Background="{DynamicResource AppBackground}">
@@ -83,7 +83,7 @@
     <Grid Grid.Row="1" Grid.Column="1" RowDefinitions="*,Auto" Margin="20,18,20,16">
       <Grid Grid.Row="0" Name="PreviewHost" ClipToBounds="True" SizeChanged="PreviewHost_SizeChanged">
         <Grid Name="PreviewViewport" HorizontalAlignment="Center" VerticalAlignment="Center" ClipToBounds="True">
-          <Border Name="PreviewCanvas" Background="{DynamicResource SurfaceBackground}" BorderBrush="{DynamicResource PreviewBorder}" BorderThickness="1.5" CornerRadius="18" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ClipToBounds="True" IsVisible="{Binding HasImage}">
+          <Border Name="PreviewCanvas" Background="{DynamicResource SurfaceBackground}" BorderBrush="{DynamicResource PreviewBorder}" BorderThickness="1.5" CornerRadius="18" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ClipToBounds="True" SizeChanged="PreviewCanvas_SizeChanged" IsVisible="{Binding HasImage}">
             <Grid Name="PreviewImageContent" ClipToBounds="True" SizeChanged="PreviewImageContent_SizeChanged">
               <Image Name="PreviewImageControl" Source="{Binding PreviewImage}" Stretch="Uniform" />
               <Button Classes="imageRemove" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12" Click="RemoveImage_Click" AutomationProperties.Name="{Binding RemoveImageText}">
@@ -94,7 +94,7 @@
               </Button>
             </Grid>
           </Border>
-          <Border Name="DropOverlay" Background="{DynamicResource SurfaceAlt}" BorderBrush="{DynamicResource PreviewBorder}" BorderThickness="2" CornerRadius="18" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsVisible="{Binding !HasImage}">
+          <Border Name="DropOverlay" Background="{DynamicResource SurfaceAlt}" BorderBrush="{DynamicResource PreviewBorder}" BorderThickness="2" CornerRadius="18" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ClipToBounds="True" SizeChanged="DropOverlay_SizeChanged" IsVisible="{Binding !HasImage}">
             <Grid Name="DropContentClip" ClipToBounds="True" SizeChanged="DropContentClip_SizeChanged">
               <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="9" Margin="16">
                 <Border Width="56" Height="56" CornerRadius="18" Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1.5" HorizontalAlignment="Center">

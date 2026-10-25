@@ -28,7 +28,11 @@ public partial class MainWindow : Window
             if (args.PropertyName is nameof(MainWindowViewModel.PreviewImage) or nameof(MainWindowViewModel.HasImage) or nameof(MainWindowViewModel.PreserveAlpha))
                 Dispatcher.UIThread.Post(UpdatePreviewSize);
         };
-        Opened += (_, _) => UpdatePreviewSize();
+        Opened += (_, _) =>
+        {
+            UpdateRoundedClips();
+            UpdatePreviewSize();
+        };
     }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -67,6 +71,30 @@ public partial class MainWindow : Window
         e.DragEffects = e.DataTransfer.Contains(DataFormat.File) ? DragDropEffects.Copy : DragDropEffects.None;
 
     private void PreviewHost_SizeChanged(object? sender, SizeChangedEventArgs e) => UpdatePreviewSize();
+
+    private void WindowContent_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(WindowContent, 19);
+
+    private void PreviewImageContent_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(PreviewImageContent, 16);
+
+    private void DropContentClip_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(DropContentClip, 16);
+
+    private void UpdateRoundedClips()
+    {
+        ApplyRoundedClip(WindowContent, 19);
+        ApplyRoundedClip(PreviewImageContent, 16);
+        ApplyRoundedClip(DropContentClip, 16);
+    }
+
+    private static void ApplyRoundedClip(Control control, double radius)
+    {
+        var width = control.Bounds.Width;
+        var height = control.Bounds.Height;
+        if (width <= 0 || height <= 0)
+            return;
+
+        var safeRadius = Math.Min(radius, Math.Min(width, height) / 2);
+        control.Clip = new RectangleGeometry(new Rect(0, 0, width, height), safeRadius, safeRadius);
+    }
 
     private void UpdatePreviewSize()
     {

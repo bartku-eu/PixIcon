@@ -5,11 +5,11 @@
         x:Class="Pixicon.Desktop.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="{Binding AppName}" Icon="/pixicon.ico" Width="980" Height="640" MinWidth="720" MinHeight="520"
-        Background="{DynamicResource AppBackground}" FontFamily="Inter" FontSize="14"
+        Background="Transparent" TransparencyLevelHint="Transparent" FontFamily="Inter" FontSize="14"
         WindowStartupLocation="CenterScreen" WindowDecorations="BorderOnly"
         ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="44">
   <Border Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1.5" CornerRadius="20" Padding="1" ClipToBounds="True">
-  <Grid Margin="{Binding WindowDecorationMargin, RelativeSource={RelativeSource AncestorType=Window}}" RowDefinitions="44,*" ColumnDefinitions="244,*">
+  <Grid Name="WindowContent" Margin="{Binding WindowDecorationMargin, RelativeSource={RelativeSource AncestorType=Window}}" RowDefinitions="44,*" ColumnDefinitions="244,*" ClipToBounds="True" SizeChanged="WindowContent_SizeChanged">
     <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource SidebarBorder}" BorderThickness="0,0,1,0" chrome:WindowDecorationProperties.ElementRole="TitleBar" />
     <Grid Grid.Row="0" Grid.Column="1" ColumnDefinitions="*,Auto" Background="{DynamicResource AppBackground}">
       <Border Background="Transparent" chrome:WindowDecorationProperties.ElementRole="TitleBar" />
@@ -84,7 +84,7 @@
       <Grid Grid.Row="0" Name="PreviewHost" ClipToBounds="True" SizeChanged="PreviewHost_SizeChanged">
         <Grid Name="PreviewViewport" HorizontalAlignment="Center" VerticalAlignment="Center" ClipToBounds="True">
           <Border Name="PreviewCanvas" Background="{DynamicResource SurfaceBackground}" BorderBrush="{DynamicResource PreviewBorder}" BorderThickness="1.5" CornerRadius="18" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ClipToBounds="True" IsVisible="{Binding HasImage}">
-            <Grid>
+            <Grid Name="PreviewImageContent" ClipToBounds="True" SizeChanged="PreviewImageContent_SizeChanged">
               <Image Name="PreviewImageControl" Source="{Binding PreviewImage}" Stretch="Uniform" />
               <Button Classes="imageRemove" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12" Click="RemoveImage_Click" AutomationProperties.Name="{Binding RemoveImageText}">
                 <StackPanel Orientation="Horizontal" Spacing="7">
@@ -95,15 +95,17 @@
             </Grid>
           </Border>
           <Border Name="DropOverlay" Background="{DynamicResource SurfaceAlt}" BorderBrush="{DynamicResource PreviewBorder}" BorderThickness="2" CornerRadius="18" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsVisible="{Binding !HasImage}">
-            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="9" Margin="16">
-              <Border Width="56" Height="56" CornerRadius="18" Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1.5" HorizontalAlignment="Center">
-                <TextBlock Text="＋" Foreground="{DynamicResource AccentYellow}" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center" />
-              </Border>
-              <TextBlock Text="{Binding DropTitle}" Foreground="{DynamicResource TextPrimary}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" TextAlignment="Center" />
-              <TextBlock Text="{Binding DropHint}" Foreground="{DynamicResource TextMuted}" FontSize="12" HorizontalAlignment="Center" TextAlignment="Center" />
-              <Button Classes="quiet" Content="{Binding ChooseImageText}" Click="ChooseImage_Click" HorizontalAlignment="Center" Margin="0,2,0,0" />
-              <TextBlock Text="{Binding SupportedFormatsText}" Foreground="{DynamicResource TextMuted}" FontSize="10" HorizontalAlignment="Center" />
-            </StackPanel>
+            <Grid Name="DropContentClip" ClipToBounds="True" SizeChanged="DropContentClip_SizeChanged">
+              <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="9" Margin="16">
+                <Border Width="56" Height="56" CornerRadius="18" Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1.5" HorizontalAlignment="Center">
+                  <TextBlock Text="＋" Foreground="{DynamicResource AccentYellow}" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <TextBlock Text="{Binding DropTitle}" Foreground="{DynamicResource TextPrimary}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" TextAlignment="Center" />
+                <TextBlock Text="{Binding DropHint}" Foreground="{DynamicResource TextMuted}" FontSize="12" HorizontalAlignment="Center" TextAlignment="Center" />
+                <Button Classes="quiet" Content="{Binding ChooseImageText}" Click="ChooseImage_Click" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                <TextBlock Text="{Binding SupportedFormatsText}" Foreground="{DynamicResource TextMuted}" FontSize="10" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Grid>
           </Border>
         </Grid>
       </Grid>

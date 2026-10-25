@@ -8,11 +8,12 @@
         Background="{DynamicResource AppBackground}" FontFamily="Inter" FontSize="14"
         WindowStartupLocation="CenterScreen" WindowDecorations="BorderOnly"
         ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="44">
+  <Border Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1">
   <Grid Margin="{Binding WindowDecorationMargin, RelativeSource={RelativeSource AncestorType=Window}}" RowDefinitions="44,*" ColumnDefinitions="244,*">
     <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource SidebarBorder}" BorderThickness="0,0,1,0" chrome:WindowDecorationProperties.ElementRole="TitleBar" />
     <Grid Grid.Row="0" Grid.Column="1" ColumnDefinitions="*,Auto" Background="{DynamicResource AppBackground}">
       <Border Background="Transparent" chrome:WindowDecorationProperties.ElementRole="TitleBar" />
-      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" Margin="0,0,8,0" VerticalAlignment="Center">
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" Margin="0" VerticalAlignment="Center">
         <Button Classes="caption minimize" Click="MinimizeWindow_Click" ToolTip.Tip="{Binding MinimizeText}" AutomationProperties.Name="{Binding MinimizeText}">
           <Border Width="11" Height="2" CornerRadius="1" Background="{DynamicResource CaptionMinimize}" VerticalAlignment="Center" />
         </Button>
@@ -64,30 +65,22 @@
             </StackPanel>
             <ToggleSwitch Grid.Column="1" IsChecked="{Binding PreserveAlpha}" VerticalAlignment="Center" AutomationProperties.Name="{Binding PreserveAlphaTitle}" />
           </Grid>
-          <Border Height="1" Background="{DynamicResource SidebarBorder}" Margin="0,0,0,1" />
-          <TextBlock Text="{Binding AppearanceTitle}" Foreground="{DynamicResource TextMuted}" FontSize="10" FontWeight="Bold" Margin="2,0,0,0" />
-          <TextBlock Text="{Binding ThemeLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="SemiBold" />
-          <ComboBox ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding SelectedThemeOption, Mode=TwoWay}" Height="40" HorizontalAlignment="Stretch">
-            <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
-          </ComboBox>
-          <TextBlock Text="{Binding LanguageLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="SemiBold" />
-          <ComboBox ItemsSource="{Binding LanguageOptions}" SelectedItem="{Binding SelectedLanguageOption, Mode=TwoWay}" Height="40" HorizontalAlignment="Stretch">
-            <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
-          </ComboBox>
         </StackPanel>
 
         <StackPanel Grid.Row="2" Margin="14,0,14,10" Spacing="3">
           <Button Classes="primary" HorizontalAlignment="Stretch" Height="44" Click="SaveIcon_Click" IsEnabled="{Binding HasImage}">
-            <StackPanel Orientation="Horizontal" Spacing="9" HorizontalAlignment="Center">
-              <Path Width="15" Height="15" Stroke="{DynamicResource AccentForeground}" StrokeThickness="1.6" Data="M 7,1 L 7,9 M 4,6 L 7,9 L 10,6 M 2,11 L 12,11" />
-              <TextBlock Text="{Binding SaveButtonText}" VerticalAlignment="Center" />
-            </StackPanel>
+            <Grid ColumnDefinitions="32,*,32" VerticalAlignment="Center">
+              <Path Grid.Column="0" Width="16" Height="16" HorizontalAlignment="Center" Stroke="{DynamicResource AccentForeground}" StrokeThickness="1.7" Data="M 7,1 L 7,9 M 4,6 L 7,9 L 10,6 M 2,11 L 12,11" />
+              <TextBlock Grid.Column="1" Text="{Binding SaveButtonText}" VerticalAlignment="Center" HorizontalAlignment="Center" />
+            </Grid>
           </Button>
           <TextBlock Text="{Binding SaveHintText}" Foreground="{DynamicResource TextMuted}" FontSize="9" TextAlignment="Center" />
-          <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource TextMuted}" FontSize="9" TextWrapping="Wrap" MinHeight="20" MaxHeight="36" Margin="2,1,2,0" />
-          <Border Height="1" Background="{DynamicResource SidebarBorder}" Margin="0,1,0,2" />
-          <TextBlock Text="{Binding CopyrightText}" Foreground="{DynamicResource TextSecondary}" FontSize="9" />
-          <TextBlock Text="{Binding BuildVersionText}" Foreground="{DynamicResource TextMuted}" FontSize="9" />
+          <Grid ColumnDefinitions="*,Auto" MinHeight="42" Margin="0,4,0,0">
+            <TextBlock Text="{Binding StatusMessage}" IsVisible="{Binding HasStatusMessage}" Foreground="{DynamicResource TextMuted}" FontSize="9" TextWrapping="Wrap" VerticalAlignment="Center" Margin="2,0,4,0" />
+            <Button Grid.Column="1" Classes="quiet settingsGear" Click="Settings_Click" ToolTip.Tip="{Binding SettingsWindowTitle}" AutomationProperties.Name="{Binding SettingsWindowTitle}" Width="42" Height="42" Padding="0" VerticalAlignment="Center">
+              <TextBlock Text="⚙" FontSize="21" Foreground="{DynamicResource AccentPrimary}" VerticalAlignment="Center" HorizontalAlignment="Center" />
+            </Button>
+          </Grid>
         </StackPanel>
       </Grid>
     </Border>
@@ -125,4 +118,5 @@
       </StackPanel>
     </Grid>
   </Grid>
+  </Border>
 </Window>

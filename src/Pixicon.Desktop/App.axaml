@@ -8,11 +8,11 @@
         <ResourceDictionary x:Key="Light">
           <SolidColorBrush x:Key="AppBackground">#FBF9FF</SolidColorBrush>
           <SolidColorBrush x:Key="SidebarBackground">#F3EFFB</SolidColorBrush>
-          <SolidColorBrush x:Key="SidebarBorder">#E5DDF2</SolidColorBrush>
+          <SolidColorBrush x:Key="SidebarBorder">#E3C84F</SolidColorBrush>
           <SolidColorBrush x:Key="SurfaceBackground">#FFFFFF</SolidColorBrush>
           <SolidColorBrush x:Key="SurfaceAlt">#F7F3FC</SolidColorBrush>
-          <SolidColorBrush x:Key="BorderSubtle">#E8E0F1</SolidColorBrush>
-          <SolidColorBrush x:Key="PreviewBorder">#CFC1EF</SolidColorBrush>
+          <SolidColorBrush x:Key="BorderSubtle">#E6CC61</SolidColorBrush>
+          <SolidColorBrush x:Key="PreviewBorder">#DDBB26</SolidColorBrush>
           <SolidColorBrush x:Key="TextPrimary">#302544</SolidColorBrush>
           <SolidColorBrush x:Key="TextSecondary">#5E5275</SolidColorBrush>
           <SolidColorBrush x:Key="TextMuted">#8F84A2</SolidColorBrush>
@@ -29,15 +29,23 @@
           <SolidColorBrush x:Key="CaptionMinimize">#D5A700</SolidColorBrush>
           <SolidColorBrush x:Key="CaptionMaximize">#7658D7</SolidColorBrush>
           <SolidColorBrush x:Key="CaptionClose">#B96873</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchFillOn">#7052D6</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver">#5F42C1</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchFillOnPressed">#5335B5</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchStrokeOn">#7052D6</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchStrokeOnPointerOver">#5F42C1</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed">#5335B5</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchKnobFillOn">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver">#FFFFFF</SolidColorBrush>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
           <SolidColorBrush x:Key="AppBackground">#191622</SolidColorBrush>
           <SolidColorBrush x:Key="SidebarBackground">#211D2F</SolidColorBrush>
-          <SolidColorBrush x:Key="SidebarBorder">#373149</SolidColorBrush>
+          <SolidColorBrush x:Key="SidebarBorder">#6F5C24</SolidColorBrush>
           <SolidColorBrush x:Key="SurfaceBackground">#2A253A</SolidColorBrush>
           <SolidColorBrush x:Key="SurfaceAlt">#322C43</SolidColorBrush>
-          <SolidColorBrush x:Key="BorderSubtle">#403951</SolidColorBrush>
-          <SolidColorBrush x:Key="PreviewBorder">#66558F</SolidColorBrush>
+          <SolidColorBrush x:Key="BorderSubtle">#78652A</SolidColorBrush>
+          <SolidColorBrush x:Key="PreviewBorder">#B18E22</SolidColorBrush>
           <SolidColorBrush x:Key="TextPrimary">#F6F2FD</SolidColorBrush>
           <SolidColorBrush x:Key="TextSecondary">#D0C7E0</SolidColorBrush>
           <SolidColorBrush x:Key="TextMuted">#A69BB9</SolidColorBrush>
@@ -54,6 +62,14 @@
           <SolidColorBrush x:Key="CaptionMinimize">#FFD84D</SolidColorBrush>
           <SolidColorBrush x:Key="CaptionMaximize">#B69FFF</SolidColorBrush>
           <SolidColorBrush x:Key="CaptionClose">#FF9EAC</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchFillOn">#A58AF5</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver">#B69FFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchFillOnPressed">#8F72E8</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchStrokeOn">#A58AF5</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchStrokeOnPointerOver">#B69FFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed">#8F72E8</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchKnobFillOn">#211833</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver">#211833</SolidColorBrush>
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
     </ResourceDictionary>
@@ -75,6 +91,11 @@
     </Style>
     <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Background" Value="{DynamicResource AccentHover}" />
+    </Style>
+    <Style Selector="Button.primary:disabled">
+      <Setter Property="Background" Value="{DynamicResource AccentPrimary}" />
+      <Setter Property="Foreground" Value="{DynamicResource AccentForeground}" />
+      <Setter Property="Opacity" Value="0.5" />
     </Style>
     <Style Selector="Button.quiet">
       <Setter Property="Background" Value="Transparent" />

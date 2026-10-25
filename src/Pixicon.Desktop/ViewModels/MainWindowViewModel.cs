@@ -12,9 +12,11 @@ public sealed class MainWindowViewModel : ObservableObject
     private readonly LocalizationService _localization;
     private Bitmap? _previewImage;
     private string? _sourcePath;
-    private string _statusKey = "status.ready";
+    private string _statusKey = string.Empty;
     private object?[] _statusArguments = [];
     private IconSizeOption _selectedSizeOption;
+    private string _pendingTheme = "System";
+    private string _pendingLanguage = "en-US";
 
     public MainWindowViewModel()
     {
@@ -26,6 +28,8 @@ public sealed class MainWindowViewModel : ObservableObject
         _preferences.Language = _localization.CurrentLanguage;
         _preferences.Theme = _preferences.Theme is "Light" or "Dark" ? _preferences.Theme : "System";
         _preferences.IconSize = _selectedSizeOption.Value;
+        _pendingTheme = _preferences.Theme;
+        _pendingLanguage = _preferences.Language;
         ThemeManager.Apply(_preferences.Theme);
     }
 
@@ -52,7 +56,7 @@ public sealed class MainWindowViewModel : ObservableObject
 
     public string? SourcePath { get => _sourcePath; private set => SetProperty(ref _sourcePath, value); }
     public string FileName => SourcePath is null ? T("file.none") : Path.GetFileName(SourcePath);
-    public string StatusMessage => Format(_statusKey, _statusArguments);
+    public string StatusMessage => HasStatusMessage ? Format(_statusKey, _statusArguments) : string.Empty;
     public string AppName => "Pixicon";
     public string BrandTagline => T("app.tagline");
     public string SettingsTitle => T("settings.title");
@@ -64,6 +68,11 @@ public sealed class MainWindowViewModel : ObservableObject
     public string AppearanceTitle => T("settings.appearance");
     public string ThemeLabel => T("settings.theme");
     public string LanguageLabel => T("settings.language");
+    public string SettingsWindowTitle => T("settings.windowTitle");
+    public string SettingsDescription => T("settings.description");
+    public string SettingsSaveText => T("settings.save");
+    public string CancelText => T("settings.cancel");
+    public string AboutTitle => T("about.title");
     public string SaveButtonText => T("button.save");
     public string SaveHintText => T("button.saveHint");
     public string ChooseImageText => T("button.choose");
@@ -79,6 +88,30 @@ public sealed class MainWindowViewModel : ObservableObject
     public string ImageFileTypeName => T("picker.images");
     public string CopyrightText => Format("about.copyright", [DateTime.Now.Year]);
     public string BuildVersionText => Format("about.version", [GetVersion()]);
+    public bool HasStatusMessage => !string.IsNullOrWhiteSpace(_statusKey);
+    public ChoiceOption PendingThemeOption
+    {
+        get => ThemeOptions.FirstOrDefault(option => option.Value == _pendingTheme) ?? ThemeOptions[0];
+        set
+        {
+            if (value is null || value.Value == _pendingTheme) return;
+            _pendingTheme = value.Value;
+            OnPropertyChanged();
+        }
+    }
+
+    public ChoiceOption PendingLanguageOption
+    {
+        get => LanguageOptions.FirstOrDefault(option => option.Value == _pendingLanguage)
+            ?? LanguageOptions.FirstOrDefault()
+            ?? new ChoiceOption("en-US", "English (US)");
+        set
+        {
+            if (value is null || value.Value == _pendingLanguage) return;
+            _pendingLanguage = value.Value;
+            OnPropertyChanged();
+        }
+    }
 
     public IconSizeOption SelectedSizeOption
     {
@@ -92,31 +125,21 @@ public sealed class MainWindowViewModel : ObservableObject
         }
     }
 
-    public ChoiceOption SelectedThemeOption
+    public void ResetPendingSettings()
     {
-        get => ThemeOptions.First(option => option.Value == _preferences.Theme);
-        set
-        {
-            if (value is null || value.Value == _preferences.Theme) return;
-            _preferences.Theme = value.Value;
-            ThemeManager.Apply(_preferences.Theme);
-            PreferencesStore.Save(_preferences);
-            OnPropertyChanged();
-        }
+        _pendingTheme = _preferences.Theme;
+        _pendingLanguage = _preferences.Language;
+        OnPropertyChanged(nameof(PendingThemeOption));
+        OnPropertyChanged(nameof(PendingLanguageOption));
     }
 
-    public ChoiceOption SelectedLanguageOption
+    public void ApplySettings()
     {
-        get => LanguageOptions.FirstOrDefault(option => option.Value == _preferences.Language)
-            ?? LanguageOptions.FirstOrDefault()
-            ?? new ChoiceOption("en-US", "English (US)");
-        set
-        {
-            if (value is null || value.Value == _preferences.Language) return;
-            _preferences.Language = value.Value;
-            PreferencesStore.Save(_preferences);
-            _localization.SetLanguage(value.Value);
-        }
+        _preferences.Theme = _pendingTheme;
+        _preferences.Language = _pendingLanguage;
+        ThemeManager.Apply(_preferences.Theme);
+        _localization.SetLanguage(_preferences.Language);
+        PreferencesStore.Save(_preferences);
     }
 
     public int SelectedSize => SelectedSizeOption.Value;
@@ -173,6 +196,7 @@ public sealed class MainWindowViewModel : ObservableObject
     {
         _statusKey = key;
         _statusArguments = arguments;
+        OnPropertyChanged(nameof(HasStatusMessage));
         OnPropertyChanged(nameof(StatusMessage));
     }
 
@@ -191,9 +215,9 @@ public sealed class MainWindowViewModel : ObservableObject
     private void Localization_LanguageChanged(object? sender, EventArgs e)
     {
         OnPropertyChanged(nameof(LanguageOptions));
-        OnPropertyChanged(nameof(SelectedLanguageOption));
         OnPropertyChanged(nameof(ThemeOptions));
-        OnPropertyChanged(nameof(SelectedThemeOption));
+        OnPropertyChanged(nameof(PendingThemeOption));
+        OnPropertyChanged(nameof(PendingLanguageOption));
         OnPropertyChanged(nameof(FileName));
         OnPropertyChanged(nameof(StatusMessage));
         OnPropertyChanged(nameof(BrandTagline));
@@ -206,6 +230,11 @@ public sealed class MainWindowViewModel : ObservableObject
         OnPropertyChanged(nameof(AppearanceTitle));
         OnPropertyChanged(nameof(ThemeLabel));
         OnPropertyChanged(nameof(LanguageLabel));
+        OnPropertyChanged(nameof(SettingsWindowTitle));
+        OnPropertyChanged(nameof(SettingsDescription));
+        OnPropertyChanged(nameof(SettingsSaveText));
+        OnPropertyChanged(nameof(CancelText));
+        OnPropertyChanged(nameof(AboutTitle));
         OnPropertyChanged(nameof(SaveButtonText));
         OnPropertyChanged(nameof(SaveHintText));
         OnPropertyChanged(nameof(ChooseImageText));

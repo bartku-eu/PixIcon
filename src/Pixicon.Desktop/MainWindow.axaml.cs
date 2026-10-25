@@ -103,6 +103,13 @@ public partial class MainWindow : Window
         UpdatePreviewSize();
     }
 
+    private async void Settings_Click(object? sender, RoutedEventArgs e)
+    {
+        _viewModel.ResetPendingSettings();
+        var settingsWindow = new SettingsWindow { DataContext = _viewModel };
+        await settingsWindow.ShowDialog<bool>(this);
+    }
+
     private async void SaveIcon_Click(object? sender, RoutedEventArgs e)
     {
         if (_viewModel.SourcePath is not { } source) return;

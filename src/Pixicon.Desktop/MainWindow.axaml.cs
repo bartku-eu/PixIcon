@@ -13,10 +13,11 @@ namespace Pixicon.Desktop;
 
 public partial class MainWindow : Window
 {
-    private readonly MainWindowViewModel _viewModel = new();
+    private readonly MainWindowViewModel _viewModel;
 
     public MainWindow()
     {
+        _viewModel = new MainWindowViewModel();
         InitializeComponent();
         DataContext = _viewModel;
         DragDrop.SetAllowDrop(PreviewViewport, true);
@@ -46,11 +47,11 @@ public partial class MainWindow : Window
     {
         var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
-            Title = "Wybierz obraz",
+            Title = _viewModel.ImagePickerTitle,
             AllowMultiple = false,
             FileTypeFilter =
             [
-                new FilePickerFileType("Obrazy") { Patterns = ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.bmp", "*.gif", "*.tif", "*.tiff"] }
+                new FilePickerFileType(_viewModel.ImageFileTypeName) { Patterns = ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.bmp", "*.gif", "*.tif", "*.tiff"] }
             ]
         });
         if (files.Count > 0) await _viewModel.LoadImageAsync(files[0].TryGetLocalPath() ?? files[0].Path.LocalPath);
@@ -73,13 +74,15 @@ public partial class MainWindow : Window
         {
             PreviewViewport.Width = double.NaN;
             PreviewViewport.Height = double.NaN;
+            PreviewViewport.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch;
+            PreviewViewport.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Stretch;
             return;
         }
 
         // Resize the whole drop area to the image ratio, so square images have a square preview frame.
         var ratio = (double)image.PixelSize.Width / image.PixelSize.Height;
-        var maxWidth = Math.Max(80, PreviewHost.Bounds.Width - 24);
-        var maxHeight = Math.Max(80, PreviewHost.Bounds.Height - 24);
+        var maxWidth = Math.Max(1, PreviewHost.Bounds.Width - 40);
+        var maxHeight = Math.Max(1, PreviewHost.Bounds.Height - 40);
         var width = Math.Min(maxWidth, maxHeight * ratio);
         var height = width / ratio;
         if (height > maxHeight)
@@ -90,19 +93,8 @@ public partial class MainWindow : Window
 
         PreviewViewport.Width = width;
         PreviewViewport.Height = height;
-        PreviewCanvas.Background = _viewModel.PreserveAlpha ? CreateCheckerboard() : Brushes.White;
-    }
-
-    private static IBrush CreateCheckerboard()
-    {
-        var visual = new DrawingGroup();
-        using (var context = visual.Open())
-        {
-            context.DrawRectangle(new SolidColorBrush(Color.Parse("#F4F7FB")), null, new Rect(0, 0, 32, 32));
-            context.DrawRectangle(new SolidColorBrush(Color.Parse("#E8EDF4")), null, new Rect(0, 0, 16, 16));
-            context.DrawRectangle(new SolidColorBrush(Color.Parse("#E8EDF4")), null, new Rect(16, 16, 16, 16));
-        }
-        return new DrawingBrush(visual) { TileMode = TileMode.Tile, DestinationRect = new RelativeRect(0, 0, 32, 32, RelativeUnit.Absolute) };
+        PreviewViewport.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center;
+        PreviewViewport.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center;
     }
 
     private void RemoveImage_Click(object? sender, RoutedEventArgs e)
@@ -127,11 +119,11 @@ public partial class MainWindow : Window
         {
             var path = file.TryGetLocalPath() ?? file.Path.LocalPath;
             await IconExportService.SaveAsync(source, path, _viewModel.SelectedSize, _viewModel.PreserveAlpha);
-            _viewModel.StatusMessage = $"Zapisano: {Path.GetFileName(path)}";
+            _viewModel.SetStatus("status.saved", Path.GetFileName(path));
         }
         catch (Exception ex)
         {
-            _viewModel.StatusMessage = $"Nie udało się zapisać ikony: {ex.Message}";
+            _viewModel.SetStatus("status.saveFailed", ex.Message);
         }
     }
 

@@ -1,14 +1,29 @@
-name: Build
+name: Build and release
 
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
     branches: [main]
+  release:
+    types: [published]
+
+permissions:
+  contents: read
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    name: ${{ matrix.rid }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+          - os: ubuntu-latest
+            rid: linux-x64
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -18,3 +33,36 @@ jobs:
         run: dotnet restore Pixicon.sln
       - name: Build
         run: dotnet build Pixicon.sln --configuration Release --no-restore
+      - name: Publish
+        run: dotnet publish src/Pixicon.Desktop/Pixicon.Desktop.csproj --configuration Release --runtime ${{ matrix.rid }} --self-contained true --output artifacts/${{ matrix.rid }}
+      - name: Package Windows build
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path artifacts/win-x64/* -DestinationPath Pixicon-win-x64.zip
+      - name: Package Linux build
+        if: runner.os == 'Linux'
+        run: tar -czf Pixicon-linux-x64.tar.gz -C artifacts/linux-x64 .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pixicon-${{ matrix.rid }}
+          path: Pixicon-${{ matrix.rid }}.*
+          if-no-files-found: error
+          retention-days: 14
+
+  attach-release-assets:
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          pattern: Pixicon-*
+          merge-multiple: true
+      - name: Attach Windows and Linux packages to the GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$RELEASE_TAG" release-assets/Pixicon-win-x64.zip release-assets/Pixicon-linux-x64.tar.gz --clobber

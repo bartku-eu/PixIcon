@@ -1,84 +1,138 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Pixicon.Desktop.App"
-             RequestedThemeVariant="Light">
+             RequestedThemeVariant="Default">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="AppBackground">#FBF9FF</SolidColorBrush>
+          <SolidColorBrush x:Key="SidebarBackground">#F3EFFB</SolidColorBrush>
+          <SolidColorBrush x:Key="SidebarBorder">#E5DDF2</SolidColorBrush>
+          <SolidColorBrush x:Key="SurfaceBackground">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="SurfaceAlt">#F7F3FC</SolidColorBrush>
+          <SolidColorBrush x:Key="BorderSubtle">#E8E0F1</SolidColorBrush>
+          <SolidColorBrush x:Key="PreviewBorder">#CFC1EF</SolidColorBrush>
+          <SolidColorBrush x:Key="TextPrimary">#302544</SolidColorBrush>
+          <SolidColorBrush x:Key="TextSecondary">#5E5275</SolidColorBrush>
+          <SolidColorBrush x:Key="TextMuted">#8F84A2</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentPrimary">#7052D6</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentHover">#5F42C1</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentForeground">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentSoft">#EEE8FC</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentSoftHover">#E4DAF8</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentYellow">#E5B900</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentYellowSoft">#FFF4C2</SolidColorBrush>
+          <SolidColorBrush x:Key="Danger">#B94155</SolidColorBrush>
+          <SolidColorBrush x:Key="DangerBorder">#F0D4D9</SolidColorBrush>
+          <SolidColorBrush x:Key="DangerHover">#FFF0F2</SolidColorBrush>
+          <SolidColorBrush x:Key="CaptionMinimize">#D5A700</SolidColorBrush>
+          <SolidColorBrush x:Key="CaptionMaximize">#7658D7</SolidColorBrush>
+          <SolidColorBrush x:Key="CaptionClose">#B96873</SolidColorBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="AppBackground">#191622</SolidColorBrush>
+          <SolidColorBrush x:Key="SidebarBackground">#211D2F</SolidColorBrush>
+          <SolidColorBrush x:Key="SidebarBorder">#373149</SolidColorBrush>
+          <SolidColorBrush x:Key="SurfaceBackground">#2A253A</SolidColorBrush>
+          <SolidColorBrush x:Key="SurfaceAlt">#322C43</SolidColorBrush>
+          <SolidColorBrush x:Key="BorderSubtle">#403951</SolidColorBrush>
+          <SolidColorBrush x:Key="PreviewBorder">#66558F</SolidColorBrush>
+          <SolidColorBrush x:Key="TextPrimary">#F6F2FD</SolidColorBrush>
+          <SolidColorBrush x:Key="TextSecondary">#D0C7E0</SolidColorBrush>
+          <SolidColorBrush x:Key="TextMuted">#A69BB9</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentPrimary">#A58AF5</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentHover">#B69FFF</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentForeground">#211833</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentSoft">#382F50</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentSoftHover">#463B63</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentYellow">#FFD84D</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentYellowSoft">#4B4020</SolidColorBrush>
+          <SolidColorBrush x:Key="Danger">#FF9EAC</SolidColorBrush>
+          <SolidColorBrush x:Key="DangerBorder">#69414C</SolidColorBrush>
+          <SolidColorBrush x:Key="DangerHover">#452B34</SolidColorBrush>
+          <SolidColorBrush x:Key="CaptionMinimize">#FFD84D</SolidColorBrush>
+          <SolidColorBrush x:Key="CaptionMaximize">#B69FFF</SolidColorBrush>
+          <SolidColorBrush x:Key="CaptionClose">#FF9EAC</SolidColorBrush>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
   <Application.Styles>
     <FluentTheme />
     <Style Selector="Button">
-      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="CornerRadius" Value="9" />
       <Setter Property="Cursor" Value="Hand" />
       <Setter Property="FontSize" Value="13" />
+      <Setter Property="MinHeight" Value="44" />
     </Style>
     <Style Selector="Button.primary">
-      <Setter Property="Background" Value="#244A7B" />
-      <Setter Property="Foreground" Value="White" />
+      <Setter Property="Background" Value="{DynamicResource AccentPrimary}" />
+      <Setter Property="Foreground" Value="{DynamicResource AccentForeground}" />
       <Setter Property="BorderThickness" Value="0" />
       <Setter Property="Padding" Value="16,11" />
       <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
     <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="#1B3C68" />
+      <Setter Property="Background" Value="{DynamicResource AccentHover}" />
     </Style>
     <Style Selector="Button.quiet">
       <Setter Property="Background" Value="Transparent" />
-      <Setter Property="Foreground" Value="#647894" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
       <Setter Property="BorderThickness" Value="0" />
-      <Setter Property="Padding" Value="10,8" />
+      <Setter Property="Padding" Value="12,9" />
     </Style>
     <Style Selector="Button.quiet:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="#E3EBF7" />
-      <Setter Property="Foreground" Value="#365883" />
+      <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
     </Style>
     <Style Selector="Button.caption">
-      <Setter Property="Width" Value="40" />
-      <Setter Property="Height" Value="28" />
+      <Setter Property="Width" Value="44" />
+      <Setter Property="Height" Value="44" />
+      <Setter Property="MinHeight" Value="44" />
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="BorderThickness" Value="0" />
-      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="CornerRadius" Value="10" />
       <Setter Property="Padding" Value="0" />
       <Setter Property="HorizontalContentAlignment" Value="Center" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
     <Style Selector="Button.caption:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="#E3EBF7" />
+      <Setter Property="Background" Value="{DynamicResource AccentSoft}" />
     </Style>
-    <Style Selector="Button.caption.minimize"><Setter Property="Foreground" Value="#508E72" /></Style>
-    <Style Selector="Button.caption.minimize:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="#EDF7F2" /></Style>
-    <Style Selector="Button.caption.maximize"><Setter Property="Foreground" Value="#5085C4" /></Style>
-    <Style Selector="Button.caption.maximize:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="#EDF3FC" /></Style>
-    <Style Selector="Button.caption.close"><Setter Property="Foreground" Value="#B96873" /></Style>
-    <Style Selector="Button.caption.close:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="#FBEDEF" /></Style>
     <Style Selector="Button.imageRemove">
-      <Setter Property="Background" Value="#FFFFFF" />
-      <Setter Property="Foreground" Value="#C34F5B" />
-      <Setter Property="BorderBrush" Value="#F0D5D8" />
+      <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
+      <Setter Property="Foreground" Value="{DynamicResource Danger}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource DangerBorder}" />
       <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="CornerRadius" Value="9" />
-      <Setter Property="Padding" Value="10,7" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="12,8" />
       <Setter Property="FontSize" Value="12" />
       <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
     <Style Selector="Button.imageRemove:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="#FFF0F1" />
-      <Setter Property="Foreground" Value="#A93C49" />
+      <Setter Property="Background" Value="{DynamicResource DangerHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource Danger}" />
     </Style>
     <Style Selector="Border.card">
-      <Setter Property="Background" Value="White" />
-      <Setter Property="BorderBrush" Value="#E7EDF6" />
+      <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtle}" />
       <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="CornerRadius" Value="12" />
     </Style>
     <Style Selector="ComboBox">
-      <Setter Property="CornerRadius" Value="9" />
-      <Setter Property="Background" Value="White" />
-      <Setter Property="Foreground" Value="#344764" />
-      <Setter Property="BorderBrush" Value="#DCE5F2" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtle}" />
       <Setter Property="FontSize" Value="13" />
       <Setter Property="Padding" Value="12,8" />
+      <Setter Property="MinHeight" Value="44" />
     </Style>
     <Style Selector="ToggleSwitch">
-      <Setter Property="Foreground" Value="#566783" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
       <Setter Property="FontSize" Value="12" />
+      <Setter Property="MinHeight" Value="44" />
     </Style>
   </Application.Styles>
 </Application>

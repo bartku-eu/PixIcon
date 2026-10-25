@@ -19,6 +19,7 @@ public partial class MainWindow : Window
     {
         _viewModel = new MainWindowViewModel();
         InitializeComponent();
+        ConfigureWindowSurface();
         DataContext = _viewModel;
         DragDrop.SetAllowDrop(PreviewViewport, true);
         PreviewViewport.AddHandler(DragDrop.DragOverEvent, Preview_DragOver);
@@ -30,9 +31,8 @@ public partial class MainWindow : Window
         };
         Opened += (_, _) =>
         {
-            UpdateRoundedClips();
+            UpdateWindowShape();
             UpdatePreviewSize();
-            RoundedWindowRegion.Apply(this, 20);
         };
     }
 
@@ -45,6 +45,7 @@ public partial class MainWindow : Window
             MaximizeIcon.Data = Geometry.Parse(maximized
                 ? "M 3,1 L 11,1 L 11,9 L 3,9 Z M 1,3 L 1,11 L 9,11 L 9,9"
                 : "M 1,1 L 11,1 L 11,11 L 1,11 Z");
+            UpdateWindowShape();
         }
     }
 
@@ -73,30 +74,33 @@ public partial class MainWindow : Window
 
     private void PreviewHost_SizeChanged(object? sender, SizeChangedEventArgs e) => UpdatePreviewSize();
 
-    private void MainWindowFrame_SizeChanged(object? sender, SizeChangedEventArgs e)
+    private void Window_SizeChanged(object? sender, SizeChangedEventArgs e) => UpdateWindowShape();
+
+    private void ConfigureWindowSurface()
     {
-        ApplyRoundedClip(MainWindowFrame, 20);
-        RoundedWindowRegion.Apply(this, 20);
+        if (OperatingSystem.IsWindows())
+        {
+            TransparencyLevelHint = [WindowTransparencyLevel.None];
+            return;
+        }
+
+        Background = Brushes.Transparent;
     }
 
-    private void WindowContent_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(WindowContent, 19);
+    private void WindowContent_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(WindowContent, WindowState == WindowState.Maximized ? 0 : 19);
 
     private void PreviewImageContent_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(PreviewImageContent, 16);
 
     private void DropContentClip_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(DropContentClip, 16);
 
-    private void PreviewCanvas_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(PreviewCanvas, 18);
-
-    private void DropOverlay_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(DropOverlay, 18);
-
-    private void UpdateRoundedClips()
+    private void UpdateWindowShape()
     {
-        ApplyRoundedClip(MainWindowFrame, 20);
-        ApplyRoundedClip(WindowContent, 19);
+        var maximized = WindowState == WindowState.Maximized;
+        MainWindowFrame.CornerRadius = new CornerRadius(maximized ? 0 : 20);
+        ApplyRoundedClip(WindowContent, maximized ? 0 : 19);
         ApplyRoundedClip(PreviewImageContent, 16);
         ApplyRoundedClip(DropContentClip, 16);
-        ApplyRoundedClip(PreviewCanvas, 18);
-        ApplyRoundedClip(DropOverlay, 18);
+        RoundedWindowRegion.Apply(this, maximized ? 0 : 20);
     }
 
     private static void ApplyRoundedClip(Control control, double radius)
@@ -179,4 +183,9 @@ public partial class MainWindow : Window
     private void MinimizeWindow_Click(object? sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
     private void MaximizeWindow_Click(object? sender, RoutedEventArgs e) => WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
     private void CloseWindow_Click(object? sender, RoutedEventArgs e) => Close();
+
+    private void ResizeWest_PointerPressed(object? sender, PointerPressedEventArgs e) => BeginResizeDrag(WindowEdge.West, e);
+    private void ResizeEast_PointerPressed(object? sender, PointerPressedEventArgs e) => BeginResizeDrag(WindowEdge.East, e);
+    private void ResizeNorth_PointerPressed(object? sender, PointerPressedEventArgs e) => BeginResizeDrag(WindowEdge.North, e);
+    private void ResizeSouth_PointerPressed(object? sender, PointerPressedEventArgs e) => BeginResizeDrag(WindowEdge.South, e);
 }

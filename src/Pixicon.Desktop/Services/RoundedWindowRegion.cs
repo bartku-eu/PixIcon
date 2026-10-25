@@ -4,9 +4,7 @@ using Avalonia.Controls;
 namespace Pixicon.Desktop.Services;
 
 /// <summary>
-/// Clips the native Windows window shape as well as the Avalonia visual tree.
-/// Avalonia's transparent per-pixel window surface is otherwise still hosted
-/// by a rectangular HWND, which can leave a square edge/shadow around the UI.
+/// Clips the native Windows window shape to match the rounded Avalonia frame.
 /// </summary>
 internal static class RoundedWindowRegion
 {

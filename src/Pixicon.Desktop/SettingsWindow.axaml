@@ -7,9 +7,9 @@
         Title="{Binding SettingsWindowTitle}" Icon="/pixicon.ico"
         Width="440" Height="470" MinWidth="400" MinHeight="440"
         CanResize="False" WindowStartupLocation="CenterOwner"
-        WindowDecorations="BorderOnly" ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="42"
-        Background="Transparent" TransparencyLevelHint="Transparent" FontFamily="Inter" FontSize="14">
-  <Border Name="SettingsWindowFrame" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1.5" CornerRadius="18" Padding="1" ClipToBounds="True" SizeChanged="SettingsWindowFrame_SizeChanged">
+        WindowDecorations="None" ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="42"
+        Background="{DynamicResource AppBackground}" TransparencyLevelHint="Transparent" FontFamily="Inter" FontSize="14">
+  <Border Name="SettingsWindowFrame" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1.5" CornerRadius="18" Padding="1" ClipToBounds="True">
     <Grid Name="SettingsContent" RowDefinitions="42,*" ClipToBounds="True" SizeChanged="SettingsContent_SizeChanged">
       <Grid Grid.Row="0" ColumnDefinitions="*,44" Background="{DynamicResource SidebarBackground}">
         <Border Grid.Column="0" Background="Transparent" Padding="18,0,8,0" chrome:WindowDecorationProperties.ElementRole="TitleBar">
@@ -52,20 +52,20 @@
           </Grid>
         </Border>
 
-        <Grid Grid.Row="4" ColumnDefinitions="*,*" ColumnSpacing="10">
-          <Button Classes="quiet" Click="Cancel_Click" MinWidth="124">
-            <Grid ColumnDefinitions="26,*,26" VerticalAlignment="Center">
-              <Path Grid.Column="0" Width="13" Height="13" HorizontalAlignment="Center" Stroke="{DynamicResource TextSecondary}" StrokeThickness="1.6" Data="M 2,2 L 12,12 M 12,2 L 2,12" />
-              <TextBlock Grid.Column="1" Text="{Binding CancelText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-            </Grid>
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+          <Button Classes="quiet" Click="Cancel_Click" Width="124">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="9">
+              <Path Width="13" Height="13" Stroke="{DynamicResource TextSecondary}" StrokeThickness="1.6" Data="M 2,2 L 12,12 M 12,2 L 2,12" />
+              <TextBlock Text="{Binding CancelText}" VerticalAlignment="Center" />
+            </StackPanel>
           </Button>
-          <Button Grid.Column="1" Classes="primary" Click="Save_Click" MinWidth="124">
-            <Grid ColumnDefinitions="26,*,26" VerticalAlignment="Center">
-              <Path Grid.Column="0" Width="15" Height="15" HorizontalAlignment="Center" Stroke="{DynamicResource AccentForeground}" StrokeThickness="1.5" Data="M 2,1 L 10,1 L 13,4 L 13,13 L 1,13 L 1,1 Z M 4,1 L 4,5 L 10,5 L 10,1 M 4,9 L 10,9 L 10,13" />
-              <TextBlock Grid.Column="1" Text="{Binding SettingsSaveText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-            </Grid>
+          <Button Classes="primary" Click="Save_Click" Width="124">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="9">
+              <Path Width="15" Height="15" Stroke="{DynamicResource AccentForeground}" StrokeThickness="1.5" Data="M 2,1 L 10,1 L 13,4 L 13,13 L 1,13 L 1,1 Z M 4,1 L 4,5 L 10,5 L 10,1 M 4,9 L 10,9 L 10,13" />
+              <TextBlock Text="{Binding SettingsSaveText}" VerticalAlignment="Center" />
+            </StackPanel>
           </Button>
-        </Grid>
+        </StackPanel>
       </Grid>
     </Grid>
   </Border>

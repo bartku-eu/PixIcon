@@ -12,18 +12,23 @@ public partial class SettingsWindow : Window
     public SettingsWindow()
     {
         InitializeComponent();
+        ConfigureWindowSurface();
         Opened += (_, _) =>
         {
-            ApplyRoundedClip(SettingsWindowFrame, 18);
             ApplyRoundedClip(SettingsContent, 17);
             RoundedWindowRegion.Apply(this, 18);
         };
     }
 
-    private void SettingsWindowFrame_SizeChanged(object? sender, SizeChangedEventArgs e)
+    private void ConfigureWindowSurface()
     {
-        ApplyRoundedClip(SettingsWindowFrame, 18);
-        RoundedWindowRegion.Apply(this, 18);
+        if (OperatingSystem.IsWindows())
+        {
+            TransparencyLevelHint = [WindowTransparencyLevel.None];
+            return;
+        }
+
+        Background = Brushes.Transparent;
     }
 
     private void SettingsContent_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(SettingsContent, 17);

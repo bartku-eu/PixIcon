@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.Threading;
 using Pixicon.Desktop.Services;
 using Pixicon.Desktop.ViewModels;
 
@@ -18,6 +19,24 @@ public partial class SettingsWindow : Window
             ApplyRoundedClip(SettingsContent, 17);
             RoundedWindowRegion.Apply(this, 18);
         };
+        ScalingChanged += (_, _) => QueueWindowShapeRefresh();
+        PositionChanged += (_, _) => QueueWindowShapeRefresh();
+    }
+
+    private bool _shapeRefreshQueued;
+
+    private void QueueWindowShapeRefresh()
+    {
+        if (_shapeRefreshQueued)
+            return;
+
+        _shapeRefreshQueued = true;
+        Dispatcher.UIThread.Post(() =>
+        {
+            _shapeRefreshQueued = false;
+            ApplyRoundedClip(SettingsContent, 17);
+            RoundedWindowRegion.Apply(this, 18);
+        }, DispatcherPriority.Loaded);
     }
 
     private void ConfigureWindowSurface()

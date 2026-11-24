@@ -6,114 +6,122 @@
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
-          <SolidColorBrush x:Key="AppBackground">#FBF9FF</SolidColorBrush>
-          <SolidColorBrush x:Key="SidebarBackground">#F3EFFB</SolidColorBrush>
-          <SolidColorBrush x:Key="SidebarBorder">#E3C84F</SolidColorBrush>
-          <SolidColorBrush x:Key="SurfaceBackground">#FFFFFF</SolidColorBrush>
-          <SolidColorBrush x:Key="SurfaceAlt">#F7F3FC</SolidColorBrush>
-          <SolidColorBrush x:Key="BorderSubtle">#E6CC61</SolidColorBrush>
-          <SolidColorBrush x:Key="PreviewBorder">#DDBB26</SolidColorBrush>
-          <SolidColorBrush x:Key="TextPrimary">#302544</SolidColorBrush>
-          <SolidColorBrush x:Key="TextSecondary">#5E5275</SolidColorBrush>
-          <SolidColorBrush x:Key="TextMuted">#8F84A2</SolidColorBrush>
-          <SolidColorBrush x:Key="AccentPrimary">#7052D6</SolidColorBrush>
-          <SolidColorBrush x:Key="AccentHover">#5F42C1</SolidColorBrush>
-          <SolidColorBrush x:Key="AccentForeground">#FFFFFF</SolidColorBrush>
-          <SolidColorBrush x:Key="AccentSoft">#EEE8FC</SolidColorBrush>
-          <SolidColorBrush x:Key="AccentSoftHover">#E4DAF8</SolidColorBrush>
-          <SolidColorBrush x:Key="AccentYellow">#E5B900</SolidColorBrush>
-          <SolidColorBrush x:Key="AccentYellowSoft">#FFF4C2</SolidColorBrush>
+          <SolidColorBrush x:Key="AppBackground">#FDFBF3</SolidColorBrush>
+          <SolidColorBrush x:Key="SidebarBackground">#F8F4E6</SolidColorBrush>
+          <SolidColorBrush x:Key="SidebarBorder">#EEE2BE</SolidColorBrush>
+          <SolidColorBrush x:Key="SurfaceBackground">#FFFEF8</SolidColorBrush>
+          <SolidColorBrush x:Key="SurfaceAlt">#FBF7EA</SolidColorBrush>
+          <SolidColorBrush x:Key="BorderSubtle">#EADCB4</SolidColorBrush>
+          <SolidColorBrush x:Key="PreviewBorder">#E2CB83</SolidColorBrush>
+          <SolidColorBrush x:Key="WindowBorder">#E8D69A</SolidColorBrush>
+          <SolidColorBrush x:Key="TextPrimary">#2F2542</SolidColorBrush>
+          <SolidColorBrush x:Key="TextSecondary">#5D5375</SolidColorBrush>
+          <SolidColorBrush x:Key="TextMuted">#8D839F</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentPrimary">#6D4FD0</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentHover">#5C3FBC</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentSoft">#F0EAFC</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentSoftHover">#E4DBF8</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentYellow">#DDB733</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentYellowSoft">#FCF3D2</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentIcon">#6D4FD0</SolidColorBrush>
+          <SolidColorBrush x:Key="PrimaryBackground">#6D4FD0</SolidColorBrush>
+          <SolidColorBrush x:Key="PrimaryHover">#5C3FBC</SolidColorBrush>
+          <SolidColorBrush x:Key="PrimaryForeground">#FFFFFF</SolidColorBrush>
           <SolidColorBrush x:Key="Danger">#B94155</SolidColorBrush>
           <SolidColorBrush x:Key="DangerBorder">#F0D4D9</SolidColorBrush>
           <SolidColorBrush x:Key="DangerHover">#FFF0F2</SolidColorBrush>
-          <SolidColorBrush x:Key="CaptionMinimize">#D5A700</SolidColorBrush>
-          <SolidColorBrush x:Key="CaptionMaximize">#7658D7</SolidColorBrush>
+          <SolidColorBrush x:Key="CaptionMinimize">#6D4FD0</SolidColorBrush>
+          <SolidColorBrush x:Key="CaptionMaximize">#6D4FD0</SolidColorBrush>
           <SolidColorBrush x:Key="CaptionClose">#B96873</SolidColorBrush>
-          <SolidColorBrush x:Key="ToggleSwitchFillOn">#7052D6</SolidColorBrush>
-          <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver">#5F42C1</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchFillOn">#6D4FD0</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver">#5C3FBC</SolidColorBrush>
           <SolidColorBrush x:Key="ToggleSwitchFillOnPressed">#5335B5</SolidColorBrush>
-          <SolidColorBrush x:Key="ToggleSwitchStrokeOn">#7052D6</SolidColorBrush>
-          <SolidColorBrush x:Key="ToggleSwitchStrokeOnPointerOver">#5F42C1</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchStrokeOn">#6D4FD0</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchStrokeOnPointerOver">#5C3FBC</SolidColorBrush>
           <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed">#5335B5</SolidColorBrush>
           <SolidColorBrush x:Key="ToggleSwitchKnobFillOn">#FFFFFF</SolidColorBrush>
           <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver">#FFFFFF</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxDropDownBackground">#FFFFFF</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush">#DDBB26</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxDropDownBackground">#FFFEF8</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush">#EADCB4</SolidColorBrush>
           <Thickness x:Key="ComboBoxDropdownBorderThickness">1</Thickness>
           <Thickness x:Key="ComboBoxDropdownBorderPadding">5</Thickness>
           <CornerRadius x:Key="OverlayCornerRadius">14</CornerRadius>
           <SolidColorBrush x:Key="ComboBoxItemBackground">Transparent</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemForeground">#302544</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver">#E4DAF8</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForeground">#2F2542</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver">#E4DBF8</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxItemBorderBrushPointerOver">Transparent</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemForegroundPointerOver">#302544</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected">#EEE8FC</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelected">#E6CC61</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemForegroundSelected">#7052D6</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver">#E4DAF8</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedPointerOver">#DDBB26</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPointerOver">#7052D6</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed">#E4DAF8</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundPointerOver">#2F2542</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected">#F0EAFC</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelected">#EADCB4</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundSelected">#6D4FD0</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver">#E4DBF8</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedPointerOver">#E2CB83</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPointerOver">#6D4FD0</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed">#E4DBF8</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxItemBorderBrushPressed">Transparent</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemForegroundPressed">#302544</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed">#E4DAF8</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedPressed">#DDBB26</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPressed">#7052D6</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundPressed">#2F2542</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed">#E4DBF8</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedPressed">#E2CB83</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPressed">#6D4FD0</SolidColorBrush>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
-          <SolidColorBrush x:Key="AppBackground">#191622</SolidColorBrush>
-          <SolidColorBrush x:Key="SidebarBackground">#211D2F</SolidColorBrush>
-          <SolidColorBrush x:Key="SidebarBorder">#6F5C24</SolidColorBrush>
-          <SolidColorBrush x:Key="SurfaceBackground">#2A253A</SolidColorBrush>
-          <SolidColorBrush x:Key="SurfaceAlt">#322C43</SolidColorBrush>
-          <SolidColorBrush x:Key="BorderSubtle">#78652A</SolidColorBrush>
-          <SolidColorBrush x:Key="PreviewBorder">#B18E22</SolidColorBrush>
-          <SolidColorBrush x:Key="TextPrimary">#F6F2FD</SolidColorBrush>
-          <SolidColorBrush x:Key="TextSecondary">#D0C7E0</SolidColorBrush>
-          <SolidColorBrush x:Key="TextMuted">#A69BB9</SolidColorBrush>
-          <SolidColorBrush x:Key="AccentPrimary">#A58AF5</SolidColorBrush>
-          <SolidColorBrush x:Key="AccentHover">#B69FFF</SolidColorBrush>
-          <SolidColorBrush x:Key="AccentForeground">#211833</SolidColorBrush>
-          <SolidColorBrush x:Key="AccentSoft">#382F50</SolidColorBrush>
-          <SolidColorBrush x:Key="AccentSoftHover">#463B63</SolidColorBrush>
-          <SolidColorBrush x:Key="AccentYellow">#FFD84D</SolidColorBrush>
-          <SolidColorBrush x:Key="AccentYellowSoft">#4B4020</SolidColorBrush>
+          <SolidColorBrush x:Key="AppBackground">#231A3B</SolidColorBrush>
+          <SolidColorBrush x:Key="SidebarBackground">#2B2148</SolidColorBrush>
+          <SolidColorBrush x:Key="SidebarBorder">#5C4D2D</SolidColorBrush>
+          <SolidColorBrush x:Key="SurfaceBackground">#322755</SolidColorBrush>
+          <SolidColorBrush x:Key="SurfaceAlt">#3A2F5C</SolidColorBrush>
+          <SolidColorBrush x:Key="BorderSubtle">#685730</SolidColorBrush>
+          <SolidColorBrush x:Key="PreviewBorder">#C9A83E</SolidColorBrush>
+          <SolidColorBrush x:Key="WindowBorder">#FFD24D</SolidColorBrush>
+          <SolidColorBrush x:Key="TextPrimary">#F7F3FF</SolidColorBrush>
+          <SolidColorBrush x:Key="TextSecondary">#D7CDED</SolidColorBrush>
+          <SolidColorBrush x:Key="TextMuted">#A79BBC</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentPrimary">#BCA8FF</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentHover">#CCBBFF</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentSoft">#3D3162</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentSoftHover">#493C73</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentYellow">#FFD24D</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentYellowSoft">#4A3F20</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentIcon">#FFD24D</SolidColorBrush>
+          <SolidColorBrush x:Key="PrimaryBackground">#FFD24D</SolidColorBrush>
+          <SolidColorBrush x:Key="PrimaryHover">#FFDF7A</SolidColorBrush>
+          <SolidColorBrush x:Key="PrimaryForeground">#241A3D</SolidColorBrush>
           <SolidColorBrush x:Key="Danger">#FF9EAC</SolidColorBrush>
           <SolidColorBrush x:Key="DangerBorder">#69414C</SolidColorBrush>
           <SolidColorBrush x:Key="DangerHover">#452B34</SolidColorBrush>
-          <SolidColorBrush x:Key="CaptionMinimize">#FFD84D</SolidColorBrush>
-          <SolidColorBrush x:Key="CaptionMaximize">#B69FFF</SolidColorBrush>
+          <SolidColorBrush x:Key="CaptionMinimize">#FFD24D</SolidColorBrush>
+          <SolidColorBrush x:Key="CaptionMaximize">#FFD24D</SolidColorBrush>
           <SolidColorBrush x:Key="CaptionClose">#FF9EAC</SolidColorBrush>
-          <SolidColorBrush x:Key="ToggleSwitchFillOn">#A58AF5</SolidColorBrush>
-          <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver">#B69FFF</SolidColorBrush>
-          <SolidColorBrush x:Key="ToggleSwitchFillOnPressed">#8F72E8</SolidColorBrush>
-          <SolidColorBrush x:Key="ToggleSwitchStrokeOn">#A58AF5</SolidColorBrush>
-          <SolidColorBrush x:Key="ToggleSwitchStrokeOnPointerOver">#B69FFF</SolidColorBrush>
-          <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed">#8F72E8</SolidColorBrush>
-          <SolidColorBrush x:Key="ToggleSwitchKnobFillOn">#211833</SolidColorBrush>
-          <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver">#211833</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxDropDownBackground">#2A253A</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush">#B18E22</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchFillOn">#FFD24D</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver">#FFDF7A</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchFillOnPressed">#EFC23C</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchStrokeOn">#FFD24D</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchStrokeOnPointerOver">#FFDF7A</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed">#EFC23C</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchKnobFillOn">#241A3D</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver">#241A3D</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxDropDownBackground">#322755</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush">#685730</SolidColorBrush>
           <Thickness x:Key="ComboBoxDropdownBorderThickness">1</Thickness>
           <Thickness x:Key="ComboBoxDropdownBorderPadding">5</Thickness>
           <CornerRadius x:Key="OverlayCornerRadius">14</CornerRadius>
           <SolidColorBrush x:Key="ComboBoxItemBackground">Transparent</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemForeground">#F6F2FD</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver">#463B63</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForeground">#F7F3FF</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver">#493C73</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxItemBorderBrushPointerOver">Transparent</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemForegroundPointerOver">#F6F2FD</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected">#382F50</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelected">#78652A</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemForegroundSelected">#A58AF5</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver">#463B63</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedPointerOver">#B18E22</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPointerOver">#B69FFF</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed">#463B63</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundPointerOver">#F7F3FF</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected">#3D3162</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelected">#685730</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundSelected">#FFD24D</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver">#493C73</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedPointerOver">#7B6838</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPointerOver">#FFD24D</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed">#493C73</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxItemBorderBrushPressed">Transparent</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemForegroundPressed">#F6F2FD</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed">#463B63</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedPressed">#B18E22</SolidColorBrush>
-          <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPressed">#B69FFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundPressed">#F7F3FF</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed">#493C73</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedPressed">#7B6838</SolidColorBrush>
+          <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPressed">#FFD24D</SolidColorBrush>
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
     </ResourceDictionary>
@@ -127,18 +135,18 @@
       <Setter Property="MinHeight" Value="44" />
     </Style>
     <Style Selector="Button.primary">
-      <Setter Property="Background" Value="{DynamicResource AccentPrimary}" />
-      <Setter Property="Foreground" Value="{DynamicResource AccentForeground}" />
+      <Setter Property="Background" Value="{DynamicResource PrimaryBackground}" />
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryForeground}" />
       <Setter Property="BorderThickness" Value="0" />
       <Setter Property="Padding" Value="16,11" />
       <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
     <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource AccentHover}" />
+      <Setter Property="Background" Value="{DynamicResource PrimaryHover}" />
     </Style>
     <Style Selector="Button.primary:disabled">
-      <Setter Property="Background" Value="{DynamicResource AccentPrimary}" />
-      <Setter Property="Foreground" Value="{DynamicResource AccentForeground}" />
+      <Setter Property="Background" Value="{DynamicResource PrimaryBackground}" />
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryForeground}" />
       <Setter Property="Opacity" Value="0.5" />
     </Style>
     <Style Selector="Button.quiet">

@@ -9,7 +9,7 @@
         CanResize="False" WindowStartupLocation="CenterOwner"
         WindowDecorations="None" ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="42"
         Background="{DynamicResource AppBackground}" TransparencyLevelHint="Transparent" FontFamily="Inter" FontSize="14">
-  <Border Name="SettingsWindowFrame" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource AccentYellow}" BorderThickness="1.5" CornerRadius="18" Padding="1" ClipToBounds="True">
+  <Border Name="SettingsWindowFrame" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource WindowBorder}" BorderThickness="1" CornerRadius="18" Padding="1" ClipToBounds="True">
     <Grid Name="SettingsContent" RowDefinitions="42,*" ClipToBounds="True" SizeChanged="SettingsContent_SizeChanged">
       <Grid Grid.Row="0" ColumnDefinitions="*,44" Background="{DynamicResource SidebarBackground}">
         <Border Grid.Column="0" Background="Transparent" Padding="18,0,8,0" chrome:WindowDecorationProperties.ElementRole="TitleBar">
@@ -61,7 +61,7 @@
           </Button>
           <Button Classes="primary" Click="Save_Click" Width="124">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="9">
-              <Path Width="15" Height="15" Stroke="{DynamicResource AccentForeground}" StrokeThickness="1.5" Data="M 2,1 L 10,1 L 13,4 L 13,13 L 1,13 L 1,1 Z M 4,1 L 4,5 L 10,5 L 10,1 M 4,9 L 10,9 L 10,13" />
+              <Path Width="15" Height="15" Stroke="{DynamicResource PrimaryForeground}" StrokeThickness="1.5" Data="M 2,1 L 10,1 L 13,4 L 13,13 L 1,13 L 1,1 Z M 4,1 L 4,5 L 10,5 L 10,1 M 4,9 L 10,9 L 10,13" />
               <TextBlock Text="{Binding SettingsSaveText}" VerticalAlignment="Center" />
             </StackPanel>
           </Button>

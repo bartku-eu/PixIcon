@@ -1,6 +1,13 @@
 # Pixicon
 
-Pixicon is a lightweight desktop image-to-icon converter built with C#, .NET 10, and Avalonia UI. Its interface follows the soft blue-gray surfaces, navy typography, rounded controls, and custom colored window buttons used by Promptly.
+Pixicon is a lightweight desktop image-to-icon converter built with C#, .NET 10, and Avalonia UI. The interface pairs a violet primary accent with warm yellow surfaces: a barely tinted background and purple controls in the light theme, and a deep violet workspace with yellow accents and a yellow window frame in the dark theme. Rounded corners and the custom minimize, maximize, and close buttons are drawn in-app.
+
+## Screenshots
+
+| Light | Dark |
+|:---:|:---:|
+| <img src="docs/screenshots/main-light.png" width="470" alt="Pixicon main window in the light theme"> | <img src="docs/screenshots/main-dark.png" width="470" alt="Pixicon main window in the dark theme"> |
+| <img src="docs/screenshots/settings-light.png" width="470" alt="Pixicon settings window in the light theme"> | <img src="docs/screenshots/settings-dark.png" width="470" alt="Pixicon settings window in the dark theme"> |
 
 ## Features
 

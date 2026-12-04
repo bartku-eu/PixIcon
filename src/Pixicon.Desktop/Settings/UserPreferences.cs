@@ -6,7 +6,13 @@ public sealed class UserPreferences
 {
     public string Theme { get; set; } = "System";
     public string Language { get; set; } = "en-US";
+
+    // Kept for settings written by Pixicon 1.0.x; migrated into IconSizes on startup.
     public int IconSize { get; set; } = 256;
+    public List<int>? IconSizes { get; set; }
+
+    public bool ExportIco { get; set; } = true;
+    public bool ExportPng { get; set; } = true;
     public bool PreserveAlpha { get; set; } = true;
 }
 

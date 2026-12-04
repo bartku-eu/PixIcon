@@ -30,6 +30,7 @@
           <SolidColorBrush x:Key="Danger">#B94155</SolidColorBrush>
           <SolidColorBrush x:Key="DangerBorder">#F0D4D9</SolidColorBrush>
           <SolidColorBrush x:Key="DangerHover">#FFF0F2</SolidColorBrush>
+          <SolidColorBrush x:Key="Success">#3F8F5F</SolidColorBrush>
           <SolidColorBrush x:Key="CaptionMinimize">#6D4FD0</SolidColorBrush>
           <SolidColorBrush x:Key="CaptionMaximize">#6D4FD0</SolidColorBrush>
           <SolidColorBrush x:Key="CaptionClose">#B96873</SolidColorBrush>
@@ -41,6 +42,15 @@
           <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed">#5335B5</SolidColorBrush>
           <SolidColorBrush x:Key="ToggleSwitchKnobFillOn">#FFFFFF</SolidColorBrush>
           <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonBackgroundChecked">#6D4FD0</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver">#5C3FBC</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPressed">#5335B5</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonForegroundChecked">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked">#6D4FD0</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver">#5C3FBC</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed">#5335B5</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxDropDownBackground">#FFFEF8</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush">#EADCB4</SolidColorBrush>
           <Thickness x:Key="ComboBoxDropdownBorderThickness">1</Thickness>
@@ -63,6 +73,19 @@
           <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed">#E4DBF8</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedPressed">#E2CB83</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPressed">#6D4FD0</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked">#6D4FD0</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver">#5C3FBC</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed">#5335B5</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeChecked">#6D4FD0</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver">#5C3FBC</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPressed">#5335B5</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUnchecked">Transparent</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUnchecked">#8D839F</SolidColorBrush>
+          <SolidColorBrush x:Key="ProgressBarForeground">#6D4FD0</SolidColorBrush>
+          <SolidColorBrush x:Key="ProgressBarBackground">#F0EAFC</SolidColorBrush>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
           <SolidColorBrush x:Key="AppBackground">#231A3B</SolidColorBrush>
@@ -89,6 +112,7 @@
           <SolidColorBrush x:Key="Danger">#FF9EAC</SolidColorBrush>
           <SolidColorBrush x:Key="DangerBorder">#69414C</SolidColorBrush>
           <SolidColorBrush x:Key="DangerHover">#452B34</SolidColorBrush>
+          <SolidColorBrush x:Key="Success">#7CD99A</SolidColorBrush>
           <SolidColorBrush x:Key="CaptionMinimize">#FFD24D</SolidColorBrush>
           <SolidColorBrush x:Key="CaptionMaximize">#FFD24D</SolidColorBrush>
           <SolidColorBrush x:Key="CaptionClose">#FF9EAC</SolidColorBrush>
@@ -100,6 +124,15 @@
           <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed">#EFC23C</SolidColorBrush>
           <SolidColorBrush x:Key="ToggleSwitchKnobFillOn">#241A3D</SolidColorBrush>
           <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver">#241A3D</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonBackgroundChecked">#FFD24D</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver">#FFDF7A</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPressed">#EFC23C</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonForegroundChecked">#241A3D</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver">#241A3D</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed">#241A3D</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked">#FFD24D</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver">#FFDF7A</SolidColorBrush>
+          <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed">#EFC23C</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxDropDownBackground">#322755</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush">#685730</SolidColorBrush>
           <Thickness x:Key="ComboBoxDropdownBorderThickness">1</Thickness>
@@ -122,6 +155,19 @@
           <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed">#493C73</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxItemBorderBrushSelectedPressed">#7B6838</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPressed">#FFD24D</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked">#FFD24D</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver">#FFDF7A</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed">#EFC23C</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeChecked">#FFD24D</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver">#FFDF7A</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPressed">#EFC23C</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked">#241A3D</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver">#241A3D</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed">#241A3D</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUnchecked">Transparent</SolidColorBrush>
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUnchecked">#A79BBC</SolidColorBrush>
+          <SolidColorBrush x:Key="ProgressBarForeground">#FFD24D</SolidColorBrush>
+          <SolidColorBrush x:Key="ProgressBarBackground">#3D3162</SolidColorBrush>
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
     </ResourceDictionary>
@@ -230,6 +276,84 @@
       <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
       <Setter Property="FontSize" Value="12" />
       <Setter Property="MinHeight" Value="44" />
+    </Style>
+    <Style Selector="ToggleButton.sizeChip">
+      <Setter Property="MinHeight" Value="30" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Padding" Value="9,4" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtle}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="ToggleButton.sizeChip:pointerover">
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentPrimary}" />
+    </Style>
+    <Style Selector="ToggleButton.sizeChip:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
+    </Style>
+    <Style Selector="ToggleButton.sizeChip:checked">
+      <Setter Property="Background" Value="{DynamicResource PrimaryBackground}" />
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryForeground}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBackground}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="ToggleButton.sizeChip:checked /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource PrimaryBackground}" />
+    </Style>
+    <Style Selector="ToggleButton.sizeChip:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource PrimaryHover}" />
+    </Style>
+    <Style Selector="CheckBox">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="MinHeight" Value="30" />
+      <Setter Property="Padding" Value="4,2" />
+    </Style>
+    <Style Selector="ProgressBar">
+      <Setter Property="Foreground" Value="{DynamicResource ProgressBarForeground}" />
+      <Setter Property="Background" Value="{DynamicResource ProgressBarBackground}" />
+      <Setter Property="MinHeight" Value="6" />
+      <Setter Property="Height" Value="6" />
+    </Style>
+    <Style Selector="ListBox">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="ListBoxItem">
+      <Setter Property="Padding" Value="6" />
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+    </Style>
+    <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentSoft}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
+    </Style>
+    <Style Selector="Border.statusDot">
+      <Setter Property="Width" Value="8" />
+      <Setter Property="Height" Value="8" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Background" Value="{DynamicResource TextMuted}" />
+    </Style>
+    <Style Selector="Border.statusDot.ok">
+      <Setter Property="Background" Value="{DynamicResource Success}" />
+    </Style>
+    <Style Selector="Border.statusDot.failed">
+      <Setter Property="Background" Value="{DynamicResource Danger}" />
+    </Style>
+    <Style Selector="Border.statusDot.busy">
+      <Setter Property="Background" Value="{DynamicResource AccentPrimary}" />
     </Style>
   </Application.Styles>
 </Application>

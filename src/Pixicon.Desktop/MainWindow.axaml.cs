@@ -59,19 +59,58 @@ public partial class MainWindow : Window
         var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
             Title = _viewModel.ImagePickerTitle,
-            AllowMultiple = false,
+            AllowMultiple = true,
             FileTypeFilter =
             [
                 new FilePickerFileType(_viewModel.ImageFileTypeName) { Patterns = ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.bmp", "*.gif", "*.tif", "*.tiff"] }
             ]
         });
-        if (files.Count > 0) await _viewModel.LoadImageAsync(files[0].TryGetLocalPath() ?? files[0].Path.LocalPath);
+
+        if (files.Count == 0) return;
+
+        var paths = files
+            .Select(file => file.TryGetLocalPath() ?? file.Path.LocalPath)
+            .Where(path => !string.IsNullOrWhiteSpace(path))
+            .ToArray();
+
+        if (paths.Length == 1)
+            await _viewModel.LoadImageAsync(paths[0]);
+        else if (paths.Length > 1)
+            await _viewModel.LoadFilesAsync(paths);
+    }
+
+    private async void ChooseFolder_Click(object? sender, RoutedEventArgs e)
+    {
+        var folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+        {
+            Title = _viewModel.FolderPickerTitle,
+            AllowMultiple = false
+        });
+
+        if (folders.Count == 0) return;
+
+        var path = folders[0].TryGetLocalPath() ?? folders[0].Path.LocalPath;
+        await _viewModel.LoadFolderAsync(path);
     }
 
     private async void Preview_Drop(object? sender, DragEventArgs e)
     {
-        if (e.DataTransfer.TryGetFiles()?.FirstOrDefault() is { } file)
-            await _viewModel.LoadImageAsync(file.TryGetLocalPath() ?? file.Path.LocalPath);
+        var files = e.DataTransfer.TryGetFiles();
+        if (files is null) return;
+
+        var paths = files
+            .Select(file => file.TryGetLocalPath() ?? file.Path.LocalPath)
+            .Where(path => !string.IsNullOrWhiteSpace(path))
+            .ToArray();
+
+        if (paths.Length == 0) return;
+
+        if (paths.Length == 1 && Directory.Exists(paths[0]))
+            await _viewModel.LoadFolderAsync(paths[0]);
+        else if (paths.Length == 1)
+            await _viewModel.LoadImageAsync(paths[0]);
+        else
+            await _viewModel.LoadFilesAsync(paths);
     }
 
     private static void Preview_DragOver(object? sender, DragEventArgs e) =>
@@ -167,6 +206,14 @@ public partial class MainWindow : Window
         UpdatePreviewSize();
     }
 
+    private void ClearQueue_Click(object? sender, RoutedEventArgs e)
+    {
+        _viewModel.ClearBatch();
+        UpdatePreviewSize();
+    }
+
+    private void CancelExport_Click(object? sender, RoutedEventArgs e) => _viewModel.CancelExport();
+
     private async void Settings_Click(object? sender, RoutedEventArgs e)
     {
         _viewModel.ResetPendingSettings();
@@ -176,26 +223,94 @@ public partial class MainWindow : Window
 
     private async void SaveIcon_Click(object? sender, RoutedEventArgs e)
     {
+        if (_viewModel.IsBatchMode)
+        {
+            await ExportPackageAsync();
+            return;
+        }
+
         if (_viewModel.SourcePath is not { } source) return;
+
         var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
-            Title = "Zapisz ikonę",
-            SuggestedFileName = $"{Path.GetFileNameWithoutExtension(source)}-{_viewModel.SelectedSize}.ico",
+            Title = _viewModel.SaveDialogTitle,
+            SuggestedFileName = $"{Path.GetFileNameWithoutExtension(source)}.ico",
             DefaultExtension = "ico",
-            FileTypeChoices = [new FilePickerFileType("Ikona ICO") { Patterns = ["*.ico"] }]
+            FileTypeChoices =
+            [
+                new FilePickerFileType(_viewModel.IcoFileTypeName) { Patterns = ["*.ico"] },
+                new FilePickerFileType(_viewModel.PngFileTypeName) { Patterns = ["*.png"] }
+            ]
         });
         if (file is null) return;
 
+        var path = file.TryGetLocalPath() ?? file.Path.LocalPath;
+        var extension = Path.GetExtension(path).ToLowerInvariant();
+        if (extension is not (".ico" or ".png"))
+        {
+            path = Path.ChangeExtension(path, ".ico");
+            extension = ".ico";
+        }
+
         try
         {
-            var path = file.TryGetLocalPath() ?? file.Path.LocalPath;
-            await IconExportService.SaveAsync(source, path, _viewModel.SelectedSize, _viewModel.PreserveAlpha);
-            _viewModel.SetStatus("status.saved", Path.GetFileName(path));
+            var sizes = _viewModel.SelectedSizes;
+            if (sizes.Count == 0)
+            {
+                _viewModel.SetStatus("status.noSizes");
+                return;
+            }
+
+            if (extension == ".png")
+            {
+                if (sizes.Count == 1)
+                {
+                    await IconExportService.SavePngAsync(source, path, sizes[0], _viewModel.PreserveAlpha);
+                    _viewModel.SetStatus("status.saved", Path.GetFileName(path));
+                }
+                else
+                {
+                    var directory = Path.GetDirectoryName(path) ?? Path.GetTempPath();
+                    var outputDirectory = Path.Combine(directory, Path.GetFileNameWithoutExtension(path));
+                    var outcome = await IconExportService.ExportPackageAsync(
+                        source, outputDirectory, sizes, exportIco: false, exportPng: true, _viewModel.PreserveAlpha);
+                    _viewModel.SetStatus("status.savedPackage", outcome.PngCount, Path.GetFileName(outputDirectory));
+                }
+
+                return;
+            }
+
+            if (sizes.All(size => size > IconExportService.MaxIcoSize))
+            {
+                _viewModel.SetStatus("status.noIcoSizes");
+                return;
+            }
+
+            var included = await IconExportService.SaveIcoAsync(source, path, sizes, _viewModel.PreserveAlpha);
+            var skipped = sizes.Where(size => !included.Contains(size)).ToArray();
+            if (skipped.Length > 0)
+                _viewModel.SetStatus("status.savedIcoLimited", Path.GetFileName(path), string.Join(", ", skipped.Select(size => $"{size} px")));
+            else
+                _viewModel.SetStatus("status.saved", Path.GetFileName(path));
         }
         catch (Exception ex)
         {
             _viewModel.SetStatus("status.saveFailed", ex.Message);
         }
+    }
+
+    private async Task ExportPackageAsync()
+    {
+        var folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+        {
+            Title = _viewModel.ExportFolderTitle,
+            AllowMultiple = false
+        });
+
+        if (folders.Count == 0) return;
+
+        var path = folders[0].TryGetLocalPath() ?? folders[0].Path.LocalPath;
+        await _viewModel.ExportBatchAsync(path);
     }
 
     private void MinimizeWindow_Click(object? sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;

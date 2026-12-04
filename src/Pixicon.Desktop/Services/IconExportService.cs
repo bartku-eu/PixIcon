@@ -3,59 +3,226 @@ using SkiaSharp;
 
 namespace Pixicon.Desktop.Services;
 
+public sealed record IconExportOutcome(bool IcoWritten, int PngCount, int Overwritten, IReadOnlyList<int> IcoSizes);
+
 public static class IconExportService
 {
-    public static async Task SaveAsync(string sourcePath, string destinationPath, int size, bool preserveAlpha, CancellationToken cancellationToken = default)
+    public const int MaxIcoSize = 256;
+
+    private static readonly HashSet<string> SupportedExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
-        cancellationToken.ThrowIfCancellationRequested();
-        using var source = SKBitmap.Decode(sourcePath) ?? throw new InvalidDataException("Plik nie zawiera obsługiwanego obrazu.");
-        using var canvasBitmap = new SKBitmap(new SKImageInfo(size, size, SKColorType.Rgba8888, SKAlphaType.Premul));
-        using (var canvas = new SKCanvas(canvasBitmap))
+        ".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif", ".tif", ".tiff"
+    };
+
+    public static bool IsSupportedImage(string path) =>
+        SupportedExtensions.Contains(Path.GetExtension(path));
+
+    public static SKBitmap Decode(string sourcePath) =>
+        SKBitmap.Decode(sourcePath) ?? throw new InvalidDataException("Plik nie zawiera obsługiwanego obrazu.");
+
+    public static SKBitmap Render(SKBitmap source, int size, bool preserveAlpha)
+    {
+        var bitmap = new SKBitmap(new SKImageInfo(size, size, SKColorType.Rgba8888, SKAlphaType.Premul));
+        using (var canvas = new SKCanvas(bitmap))
         {
             canvas.Clear(preserveAlpha ? SKColors.Transparent : SKColors.White);
             var scale = Math.Min((double)size / source.Width, (double)size / source.Height);
             var width = (float)Math.Max(1, Math.Round(source.Width * scale));
             var height = (float)Math.Max(1, Math.Round(source.Height * scale));
             var destination = new SKRect((size - width) / 2, (size - height) / 2, (size + width) / 2, (size + height) / 2);
-            var sampling = new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear);
+
+            // Mitchell keeps small sizes clean when a large source is scaled down a lot.
+            var sampling = scale < 0.5
+                ? new SKSamplingOptions(SKCubicResampler.Mitchell)
+                : new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear);
+
             using var sourceImage = SKImage.FromBitmap(source);
             canvas.DrawImage(sourceImage, destination, sampling);
             canvas.Flush();
         }
 
-        if (Path.GetExtension(destinationPath).Equals(".ico", StringComparison.OrdinalIgnoreCase))
+        return bitmap;
+    }
+
+    /// <summary>
+    /// Writes a complete icon package for one source image. Every requested size is rendered once;
+    /// the ICO contains all sizes up to 256 px and the PNG files cover every size.
+    /// </summary>
+    public static async Task<IconExportOutcome> ExportPackageAsync(
+        string sourcePath,
+        string outputDirectory,
+        IReadOnlyList<int> sizes,
+        bool exportIco,
+        bool exportPng,
+        bool preserveAlpha,
+        CancellationToken cancellationToken = default)
+    {
+        var requested = sizes.Where(size => size > 0).Distinct().OrderBy(size => size).ToArray();
+        var icoSizes = exportIco ? requested.Where(size => size <= MaxIcoSize).ToArray() : [];
+        var pngSizes = exportPng ? requested : [];
+        var renderSizes = icoSizes.Union(pngSizes).OrderBy(size => size).ToArray();
+
+        var icoPath = Path.Combine(outputDirectory, "icon.ico");
+
+        using var source = Decode(sourcePath);
+        var rendered = new List<(int Size, SKBitmap Bitmap)>(renderSizes.Length);
+        try
         {
-            await WriteIcoAsync(canvasBitmap, destinationPath, cancellationToken);
+            foreach (var size in renderSizes)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                rendered.Add((size, Render(source, size, preserveAlpha)));
+            }
+
+            Directory.CreateDirectory(outputDirectory);
+
+            var overwritten = 0;
+            if (icoSizes.Length > 0 && File.Exists(icoPath))
+                overwritten++;
+            foreach (var size in pngSizes)
+            {
+                if (File.Exists(Path.Combine(outputDirectory, $"{size}.png")))
+                    overwritten++;
+            }
+
+            var pngCount = 0;
+            if (exportPng)
+            {
+                foreach (var (size, bitmap) in rendered)
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                    await WritePngAsync(bitmap, Path.Combine(outputDirectory, $"{size}.png"), cancellationToken);
+                    pngCount++;
+                }
+            }
+
+            var icoWritten = false;
+            if (exportIco && icoSizes.Length > 0)
+            {
+                var icoBitmaps = rendered
+                    .Where(item => item.Size <= MaxIcoSize)
+                    .OrderBy(item => item.Size)
+                    .Select(item => item.Bitmap)
+                    .ToArray();
+
+                if (icoBitmaps.Length > 0)
+                {
+                    await WriteIcoAsync(icoBitmaps, icoPath, cancellationToken);
+                    icoWritten = true;
+                }
+            }
+
+            return new IconExportOutcome(icoWritten, pngCount, overwritten, icoSizes);
         }
-        else
+        finally
         {
-            using var encoded = SKImage.FromBitmap(canvasBitmap).Encode(SKEncodedImageFormat.Png, 100)
-                ?? throw new InvalidOperationException("Nie udało się zakodować obrazu PNG.");
-            await using var output = new FileStream(destinationPath, FileMode.Create, FileAccess.Write, FileShare.None);
-            await encoded.AsStream().CopyToAsync(output, cancellationToken);
+            foreach (var (_, bitmap) in rendered)
+                bitmap.Dispose();
         }
     }
 
-    private static async Task WriteIcoAsync(SKBitmap image, string destinationPath, CancellationToken cancellationToken)
+    /// <summary>
+    /// Saves a single multi-entry ICO file. Sizes above 256 px are skipped because the ICO
+    /// directory entry cannot represent them. Returns the sizes that were written.
+    /// </summary>
+    public static async Task<IReadOnlyList<int>> SaveIcoAsync(
+        string sourcePath,
+        string destinationPath,
+        IReadOnlyList<int> sizes,
+        bool preserveAlpha,
+        CancellationToken cancellationToken = default)
+    {
+        var icoSizes = sizes
+            .Where(size => size > 0 && size <= MaxIcoSize)
+            .Distinct()
+            .OrderBy(size => size)
+            .ToArray();
+
+        if (icoSizes.Length == 0)
+            throw new InvalidOperationException("ICO supports sizes up to 256 px only.");
+
+        using var source = Decode(sourcePath);
+        var rendered = new List<SKBitmap>(icoSizes.Length);
+        try
+        {
+            foreach (var size in icoSizes)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                rendered.Add(Render(source, size, preserveAlpha));
+            }
+
+            await WriteIcoAsync(rendered, destinationPath, cancellationToken);
+            return icoSizes;
+        }
+        finally
+        {
+            foreach (var bitmap in rendered)
+                bitmap.Dispose();
+        }
+    }
+
+    public static async Task SavePngAsync(
+        string sourcePath,
+        string destinationPath,
+        int size,
+        bool preserveAlpha,
+        CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        using var png = SKImage.FromBitmap(image).Encode(SKEncodedImageFormat.Png, 100)
+        using var source = Decode(sourcePath);
+        using var bitmap = Render(source, size, preserveAlpha);
+        await WritePngAsync(bitmap, destinationPath, cancellationToken);
+    }
+
+    private static async Task WritePngAsync(SKBitmap image, string destinationPath, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        using var encoded = SKImage.FromBitmap(image).Encode(SKEncodedImageFormat.Png, 100)
             ?? throw new InvalidOperationException("Nie udało się zakodować obrazu PNG.");
-        var pngData = png.ToArray();
-        await using var output = new FileStream(destinationPath, FileMode.Create, FileAccess.Write, FileShare.None);
-        var header = new byte[22];
-        BinaryPrimitives.WriteUInt16LittleEndian(header.AsSpan(0, 2), 0);
-        BinaryPrimitives.WriteUInt16LittleEndian(header.AsSpan(2, 2), 1);
-        BinaryPrimitives.WriteUInt16LittleEndian(header.AsSpan(4, 2), 1);
-        header[6] = image.Width >= 256 ? (byte)0 : (byte)image.Width;
-        header[7] = image.Height >= 256 ? (byte)0 : (byte)image.Height;
-        header[8] = 0;
-        header[9] = 0;
-        BinaryPrimitives.WriteUInt16LittleEndian(header.AsSpan(10, 2), 1);
-        BinaryPrimitives.WriteUInt16LittleEndian(header.AsSpan(12, 2), 32);
-        BinaryPrimitives.WriteUInt32LittleEndian(header.AsSpan(14, 4), checked((uint)pngData.Length));
-        BinaryPrimitives.WriteUInt32LittleEndian(header.AsSpan(18, 4), 22);
-        await output.WriteAsync(header, cancellationToken);
-        await output.WriteAsync(pngData, cancellationToken);
+
+        await using var output = new FileStream(destinationPath, FileMode.Create, FileAccess.Write, FileShare.None, 81920, useAsync: true);
+        await encoded.AsStream().CopyToAsync(output, cancellationToken);
+    }
+
+    private static async Task WriteIcoAsync(IReadOnlyList<SKBitmap> images, string destinationPath, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (images.Count == 0)
+            throw new InvalidOperationException("Brak rozmiarów do zapisania w pliku ICO.");
+
+        var payloads = new List<byte[]>(images.Count);
+        foreach (var image in images)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            using var png = SKImage.FromBitmap(image).Encode(SKEncodedImageFormat.Png, 100)
+                ?? throw new InvalidOperationException("Nie udało się zakodować obrazu PNG.");
+            payloads.Add(png.ToArray());
+        }
+
+        var directory = new byte[6 + images.Count * 16];
+        BinaryPrimitives.WriteUInt16LittleEndian(directory.AsSpan(0, 2), 0);
+        BinaryPrimitives.WriteUInt16LittleEndian(directory.AsSpan(2, 2), 1);
+        BinaryPrimitives.WriteUInt16LittleEndian(directory.AsSpan(4, 2), checked((ushort)images.Count));
+
+        uint offset = checked((uint)directory.Length);
+        for (var index = 0; index < images.Count; index++)
+        {
+            var image = images[index];
+            var entry = 6 + index * 16;
+            directory[entry] = image.Width >= 256 ? (byte)0 : (byte)image.Width;
+            directory[entry + 1] = image.Height >= 256 ? (byte)0 : (byte)image.Height;
+            directory[entry + 2] = 0;
+            directory[entry + 3] = 0;
+            BinaryPrimitives.WriteUInt16LittleEndian(directory.AsSpan(entry + 4, 2), 1);
+            BinaryPrimitives.WriteUInt16LittleEndian(directory.AsSpan(entry + 6, 2), 32);
+            BinaryPrimitives.WriteUInt32LittleEndian(directory.AsSpan(entry + 8, 4), checked((uint)payloads[index].Length));
+            BinaryPrimitives.WriteUInt32LittleEndian(directory.AsSpan(entry + 12, 4), offset);
+            offset += checked((uint)payloads[index].Length);
+        }
+
+        await using var output = new FileStream(destinationPath, FileMode.Create, FileAccess.Write, FileShare.None, 81920, useAsync: true);
+        await output.WriteAsync(directory, cancellationToken);
+        foreach (var payload in payloads)
+            await output.WriteAsync(payload, cancellationToken);
     }
 }

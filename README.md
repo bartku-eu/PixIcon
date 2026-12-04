@@ -6,16 +6,19 @@ Pixicon is a lightweight desktop image-to-icon converter built with C#, .NET 10,
 
 | Light | Dark |
 |:---:|:---:|
-| <img src="docs/screenshots/main-light.png" width="470" alt="Pixicon main window in the light theme"> | <img src="docs/screenshots/main-dark.png" width="470" alt="Pixicon main window in the dark theme"> |
+| <img src="docs/screenshots/main-light.png" width="470" alt="Pixicon single-image mode in the light theme"> | <img src="docs/screenshots/main-dark.png" width="470" alt="Pixicon single-image mode in the dark theme"> |
+| <img src="docs/screenshots/batch-light.png" width="470" alt="Pixicon folder queue in the light theme"> | <img src="docs/screenshots/batch-dark.png" width="470" alt="Pixicon folder queue in the dark theme"> |
 | <img src="docs/screenshots/settings-light.png" width="470" alt="Pixicon settings window in the light theme"> | <img src="docs/screenshots/settings-dark.png" width="470" alt="Pixicon settings window in the dark theme"> |
 
 ## Features
 
-- Drag and drop an image or choose it from a file picker. A newly selected image replaces the previous one.
+- Convert a single image, several dropped files, or an entire folder. A folder becomes a queue with thumbnails, per-file status, and a live preview of the selected item.
+- Pick any combination of output sizes from 16 × 16 px through 1024 × 1024 px. The selection is remembered between runs.
+- Multi-size ICO export with one entry per size up to 256 px, plus a PNG file for every selected size. Sizes above 256 px are PNG-only because the ICO format cannot represent them.
+- Batch export writes one package per source image: `<name>/icon.ico` and `<name>/<size>.png`. Progress, cancellation, and per-file errors are reported in the queue.
 - Live preview area adapts to the image's aspect ratio; square images use a square frame without side gutters.
-- ICO export from 16 × 16 px through 1024 × 1024 px.
 - Optional alpha preservation. When disabled, transparent pixels are composited onto white.
-- Resampling that preserves aspect ratio and centers non-square images on a square transparent or white canvas.
+- Resampling that preserves aspect ratio and centers non-square images on a square transparent or white canvas, with cubic filtering for large downscales.
 - A settings sidebar inspired by the Promptly layout, a custom Pixicon app icon, and custom minimize, maximize/restore, and close buttons.
 - Light, dark, and system theme options, with preferences saved on the device.
 - Polish and English (US) UI translations. Add a JSON language file to `Resources/Languages` to make another locale available.
@@ -32,7 +35,7 @@ dotnet run --project src/Pixicon.Desktop/Pixicon.Desktop.csproj
 
 On Linux, use the same command from a terminal. The UI and conversion pipeline are cross-platform.
 
-The selected theme, language, icon size, and transparency setting are saved in the user's application data folder.
+The selected theme, language, output sizes, package formats, and transparency setting are saved in the user's application data folder.
 The UI language defaults to English (US); Polish is available in Settings.
 
 ## Build and publish

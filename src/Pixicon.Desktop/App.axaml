@@ -324,45 +324,6 @@
       <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
       <Setter Property="Foreground" Value="{DynamicResource AccentPrimary}" />
     </Style>
-    <Style Selector="ToggleButton.formatChip">
-      <Setter Property="MinHeight" Value="22" />
-      <Setter Property="MinWidth" Value="0" />
-      <Setter Property="Padding" Value="3,1" />
-      <Setter Property="FontSize" Value="9" />
-      <Setter Property="CornerRadius" Value="6" />
-      <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
-      <Setter Property="Foreground" Value="{DynamicResource TextMuted}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtle}" />
-      <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="HorizontalContentAlignment" Value="Center" />
-      <Setter Property="VerticalContentAlignment" Value="Center" />
-      <Setter Property="Cursor" Value="Hand" />
-    </Style>
-    <Style Selector="ToggleButton.formatChip:pointerover">
-      <Setter Property="BorderBrush" Value="{DynamicResource AccentPrimary}" />
-      <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
-    </Style>
-    <Style Selector="ToggleButton.formatChip:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
-    </Style>
-    <Style Selector="ToggleButton.formatChip:checked">
-      <Setter Property="Background" Value="{DynamicResource AccentSoft}" />
-      <Setter Property="Foreground" Value="{DynamicResource AccentPrimary}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource AccentPrimary}" />
-      <Setter Property="FontWeight" Value="SemiBold" />
-    </Style>
-    <Style Selector="ToggleButton.formatChip:checked /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource AccentSoft}" />
-      <Setter Property="Foreground" Value="{DynamicResource AccentPrimary}" />
-    </Style>
-    <Style Selector="ToggleButton.formatChip:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
-      <Setter Property="Foreground" Value="{DynamicResource AccentPrimary}" />
-    </Style>
-    <Style Selector="ToggleButton.formatChip:disabled">
-      <Setter Property="Opacity" Value="0.35" />
-      <Setter Property="Cursor" Value="Arrow" />
-    </Style>
     <Style Selector="CheckBox">
       <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
       <Setter Property="FontSize" Value="12" />

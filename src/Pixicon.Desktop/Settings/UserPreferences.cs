@@ -11,11 +11,14 @@ public sealed class UserPreferences
     public int IconSize { get; set; } = 256;
     public List<int>? IconSizes { get; set; }
 
-    // Per-size output format. Keys are pixel sizes, values are IconSizeFormat names.
-    // When absent, the legacy ExportIco/ExportPng flags below seed the defaults.
+    // Output sizes split by format. A size in both lists is saved as ICO + PNG.
+    public List<int>? IcoSizes { get; set; }
+    public List<int>? PngSizes { get; set; }
+
+    // Kept for settings written by Pixicon 1.1.x before the split lists existed.
     public Dictionary<int, string>? SizeFormats { get; set; }
 
-    // Kept for settings written by Pixicon 1.1.x before per-size formats existed.
+    // Kept for settings written by Pixicon 1.0.x and early 1.1.x.
     public bool ExportIco { get; set; } = true;
     public bool ExportPng { get; set; } = true;
     public bool PreserveAlpha { get; set; } = true;

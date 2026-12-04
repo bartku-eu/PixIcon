@@ -72,12 +72,14 @@ public static class BatchExportService
             var outputDirectory = Path.Combine(options.DestinationRoot, folderName);
             try
             {
-                var outcome = IconExportService.ExportPackageAsync(
-                        sourcePath,
-                        outputDirectory,
-                        options.IcoSizes,
-                        options.PngSizes,
-                        options.PreserveAlpha,
+                var outcome = Task.Run(
+                        () => IconExportService.ExportPackageAsync(
+                            sourcePath,
+                            outputDirectory,
+                            options.IcoSizes,
+                            options.PngSizes,
+                            options.PreserveAlpha,
+                            cancellationToken),
                         cancellationToken)
                     .GetAwaiter()
                     .GetResult();

@@ -233,70 +233,27 @@ public partial class MainWindow : Window
 
         var icoSizes = _viewModel.SelectedIcoSizes;
         var pngSizes = _viewModel.SelectedPngSizes;
-        var defaultExtension = icoSizes.Count > 0 ? "ico" : "png";
-
-        var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        if (icoSizes.Count == 0 && pngSizes.Count == 0)
         {
-            Title = _viewModel.SaveDialogTitle,
-            SuggestedFileName = $"{Path.GetFileNameWithoutExtension(source)}.{defaultExtension}",
-            DefaultExtension = defaultExtension,
-            FileTypeChoices =
-            [
-                new FilePickerFileType(_viewModel.IcoFileTypeName) { Patterns = ["*.ico"] },
-                new FilePickerFileType(_viewModel.PngFileTypeName) { Patterns = ["*.png"] }
-            ]
-        });
-        if (file is null) return;
-
-        var path = file.TryGetLocalPath() ?? file.Path.LocalPath;
-        var extension = Path.GetExtension(path).ToLowerInvariant();
-        if (extension is not (".ico" or ".png"))
-        {
-            path = Path.ChangeExtension(path, "." + defaultExtension);
-            extension = "." + defaultExtension;
+            _viewModel.SetStatus("status.noSizes");
+            return;
         }
 
         try
         {
-            if (_viewModel.SelectedSizes.Count == 0)
+            // A single file can hold only one format, so mixed output becomes a package folder.
+            switch (IconExportService.GetSingleSaveMode(icoSizes.Count, pngSizes.Count))
             {
-                _viewModel.SetStatus("status.noSizes");
-                return;
+                case SingleSaveMode.IcoFile:
+                    await SaveSingleIcoAsync(source, icoSizes);
+                    break;
+                case SingleSaveMode.PngFile:
+                    await SaveSinglePngAsync(source, pngSizes[0]);
+                    break;
+                default:
+                    await ExportSinglePackageAsync(source, icoSizes, pngSizes);
+                    break;
             }
-
-            if (extension == ".png")
-            {
-                if (pngSizes.Count == 0)
-                {
-                    _viewModel.SetStatus("status.noPngSizes");
-                    return;
-                }
-
-                if (pngSizes.Count == 1)
-                {
-                    await IconExportService.SavePngAsync(source, path, pngSizes[0], _viewModel.PreserveAlpha);
-                    _viewModel.SetStatus("status.saved", Path.GetFileName(path));
-                }
-                else
-                {
-                    var directory = Path.GetDirectoryName(path) ?? Path.GetTempPath();
-                    var outputDirectory = Path.Combine(directory, Path.GetFileNameWithoutExtension(path));
-                    var outcome = await IconExportService.ExportPackageAsync(
-                        source, outputDirectory, [], pngSizes, _viewModel.PreserveAlpha);
-                    _viewModel.SetStatus("status.savedPackage", outcome.PngCount, Path.GetFileName(outputDirectory));
-                }
-
-                return;
-            }
-
-            if (icoSizes.Count == 0)
-            {
-                _viewModel.SetStatus("status.noIcoSizes");
-                return;
-            }
-
-            await IconExportService.SaveIcoAsync(source, path, icoSizes, _viewModel.PreserveAlpha);
-            _viewModel.SetStatus("status.saved", Path.GetFileName(path));
         }
         catch (Exception ex)
         {
@@ -304,7 +261,76 @@ public partial class MainWindow : Window
         }
     }
 
-    private void SelectAllSizes_Click(object? sender, RoutedEventArgs e) => _viewModel.SelectAllSizes();
+    private async Task SaveSingleIcoAsync(string source, IReadOnlyList<int> icoSizes)
+    {
+        var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        {
+            Title = _viewModel.SaveDialogTitle,
+            SuggestedFileName = $"{Path.GetFileNameWithoutExtension(source)}.ico",
+            DefaultExtension = "ico",
+            FileTypeChoices =
+            [
+                new FilePickerFileType(_viewModel.IcoFileTypeName) { Patterns = ["*.ico"] }
+            ]
+        });
+        if (file is null) return;
+
+        var path = file.TryGetLocalPath() ?? file.Path.LocalPath;
+        if (Path.GetExtension(path).ToLowerInvariant() != ".ico")
+            path = Path.ChangeExtension(path, ".ico");
+
+        await IconExportService.SaveIcoAsync(source, path, icoSizes, _viewModel.PreserveAlpha);
+        _viewModel.SetStatus("status.saved", Path.GetFileName(path));
+    }
+
+    private async Task SaveSinglePngAsync(string source, int size)
+    {
+        var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        {
+            Title = _viewModel.SaveDialogTitle,
+            SuggestedFileName = $"{Path.GetFileNameWithoutExtension(source)}.png",
+            DefaultExtension = "png",
+            FileTypeChoices =
+            [
+                new FilePickerFileType(_viewModel.PngFileTypeName) { Patterns = ["*.png"] }
+            ]
+        });
+        if (file is null) return;
+
+        var path = file.TryGetLocalPath() ?? file.Path.LocalPath;
+        if (Path.GetExtension(path).ToLowerInvariant() != ".png")
+            path = Path.ChangeExtension(path, ".png");
+
+        await IconExportService.SavePngAsync(source, path, size, _viewModel.PreserveAlpha);
+        _viewModel.SetStatus("status.saved", Path.GetFileName(path));
+    }
+
+    private async Task ExportSinglePackageAsync(string source, IReadOnlyList<int> icoSizes, IReadOnlyList<int> pngSizes)
+    {
+        var folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+        {
+            Title = _viewModel.ExportFolderTitle,
+            AllowMultiple = false
+        });
+        if (folders.Count == 0) return;
+
+        var root = folders[0].TryGetLocalPath() ?? folders[0].Path.LocalPath;
+        var options = new BatchExportOptions(root, icoSizes, pngSizes, _viewModel.PreserveAlpha);
+        var summary = await Task.Run(() => BatchExportService.Export(new[] { source }, options));
+        var outcome = summary.Items.FirstOrDefault();
+
+        if (outcome is null || !outcome.Success)
+        {
+            _viewModel.SetStatus("status.saveFailed", outcome?.Error ?? "Unknown error");
+            return;
+        }
+
+        _viewModel.SetStatus("status.savedSinglePackage", Path.GetFileName(outcome.OutputDirectory));
+    }
+
+    private void SelectAllIcoSizes_Click(object? sender, RoutedEventArgs e) => _viewModel.SelectAllIcoSizes();
+
+    private void SelectAllPngSizes_Click(object? sender, RoutedEventArgs e) => _viewModel.SelectAllPngSizes();
 
     private async Task ExportPackageAsync()
     {

@@ -5,9 +5,25 @@ namespace Pixicon.Desktop.Services;
 
 public sealed record IconExportOutcome(bool IcoWritten, int PngCount, int Overwritten, IReadOnlyList<int> IcoSizes);
 
+public enum SingleSaveMode
+{
+    IcoFile,
+    PngFile,
+    Package
+}
+
 public static class IconExportService
 {
     public const int MaxIcoSize = 256;
+
+    /// <summary>
+    /// Decides how a single image should be saved: one ICO file, one PNG file, or a package
+    /// folder when both formats (or several PNG sizes) are requested.
+    /// </summary>
+    public static SingleSaveMode GetSingleSaveMode(int icoCount, int pngCount) =>
+        icoCount > 0 && pngCount == 0 ? SingleSaveMode.IcoFile
+        : icoCount == 0 && pngCount == 1 ? SingleSaveMode.PngFile
+        : SingleSaveMode.Package;
 
     private static readonly HashSet<string> SupportedExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -96,7 +112,7 @@ public static class IconExportService
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var bitmap = rendered.First(item => item.Size == size).Bitmap;
-                await WritePngAsync(bitmap, Path.Combine(outputDirectory, $"{size}.png"), cancellationToken);
+                await WritePngAsync(bitmap, Path.Combine(outputDirectory, $"{size}.png"), cancellationToken).ConfigureAwait(false);
                 pngCount++;
             }
 
@@ -109,7 +125,7 @@ public static class IconExportService
 
                 if (icoBitmaps.Length > 0)
                 {
-                    await WriteIcoAsync(icoBitmaps, icoPath, cancellationToken);
+                    await WriteIcoAsync(icoBitmaps, icoPath, cancellationToken).ConfigureAwait(false);
                     icoWritten = true;
                 }
             }
@@ -153,7 +169,7 @@ public static class IconExportService
                 rendered.Add(Render(source, size, preserveAlpha));
             }
 
-            await WriteIcoAsync(rendered, destinationPath, cancellationToken);
+            await WriteIcoAsync(rendered, destinationPath, cancellationToken).ConfigureAwait(false);
             return icoSizes;
         }
         finally
@@ -173,7 +189,7 @@ public static class IconExportService
         cancellationToken.ThrowIfCancellationRequested();
         using var source = Decode(sourcePath);
         using var bitmap = Render(source, size, preserveAlpha);
-        await WritePngAsync(bitmap, destinationPath, cancellationToken);
+        await WritePngAsync(bitmap, destinationPath, cancellationToken).ConfigureAwait(false);
     }
 
     private static async Task WritePngAsync(SKBitmap image, string destinationPath, CancellationToken cancellationToken)
@@ -183,7 +199,7 @@ public static class IconExportService
             ?? throw new InvalidOperationException("Nie udało się zakodować obrazu PNG.");
 
         await using var output = new FileStream(destinationPath, FileMode.Create, FileAccess.Write, FileShare.None, 81920, useAsync: true);
-        await encoded.AsStream().CopyToAsync(output, cancellationToken);
+        await encoded.AsStream().CopyToAsync(output, cancellationToken).ConfigureAwait(false);
     }
 
     private static async Task WriteIcoAsync(IReadOnlyList<SKBitmap> images, string destinationPath, CancellationToken cancellationToken)
@@ -223,8 +239,8 @@ public static class IconExportService
         }
 
         await using var output = new FileStream(destinationPath, FileMode.Create, FileAccess.Write, FileShare.None, 81920, useAsync: true);
-        await output.WriteAsync(directory, cancellationToken);
+        await output.WriteAsync(directory, cancellationToken).ConfigureAwait(false);
         foreach (var payload in payloads)
-            await output.WriteAsync(payload, cancellationToken);
+            await output.WriteAsync(payload, cancellationToken).ConfigureAwait(false);
     }
 }

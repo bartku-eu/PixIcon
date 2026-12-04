@@ -13,9 +13,9 @@ Pixicon is a lightweight desktop image-to-icon converter built with C#, .NET 10,
 ## Features
 
 - Convert a single image, several dropped files, or an entire folder. A folder becomes a queue with thumbnails, per-file status, and a live preview of the selected item.
-- Pick any combination of output sizes from 16 × 16 px through 1024 × 1024 px, or select all sizes with one button. The selection is remembered between runs.
-- Choose the output format for every size independently: ICO only, ICO + PNG, or PNG only. Sizes above 256 px are PNG-only because the ICO format cannot represent them.
-- Multi-size ICO export packs one entry per ICO-enabled size up to 256 px into a single `icon.ico`; PNG output writes one file per PNG-enabled size.
+- Choose ICO sizes and PNG sizes independently in two compact groups. A size selected in both groups is saved as ICO + PNG; only in ICO saves just the icon entry; only in PNG saves just the PNG file. Each group has its own All button.
+- The 512 and 1024 px sizes appear only in the PNG group because the ICO format cannot represent them.
+- Multi-size ICO export packs one entry per ICO size up to 256 px into a single `icon.ico`; PNG output writes one file per PNG size.
 - Batch export writes one package per source image: `<name>/icon.ico` and `<name>/<size>.png`. Progress, cancellation, and per-file errors are reported in the queue.
 - Live preview area adapts to the image's aspect ratio; square images use a square frame without side gutters.
 - Optional alpha preservation. When disabled, transparent pixels are composited onto white.
@@ -36,7 +36,7 @@ dotnet run --project src/Pixicon.Desktop/Pixicon.Desktop.csproj
 
 On Linux, use the same command from a terminal. The UI and conversion pipeline are cross-platform.
 
-The selected theme, language, output sizes, per-size formats, and transparency setting are saved in the user's application data folder.
+The selected theme, language, ICO sizes, PNG sizes, and transparency setting are saved in the user's application data folder.
 The UI language defaults to English (US); Polish is available in Settings.
 
 ## Build and publish

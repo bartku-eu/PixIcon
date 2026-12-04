@@ -45,11 +45,11 @@
             <Border Height="1" Background="{DynamicResource SidebarBorder}" Margin="0,0,0,4" />
             <TextBlock Text="{Binding SettingsTitle}" Foreground="{DynamicResource TextMuted}" FontSize="10" FontWeight="Bold" Margin="2,0,0,1" />
             <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,1">
-              <TextBlock Text="{Binding OutputSizesLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
-              <Button Grid.Column="1" Classes="sizeAll" Content="{Binding SelectAllSizesText}" Click="SelectAllSizes_Click"
+              <TextBlock Text="{Binding IcoSizesLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" />
+              <Button Grid.Column="1" Classes="sizeAll" Content="{Binding SelectAllSizesText}" Click="SelectAllIcoSizes_Click"
                       AutomationProperties.Name="{Binding SelectAllSizesText}" />
             </Grid>
-            <ItemsControl ItemsSource="{Binding SizeChoices}">
+            <ItemsControl ItemsSource="{Binding IcoSizeChoices}">
               <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                   <WrapPanel Orientation="Horizontal" />
@@ -63,27 +63,27 @@
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
             </ItemsControl>
-            <TextBlock Text="{Binding IcoSizeHint}" Foreground="{DynamicResource TextMuted}" FontSize="9" TextWrapping="Wrap" Margin="1,0,1,2" />
 
-            <StackPanel Spacing="2">
-              <TextBlock Text="{Binding FormatsLabel}" Foreground="{DynamicResource TextMuted}" FontSize="10" FontWeight="Bold" Margin="2,4,0,1" />
-              <ItemsControl ItemsSource="{Binding ActiveSizeChoices}">
-                <ItemsControl.ItemTemplate>
-                  <DataTemplate x:DataType="vm:IconSizeChoice">
-                    <Grid ColumnDefinitions="40,*" ColumnSpacing="4" Margin="0,0,0,3">
-                      <TextBlock Text="{Binding Label}" Foreground="{DynamicResource TextSecondary}" FontSize="10" VerticalAlignment="Center" />
-                      <Grid Grid.Column="1" ColumnDefinitions="*,*,*" ColumnSpacing="3">
-                        <ToggleButton Classes="formatChip" Content="ICO" IsChecked="{Binding IsIcoSelected, Mode=TwoWay}"
-                                      IsEnabled="{Binding SupportsIco}" ToolTip.Tip="icon.ico" />
-                        <ToggleButton Grid.Column="1" Classes="formatChip" Content="ICO+PNG" IsChecked="{Binding IsIcoPngSelected, Mode=TwoWay}"
-                                      IsEnabled="{Binding SupportsIco}" />
-                        <ToggleButton Grid.Column="2" Classes="formatChip" Content="PNG" IsChecked="{Binding IsPngSelected, Mode=TwoWay}" />
-                      </Grid>
-                    </Grid>
-                  </DataTemplate>
-                </ItemsControl.ItemTemplate>
-              </ItemsControl>
-            </StackPanel>
+            <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,1">
+              <TextBlock Text="{Binding PngSizesLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" />
+              <Button Grid.Column="1" Classes="sizeAll" Content="{Binding SelectAllSizesText}" Click="SelectAllPngSizes_Click"
+                      AutomationProperties.Name="{Binding SelectAllSizesText}" />
+            </Grid>
+            <ItemsControl ItemsSource="{Binding PngSizeChoices}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:IconSizeChoice">
+                  <ToggleButton Classes="sizeChip" Content="{Binding Label}" IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                ToolTip.Tip="{Binding ToolTip}" AutomationProperties.Name="{Binding ToolTip}"
+                                Margin="0,0,4,4" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="{Binding SizeHint}" Foreground="{DynamicResource TextMuted}" FontSize="9" TextWrapping="Wrap" Margin="1,0,1,2" />
 
             <Border Background="{DynamicResource SurfaceBackground}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="10" Padding="7" Margin="0,3,0,1">
               <Grid ColumnDefinitions="36,*" ColumnSpacing="8">

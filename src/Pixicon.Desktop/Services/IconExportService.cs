@@ -273,7 +273,7 @@ public static class IconExportService
         BinaryPrimitives.WriteInt16LittleEndian(payload.AsSpan(12, 2), 1);
         BinaryPrimitives.WriteInt16LittleEndian(payload.AsSpan(14, 2), 32);
         BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(16, 4), 0);
-        BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(20, 4), xorSize + andSize);
+        BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(20, 4), xorSize);
 
         var xorOffset = 40;
         var andOffset = xorOffset + xorSize;

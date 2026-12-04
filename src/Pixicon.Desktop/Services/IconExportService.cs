@@ -139,7 +139,10 @@ public static class IconExportService
             var icoWritten = false;
             if (requestedIco.Length > 0)
             {
+                // Put the largest entry first: Explorer's thumbnail handler tends to pick
+                // the first image, so a 256-first file gives a sharp thumbnail.
                 var icoBitmaps = requestedIco
+                    .OrderByDescending(size => size)
                     .Select(size => rendered.First(item => item.Size == size).Bitmap)
                     .ToArray();
 
@@ -249,9 +252,11 @@ public static class IconExportService
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            // Windows only reliably reads PNG-compressed ICO entries at 256 px. Use the
-            // classic 32-bit BMP payload for every size so all entries show up on Windows.
-            payloads.Add(EncodeBmpPayload(image));
+            // PNG payloads carry a real alpha channel, which avoids the black background
+            // that Windows Explorer shows for 32-bit BMP icon entries.
+            using var png = SKImage.FromBitmap(image).Encode(SKEncodedImageFormat.Png, 100)
+                ?? throw new InvalidOperationException("Nie udało się zakodować obrazu PNG.");
+            payloads.Add(png.ToArray());
         }
 
         var directory = new byte[6 + images.Count * 16];
@@ -268,7 +273,7 @@ public static class IconExportService
             directory[entry + 1] = image.Height >= 256 ? (byte)0 : (byte)image.Height;
             directory[entry + 2] = 0;
             directory[entry + 3] = 0;
-            BinaryPrimitives.WriteUInt16LittleEndian(directory.AsSpan(entry + 4, 2), 1);
+            BinaryPrimitives.WriteUInt16LittleEndian(directory.AsSpan(entry + 4, 2), 0);
             BinaryPrimitives.WriteUInt16LittleEndian(directory.AsSpan(entry + 6, 2), 32);
             BinaryPrimitives.WriteUInt32LittleEndian(directory.AsSpan(entry + 8, 4), checked((uint)payloads[index].Length));
             BinaryPrimitives.WriteUInt32LittleEndian(directory.AsSpan(entry + 12, 4), offset);
@@ -279,52 +284,5 @@ public static class IconExportService
         await output.WriteAsync(directory, cancellationToken).ConfigureAwait(false);
         foreach (var payload in payloads)
             await output.WriteAsync(payload, cancellationToken).ConfigureAwait(false);
-    }
-
-    /// <summary>
-    /// Encodes an ICO image as a 32-bit BMP payload (BITMAPINFOHEADER + BGRA pixels + AND mask).
-    /// This is the format Windows expects for icon sizes below 256 px.
-    /// </summary>
-    private static byte[] EncodeBmpPayload(SKBitmap image)
-    {
-        var width = image.Width;
-        var height = image.Height;
-        var xorStride = width * 4;
-        var xorSize = xorStride * height;
-        var andStride = ((width + 31) / 32) * 4;
-        var andSize = andStride * height;
-        var payload = new byte[40 + xorSize + andSize];
-
-        BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(0, 4), 40);
-        BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(4, 4), width);
-        BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(8, 4), height * 2);
-        BinaryPrimitives.WriteInt16LittleEndian(payload.AsSpan(12, 2), 1);
-        BinaryPrimitives.WriteInt16LittleEndian(payload.AsSpan(14, 2), 32);
-        BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(16, 4), 0);
-        BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(20, 4), xorSize);
-
-        var xorOffset = 40;
-        var andOffset = xorOffset + xorSize;
-        for (var y = 0; y < height; y++)
-        {
-            var sourceY = height - 1 - y;
-            var rowOffset = xorOffset + y * xorStride;
-            var andRowOffset = andOffset + y * andStride;
-
-            for (var x = 0; x < width; x++)
-            {
-                var color = image.GetPixel(x, sourceY);
-                var pixelOffset = rowOffset + x * 4;
-                payload[pixelOffset] = color.Blue;
-                payload[pixelOffset + 1] = color.Green;
-                payload[pixelOffset + 2] = color.Red;
-                payload[pixelOffset + 3] = color.Alpha;
-
-                if (color.Alpha == 0)
-                    payload[andRowOffset + (x >> 3)] |= (byte)(0x80 >> (x & 7));
-            }
-        }
-
-        return payload;
     }
 }

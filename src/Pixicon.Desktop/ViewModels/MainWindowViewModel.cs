@@ -699,7 +699,7 @@ public sealed class MainWindowViewModel : ObservableObject
         var version = typeof(MainWindowViewModel).Assembly
             .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
         return string.IsNullOrWhiteSpace(version)
-            ? typeof(MainWindowViewModel).Assembly.GetName().Version?.ToString(3) ?? "1.1.3"
+            ? typeof(MainWindowViewModel).Assembly.GetName().Version?.ToString(3) ?? "1.1.4"
             : version.Split('+', 2)[0];
     }
 

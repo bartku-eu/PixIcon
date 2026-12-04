@@ -51,16 +51,22 @@ public static class IconExportService
     public static async Task<IconExportOutcome> ExportPackageAsync(
         string sourcePath,
         string outputDirectory,
-        IReadOnlyList<int> sizes,
-        bool exportIco,
-        bool exportPng,
+        IReadOnlyList<int> icoSizes,
+        IReadOnlyList<int> pngSizes,
         bool preserveAlpha,
         CancellationToken cancellationToken = default)
     {
-        var requested = sizes.Where(size => size > 0).Distinct().OrderBy(size => size).ToArray();
-        var icoSizes = exportIco ? requested.Where(size => size <= MaxIcoSize).ToArray() : [];
-        var pngSizes = exportPng ? requested : [];
-        var renderSizes = icoSizes.Union(pngSizes).OrderBy(size => size).ToArray();
+        var requestedIco = icoSizes
+            .Where(size => size > 0 && size <= MaxIcoSize)
+            .Distinct()
+            .OrderBy(size => size)
+            .ToArray();
+        var requestedPng = pngSizes
+            .Where(size => size > 0)
+            .Distinct()
+            .OrderBy(size => size)
+            .ToArray();
+        var renderSizes = requestedIco.Union(requestedPng).OrderBy(size => size).ToArray();
 
         var icoPath = Path.Combine(outputDirectory, "icon.ico");
 
@@ -77,32 +83,28 @@ public static class IconExportService
             Directory.CreateDirectory(outputDirectory);
 
             var overwritten = 0;
-            if (icoSizes.Length > 0 && File.Exists(icoPath))
+            if (requestedIco.Length > 0 && File.Exists(icoPath))
                 overwritten++;
-            foreach (var size in pngSizes)
+            foreach (var size in requestedPng)
             {
                 if (File.Exists(Path.Combine(outputDirectory, $"{size}.png")))
                     overwritten++;
             }
 
             var pngCount = 0;
-            if (exportPng)
+            foreach (var size in requestedPng)
             {
-                foreach (var (size, bitmap) in rendered)
-                {
-                    cancellationToken.ThrowIfCancellationRequested();
-                    await WritePngAsync(bitmap, Path.Combine(outputDirectory, $"{size}.png"), cancellationToken);
-                    pngCount++;
-                }
+                cancellationToken.ThrowIfCancellationRequested();
+                var bitmap = rendered.First(item => item.Size == size).Bitmap;
+                await WritePngAsync(bitmap, Path.Combine(outputDirectory, $"{size}.png"), cancellationToken);
+                pngCount++;
             }
 
             var icoWritten = false;
-            if (exportIco && icoSizes.Length > 0)
+            if (requestedIco.Length > 0)
             {
-                var icoBitmaps = rendered
-                    .Where(item => item.Size <= MaxIcoSize)
-                    .OrderBy(item => item.Size)
-                    .Select(item => item.Bitmap)
+                var icoBitmaps = requestedIco
+                    .Select(size => rendered.First(item => item.Size == size).Bitmap)
                     .ToArray();
 
                 if (icoBitmaps.Length > 0)
@@ -112,7 +114,7 @@ public static class IconExportService
                 }
             }
 
-            return new IconExportOutcome(icoWritten, pngCount, overwritten, icoSizes);
+            return new IconExportOutcome(icoWritten, pngCount, overwritten, requestedIco);
         }
         finally
         {

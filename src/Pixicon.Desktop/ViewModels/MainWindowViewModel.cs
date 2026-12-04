@@ -44,7 +44,7 @@ public sealed class MainWindowViewModel : ObservableObject
         _sizeChoices = BuildSizeChoices();
         foreach (var choice in _sizeChoices)
             choice.PropertyChanged += SizeChoice_PropertyChanged;
-        SyncLegacySize();
+        SyncPreferences();
 
         ThemeManager.Apply(_preferences.Theme);
     }
@@ -55,6 +55,22 @@ public sealed class MainWindowViewModel : ObservableObject
         .Where(choice => choice.IsSelected)
         .Select(choice => choice.Value)
         .OrderBy(size => size)
+        .ToArray();
+
+    public IReadOnlyList<int> SelectedIcoSizes => _sizeChoices
+        .Where(choice => choice.IsSelected && choice.Format is IconSizeFormat.Ico or IconSizeFormat.IcoAndPng)
+        .Select(choice => choice.Value)
+        .OrderBy(size => size)
+        .ToArray();
+
+    public IReadOnlyList<int> SelectedPngSizes => _sizeChoices
+        .Where(choice => choice.IsSelected && choice.Format is IconSizeFormat.Png or IconSizeFormat.IcoAndPng)
+        .Select(choice => choice.Value)
+        .OrderBy(size => size)
+        .ToArray();
+
+    public IReadOnlyList<IconSizeChoice> ActiveSizeChoices => _sizeChoices
+        .Where(choice => choice.IsSelected)
         .ToArray();
 
     public IReadOnlyList<ChoiceOption> ThemeOptions =>
@@ -106,9 +122,8 @@ public sealed class MainWindowViewModel : ObservableObject
     public string PreserveAlphaTitle => T("settings.preserveAlpha");
     public string AlphaHint => T("settings.alphaHint");
     public string FormatsLabel => T("settings.packageFormats");
-    public string IcoFormatText => T("settings.formatIco");
-    public string PngFormatText => T("settings.formatPng");
     public string IcoSizeHint => T("settings.icoHint");
+    public string SelectAllSizesText => T("button.allSizes");
     public string AppearanceTitle => T("settings.appearance");
     public string ThemeLabel => T("settings.theme");
     public string LanguageLabel => T("settings.language");
@@ -153,7 +168,7 @@ public sealed class MainWindowViewModel : ObservableObject
     public bool CanExport =>
         !IsExporting
         && SelectedSizes.Count > 0
-        && (IsBatchMode ? ExportIco || ExportPng : HasImage);
+        && (IsBatchMode || HasImage);
 
     public bool IsExporting
     {
@@ -181,32 +196,6 @@ public sealed class MainWindowViewModel : ObservableObject
     {
         get => _exportProgressText;
         private set => SetProperty(ref _exportProgressText, value);
-    }
-
-    public bool ExportIco
-    {
-        get => _preferences.ExportIco;
-        set
-        {
-            if (_preferences.ExportIco == value) return;
-            _preferences.ExportIco = value;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(CanExport));
-            PreferencesStore.Save(_preferences);
-        }
-    }
-
-    public bool ExportPng
-    {
-        get => _preferences.ExportPng;
-        set
-        {
-            if (_preferences.ExportPng == value) return;
-            _preferences.ExportPng = value;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(CanExport));
-            PreferencesStore.Save(_preferences);
-        }
     }
 
     public ChoiceOption PendingThemeOption
@@ -358,22 +347,17 @@ public sealed class MainWindowViewModel : ObservableObject
         if (IsExporting) return;
         if (_batchItems.Count == 0) return;
 
-        var sizes = SelectedSizes;
-        if (sizes.Count == 0)
+        var icoSizes = SelectedIcoSizes;
+        var pngSizes = SelectedPngSizes;
+        if (SelectedSizes.Count == 0)
         {
             SetStatus("status.noSizes");
             return;
         }
 
-        if (!ExportIco && !ExportPng)
+        if (icoSizes.Count == 0 && pngSizes.Count == 0)
         {
             SetStatus("status.noFormats");
-            return;
-        }
-
-        if (ExportIco && !ExportPng && sizes.All(size => size > IconExportService.MaxIcoSize))
-        {
-            SetStatus("status.noIcoSizes");
             return;
         }
 
@@ -381,7 +365,7 @@ public sealed class MainWindowViewModel : ObservableObject
         foreach (var item in items)
             item.SetState(BatchItemState.Pending, null, T("batch.status.pending"));
 
-        var options = new BatchExportOptions(destinationRoot, sizes, ExportIco, ExportPng, PreserveAlpha);
+        var options = new BatchExportOptions(destinationRoot, icoSizes, pngSizes, PreserveAlpha);
         _exportCts?.Dispose();
         _exportCts = new CancellationTokenSource();
         var token = _exportCts.Token;
@@ -442,6 +426,12 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     public void CancelExport() => _exportCts?.Cancel();
+
+    public void SelectAllSizes()
+    {
+        foreach (var choice in _sizeChoices)
+            choice.IsSelected = true;
+    }
 
     public void SetStatus(string key, params object?[] arguments)
     {
@@ -613,27 +603,52 @@ public sealed class MainWindowViewModel : ObservableObject
         if (preferred.Count == 0)
             preferred.Add(256);
 
+        var legacyFormat = (_preferences.ExportIco, _preferences.ExportPng) switch
+        {
+            (true, true) => IconSizeFormat.IcoAndPng,
+            (true, false) => IconSizeFormat.Ico,
+            _ => IconSizeFormat.Png
+        };
+
         return SupportedSizes
-            .Select(size => new IconSizeChoice(size, preferred.Contains(size)))
+            .Select(size =>
+            {
+                var format = legacyFormat;
+                if (_preferences.SizeFormats is { } stored &&
+                    stored.TryGetValue(size, out var raw) &&
+                    Enum.TryParse<IconSizeFormat>(raw, ignoreCase: true, out var parsed))
+                {
+                    format = parsed;
+                }
+
+                return new IconSizeChoice(size, preferred.Contains(size), format);
+            })
             .ToList();
     }
 
     private void SizeChoice_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName != nameof(IconSizeChoice.IsSelected)) return;
+        if (e.PropertyName is not (nameof(IconSizeChoice.IsSelected) or nameof(IconSizeChoice.Format))) return;
 
-        SyncLegacySize();
+        SyncPreferences();
         PreferencesStore.Save(_preferences);
         OnPropertyChanged(nameof(SelectedSizes));
+        OnPropertyChanged(nameof(SelectedIcoSizes));
+        OnPropertyChanged(nameof(SelectedPngSizes));
+        OnPropertyChanged(nameof(ActiveSizeChoices));
         OnPropertyChanged(nameof(CanExport));
     }
 
-    private void SyncLegacySize()
+    private void SyncPreferences()
     {
         var sizes = SelectedSizes;
         _preferences.IconSizes = sizes.ToList();
         if (sizes.Count > 0)
             _preferences.IconSize = sizes[0];
+
+        _preferences.SizeFormats = _sizeChoices.ToDictionary(choice => choice.Value, choice => choice.Format.ToString());
+        _preferences.ExportIco = _sizeChoices.Any(choice => choice.IsSelected && choice.Format is IconSizeFormat.Ico or IconSizeFormat.IcoAndPng);
+        _preferences.ExportPng = _sizeChoices.Any(choice => choice.IsSelected && choice.Format is IconSizeFormat.Png or IconSizeFormat.IcoAndPng);
     }
 
     private string T(string key) => _localization.Get(key);
@@ -675,9 +690,8 @@ public sealed class MainWindowViewModel : ObservableObject
         OnPropertyChanged(nameof(PreserveAlphaTitle));
         OnPropertyChanged(nameof(AlphaHint));
         OnPropertyChanged(nameof(FormatsLabel));
-        OnPropertyChanged(nameof(IcoFormatText));
-        OnPropertyChanged(nameof(PngFormatText));
         OnPropertyChanged(nameof(IcoSizeHint));
+        OnPropertyChanged(nameof(SelectAllSizesText));
         OnPropertyChanged(nameof(AppearanceTitle));
         OnPropertyChanged(nameof(ThemeLabel));
         OnPropertyChanged(nameof(LanguageLabel));

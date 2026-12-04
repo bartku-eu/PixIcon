@@ -2,9 +2,8 @@ namespace Pixicon.Desktop.Services;
 
 public sealed record BatchExportOptions(
     string DestinationRoot,
-    IReadOnlyList<int> Sizes,
-    bool ExportIco,
-    bool ExportPng,
+    IReadOnlyList<int> IcoSizes,
+    IReadOnlyList<int> PngSizes,
     bool PreserveAlpha);
 
 public sealed record BatchProgress(
@@ -76,9 +75,8 @@ public static class BatchExportService
                 var outcome = IconExportService.ExportPackageAsync(
                         sourcePath,
                         outputDirectory,
-                        options.Sizes,
-                        options.ExportIco,
-                        options.ExportPng,
+                        options.IcoSizes,
+                        options.PngSizes,
                         options.PreserveAlpha,
                         cancellationToken)
                     .GetAwaiter()

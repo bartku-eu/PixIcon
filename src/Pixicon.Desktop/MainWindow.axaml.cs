@@ -231,11 +231,15 @@ public partial class MainWindow : Window
 
         if (_viewModel.SourcePath is not { } source) return;
 
+        var icoSizes = _viewModel.SelectedIcoSizes;
+        var pngSizes = _viewModel.SelectedPngSizes;
+        var defaultExtension = icoSizes.Count > 0 ? "ico" : "png";
+
         var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
             Title = _viewModel.SaveDialogTitle,
-            SuggestedFileName = $"{Path.GetFileNameWithoutExtension(source)}.ico",
-            DefaultExtension = "ico",
+            SuggestedFileName = $"{Path.GetFileNameWithoutExtension(source)}.{defaultExtension}",
+            DefaultExtension = defaultExtension,
             FileTypeChoices =
             [
                 new FilePickerFileType(_viewModel.IcoFileTypeName) { Patterns = ["*.ico"] },
@@ -248,14 +252,13 @@ public partial class MainWindow : Window
         var extension = Path.GetExtension(path).ToLowerInvariant();
         if (extension is not (".ico" or ".png"))
         {
-            path = Path.ChangeExtension(path, ".ico");
-            extension = ".ico";
+            path = Path.ChangeExtension(path, "." + defaultExtension);
+            extension = "." + defaultExtension;
         }
 
         try
         {
-            var sizes = _viewModel.SelectedSizes;
-            if (sizes.Count == 0)
+            if (_viewModel.SelectedSizes.Count == 0)
             {
                 _viewModel.SetStatus("status.noSizes");
                 return;
@@ -263,9 +266,15 @@ public partial class MainWindow : Window
 
             if (extension == ".png")
             {
-                if (sizes.Count == 1)
+                if (pngSizes.Count == 0)
                 {
-                    await IconExportService.SavePngAsync(source, path, sizes[0], _viewModel.PreserveAlpha);
+                    _viewModel.SetStatus("status.noPngSizes");
+                    return;
+                }
+
+                if (pngSizes.Count == 1)
+                {
+                    await IconExportService.SavePngAsync(source, path, pngSizes[0], _viewModel.PreserveAlpha);
                     _viewModel.SetStatus("status.saved", Path.GetFileName(path));
                 }
                 else
@@ -273,31 +282,29 @@ public partial class MainWindow : Window
                     var directory = Path.GetDirectoryName(path) ?? Path.GetTempPath();
                     var outputDirectory = Path.Combine(directory, Path.GetFileNameWithoutExtension(path));
                     var outcome = await IconExportService.ExportPackageAsync(
-                        source, outputDirectory, sizes, exportIco: false, exportPng: true, _viewModel.PreserveAlpha);
+                        source, outputDirectory, [], pngSizes, _viewModel.PreserveAlpha);
                     _viewModel.SetStatus("status.savedPackage", outcome.PngCount, Path.GetFileName(outputDirectory));
                 }
 
                 return;
             }
 
-            if (sizes.All(size => size > IconExportService.MaxIcoSize))
+            if (icoSizes.Count == 0)
             {
                 _viewModel.SetStatus("status.noIcoSizes");
                 return;
             }
 
-            var included = await IconExportService.SaveIcoAsync(source, path, sizes, _viewModel.PreserveAlpha);
-            var skipped = sizes.Where(size => !included.Contains(size)).ToArray();
-            if (skipped.Length > 0)
-                _viewModel.SetStatus("status.savedIcoLimited", Path.GetFileName(path), string.Join(", ", skipped.Select(size => $"{size} px")));
-            else
-                _viewModel.SetStatus("status.saved", Path.GetFileName(path));
+            await IconExportService.SaveIcoAsync(source, path, icoSizes, _viewModel.PreserveAlpha);
+            _viewModel.SetStatus("status.saved", Path.GetFileName(path));
         }
         catch (Exception ex)
         {
             _viewModel.SetStatus("status.saveFailed", ex.Message);
         }
     }
+
+    private void SelectAllSizes_Click(object? sender, RoutedEventArgs e) => _viewModel.SelectAllSizes();
 
     private async Task ExportPackageAsync()
     {

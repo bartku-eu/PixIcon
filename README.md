@@ -17,7 +17,7 @@ Pixicon is a lightweight desktop image-to-icon converter built with C#, .NET 10,
 - The 512 and 1024 px sizes appear only in the PNG group because the ICO format cannot represent them.
 - Multi-size ICO export packs one entry per ICO size up to 256 px into a single `<name>.ico`. Entries use classic 32-bit BMP payloads so every size is recognized by Windows, not just the 256 px entry.
 - PNG output writes one file per PNG size.
-- Batch export creates a clean package with three subfolders: `source/` keeps the original files, `ico/` holds one multi-size `<name>.ico` per image, and `png/` holds `<name>-<size>.png` files. Progress, cancellation, and per-file errors are reported in the queue.
+- Batch export creates a clean package with three subfolders: `source/` keeps the original files, `ico/` holds one multi-size `<name>.ico` per image plus explicit `<name>-<size>.ico` copies, and `png/` holds `<name>-<size>.png` files. Progress, cancellation, and per-file errors are reported in the queue.
 - Live preview area adapts to the image's aspect ratio; square images use a square frame without side gutters.
 - Optional alpha preservation. When disabled, transparent pixels are composited onto white.
 - Resampling that preserves aspect ratio and centers non-square images on a square transparent or white canvas, with cubic filtering for large downscales.
@@ -35,10 +35,11 @@ Folder and batch exports use the same package structure:
 <output folder>/
   source/          original image files
   ico/             <name>.ico — one multi-size icon per source image
+                   <name>-<size>.ico — one single-size icon per selected ICO size
   png/             <name>-<size>.png — one file per PNG size
 ```
 
-A size selected only in the ICO group appears only inside `ico/<name>.ico`. A size selected only in the PNG group appears only as `png/<name>-<size>.png`. A size selected in both appears in both places.
+A size selected only in the ICO group appears only inside `ico/<name>.ico` and as `ico/<name>-<size>.ico`. A size selected only in the PNG group appears only as `png/<name>-<size>.png`. A size selected in both appears in both places.
 
 ## Run
 

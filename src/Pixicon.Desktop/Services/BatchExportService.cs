@@ -95,6 +95,7 @@ public static class BatchExportService
                             options.IcoSizes,
                             options.PngSizes,
                             options.PreserveAlpha,
+                            writePerSizeIcons: true,
                             cancellationToken),
                         cancellationToken)
                     .GetAwaiter()
@@ -135,7 +136,54 @@ public static class BatchExportService
             }
         }
 
+        WriteReport(options, outcomes);
         return new BatchExportSummary(outcomes);
+    }
+
+    private static void WriteReport(BatchExportOptions options, IReadOnlyList<BatchItemOutcome> outcomes)
+    {
+        try
+        {
+            var lines = new List<string>
+            {
+                "Pixicon package",
+                $"Generated: {DateTime.Now:yyyy-MM-dd HH:mm:ss}",
+                $"ICO sizes: {string.Join(", ", options.IcoSizes)}",
+                $"PNG sizes: {string.Join(", ", options.PngSizes)}",
+                string.Empty
+            };
+
+            foreach (var outcome in outcomes)
+            {
+                lines.Add(Path.GetFileName(outcome.SourcePath));
+                if (!outcome.Success)
+                {
+                    lines.Add("  failed: " + outcome.Error);
+                    lines.Add(string.Empty);
+                    continue;
+                }
+
+                var outputName = Path.GetFileNameWithoutExtension(outcome.IcoPath);
+                if (outcome.IcoWritten)
+                {
+                    lines.Add($"  ico/{outputName}.ico: {string.Join(", ", options.IcoSizes)}");
+                    foreach (var size in options.IcoSizes)
+                        lines.Add($"  ico/{outputName}-{size}.ico: {size}");
+                }
+
+                foreach (var size in options.PngSizes)
+                    lines.Add($"  png/{outputName}-{size}.png");
+
+                lines.Add($"  source/{Path.GetFileName(outcome.SourceCopyPath)}");
+                lines.Add(string.Empty);
+            }
+
+            File.WriteAllLines(Path.Combine(options.DestinationRoot, "report.txt"), lines);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // The report is diagnostic only; a failed write must not fail the export.
+        }
     }
 
     private static string UniqueName(string baseName, HashSet<string> usedNames)

@@ -72,6 +72,7 @@ public static class IconExportService
         IReadOnlyList<int> icoSizes,
         IReadOnlyList<int> pngSizes,
         bool preserveAlpha,
+        bool writePerSizeIcons = false,
         CancellationToken cancellationToken = default)
     {
         var requestedIco = icoSizes
@@ -109,6 +110,17 @@ public static class IconExportService
             var overwritten = 0;
             if (requestedIco.Length > 0 && File.Exists(icoPath))
                 overwritten++;
+            if (writePerSizeIcons)
+            {
+                var icoDirectory = Path.GetDirectoryName(icoPath) ?? string.Empty;
+                var icoBaseName = Path.GetFileNameWithoutExtension(icoPath);
+                foreach (var size in requestedIco)
+                {
+                    if (File.Exists(Path.Combine(icoDirectory, $"{icoBaseName}-{size}.ico")))
+                        overwritten++;
+                }
+            }
+
             foreach (var size in requestedPng)
             {
                 if (File.Exists(Path.Combine(pngDirectory, $"{pngFilePrefix}{size}.png")))
@@ -135,6 +147,22 @@ public static class IconExportService
                 {
                     await WriteIcoAsync(icoBitmaps, icoPath, cancellationToken).ConfigureAwait(false);
                     icoWritten = true;
+                }
+
+                if (writePerSizeIcons)
+                {
+                    var icoDirectory = Path.GetDirectoryName(icoPath) ?? string.Empty;
+                    var icoBaseName = Path.GetFileNameWithoutExtension(icoPath);
+                    foreach (var size in requestedIco)
+                    {
+                        cancellationToken.ThrowIfCancellationRequested();
+                        var bitmap = rendered.First(item => item.Size == size).Bitmap;
+                        await WriteIcoAsync(
+                                new[] { bitmap },
+                                Path.Combine(icoDirectory, $"{icoBaseName}-{size}.ico"),
+                                cancellationToken)
+                            .ConfigureAwait(false);
+                    }
                 }
             }
 

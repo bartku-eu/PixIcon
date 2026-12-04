@@ -17,7 +17,9 @@ public sealed record BatchProgress(
 public sealed record BatchItemOutcome(
     int Index,
     string SourcePath,
-    string OutputDirectory,
+    string SourceCopyPath,
+    string IcoPath,
+    string PngDirectory,
     bool Success,
     bool IcoWritten,
     int PngCount,
@@ -53,9 +55,15 @@ public static class BatchExportService
         IProgress<BatchProgress>? progress = null,
         CancellationToken cancellationToken = default)
     {
-        Directory.CreateDirectory(options.DestinationRoot);
+        var sourceDirectory = Path.Combine(options.DestinationRoot, "source");
+        var icoDirectory = Path.Combine(options.DestinationRoot, "ico");
+        var pngDirectory = Path.Combine(options.DestinationRoot, "png");
+        Directory.CreateDirectory(sourceDirectory);
+        Directory.CreateDirectory(icoDirectory);
+        Directory.CreateDirectory(pngDirectory);
 
-        var usedNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var usedOutputNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var usedSourceNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var outcomes = new List<BatchItemOutcome>(sourcePaths.Count);
 
         for (var index = 0; index < sourcePaths.Count; index++)
@@ -64,18 +72,26 @@ public static class BatchExportService
 
             var sourcePath = sourcePaths[index];
             var baseName = SafeFolderName(Path.GetFileNameWithoutExtension(sourcePath));
-            var folderName = baseName;
-            var suffix = 2;
-            while (!usedNames.Add(folderName))
-                folderName = $"{baseName}-{suffix++}";
+            var outputName = UniqueName(baseName, usedOutputNames);
+            var sourceName = UniqueFileName(Path.GetFileName(sourcePath), usedSourceNames);
 
-            var outputDirectory = Path.Combine(options.DestinationRoot, folderName);
+            var sourceCopyPath = Path.Combine(sourceDirectory, sourceName);
+            var icoPath = Path.Combine(icoDirectory, outputName + ".ico");
+            var pngFilePrefix = outputName + "-";
+
             try
             {
+                var sourceFullPath = Path.GetFullPath(sourcePath);
+                var copyFullPath = Path.GetFullPath(sourceCopyPath);
+                if (!string.Equals(sourceFullPath, copyFullPath, StringComparison.OrdinalIgnoreCase))
+                    File.Copy(sourcePath, sourceCopyPath, overwrite: true);
+
                 var outcome = Task.Run(
                         () => IconExportService.ExportPackageAsync(
                             sourcePath,
-                            outputDirectory,
+                            icoPath,
+                            pngDirectory,
+                            pngFilePrefix,
                             options.IcoSizes,
                             options.PngSizes,
                             options.PreserveAlpha,
@@ -87,7 +103,9 @@ public static class BatchExportService
                 outcomes.Add(new BatchItemOutcome(
                     index,
                     sourcePath,
-                    outputDirectory,
+                    sourceCopyPath,
+                    icoPath,
+                    pngDirectory,
                     true,
                     outcome.IcoWritten,
                     outcome.PngCount,
@@ -102,12 +120,44 @@ public static class BatchExportService
             }
             catch (Exception ex)
             {
-                outcomes.Add(new BatchItemOutcome(index, sourcePath, outputDirectory, false, false, 0, 0, ex.Message));
+                outcomes.Add(new BatchItemOutcome(
+                    index,
+                    sourcePath,
+                    sourceCopyPath,
+                    icoPath,
+                    pngDirectory,
+                    false,
+                    false,
+                    0,
+                    0,
+                    ex.Message));
                 progress?.Report(new BatchProgress(index, index + 1, sourcePaths.Count, Path.GetFileName(sourcePath), false, ex.Message));
             }
         }
 
         return new BatchExportSummary(outcomes);
+    }
+
+    private static string UniqueName(string baseName, HashSet<string> usedNames)
+    {
+        var name = baseName;
+        var suffix = 2;
+        while (!usedNames.Add(name))
+            name = $"{baseName}-{suffix++}";
+
+        return name;
+    }
+
+    private static string UniqueFileName(string fileName, HashSet<string> usedNames)
+    {
+        var name = fileName;
+        var stem = Path.GetFileNameWithoutExtension(fileName);
+        var extension = Path.GetExtension(fileName);
+        var suffix = 2;
+        while (!usedNames.Add(name))
+            name = $"{stem}-{suffix++}{extension}";
+
+        return name;
     }
 
     private static string SafeFolderName(string name)

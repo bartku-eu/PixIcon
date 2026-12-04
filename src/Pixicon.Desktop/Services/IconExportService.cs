@@ -66,7 +66,9 @@ public static class IconExportService
     /// </summary>
     public static async Task<IconExportOutcome> ExportPackageAsync(
         string sourcePath,
-        string outputDirectory,
+        string icoPath,
+        string pngDirectory,
+        string pngFilePrefix,
         IReadOnlyList<int> icoSizes,
         IReadOnlyList<int> pngSizes,
         bool preserveAlpha,
@@ -84,8 +86,6 @@ public static class IconExportService
             .ToArray();
         var renderSizes = requestedIco.Union(requestedPng).OrderBy(size => size).ToArray();
 
-        var icoPath = Path.Combine(outputDirectory, "icon.ico");
-
         using var source = Decode(sourcePath);
         var rendered = new List<(int Size, SKBitmap Bitmap)>(renderSizes.Length);
         try
@@ -96,14 +96,22 @@ public static class IconExportService
                 rendered.Add((size, Render(source, size, preserveAlpha)));
             }
 
-            Directory.CreateDirectory(outputDirectory);
+            if (requestedIco.Length > 0)
+            {
+                var icoDirectory = Path.GetDirectoryName(icoPath);
+                if (!string.IsNullOrEmpty(icoDirectory))
+                    Directory.CreateDirectory(icoDirectory);
+            }
+
+            if (requestedPng.Length > 0)
+                Directory.CreateDirectory(pngDirectory);
 
             var overwritten = 0;
             if (requestedIco.Length > 0 && File.Exists(icoPath))
                 overwritten++;
             foreach (var size in requestedPng)
             {
-                if (File.Exists(Path.Combine(outputDirectory, $"{size}.png")))
+                if (File.Exists(Path.Combine(pngDirectory, $"{pngFilePrefix}{size}.png")))
                     overwritten++;
             }
 
@@ -112,7 +120,7 @@ public static class IconExportService
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var bitmap = rendered.First(item => item.Size == size).Bitmap;
-                await WritePngAsync(bitmap, Path.Combine(outputDirectory, $"{size}.png"), cancellationToken).ConfigureAwait(false);
+                await WritePngAsync(bitmap, Path.Combine(pngDirectory, $"{pngFilePrefix}{size}.png"), cancellationToken).ConfigureAwait(false);
                 pngCount++;
             }
 
@@ -212,9 +220,10 @@ public static class IconExportService
         foreach (var image in images)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            using var png = SKImage.FromBitmap(image).Encode(SKEncodedImageFormat.Png, 100)
-                ?? throw new InvalidOperationException("Nie udało się zakodować obrazu PNG.");
-            payloads.Add(png.ToArray());
+
+            // Windows only reliably reads PNG-compressed ICO entries at 256 px. Use the
+            // classic 32-bit BMP payload for every size so all entries show up on Windows.
+            payloads.Add(EncodeBmpPayload(image));
         }
 
         var directory = new byte[6 + images.Count * 16];
@@ -242,5 +251,52 @@ public static class IconExportService
         await output.WriteAsync(directory, cancellationToken).ConfigureAwait(false);
         foreach (var payload in payloads)
             await output.WriteAsync(payload, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Encodes an ICO image as a 32-bit BMP payload (BITMAPINFOHEADER + BGRA pixels + AND mask).
+    /// This is the format Windows expects for icon sizes below 256 px.
+    /// </summary>
+    private static byte[] EncodeBmpPayload(SKBitmap image)
+    {
+        var width = image.Width;
+        var height = image.Height;
+        var xorStride = width * 4;
+        var xorSize = xorStride * height;
+        var andStride = ((width + 31) / 32) * 4;
+        var andSize = andStride * height;
+        var payload = new byte[40 + xorSize + andSize];
+
+        BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(0, 4), 40);
+        BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(4, 4), width);
+        BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(8, 4), height * 2);
+        BinaryPrimitives.WriteInt16LittleEndian(payload.AsSpan(12, 2), 1);
+        BinaryPrimitives.WriteInt16LittleEndian(payload.AsSpan(14, 2), 32);
+        BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(16, 4), 0);
+        BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(20, 4), xorSize + andSize);
+
+        var xorOffset = 40;
+        var andOffset = xorOffset + xorSize;
+        for (var y = 0; y < height; y++)
+        {
+            var sourceY = height - 1 - y;
+            var rowOffset = xorOffset + y * xorStride;
+            var andRowOffset = andOffset + y * andStride;
+
+            for (var x = 0; x < width; x++)
+            {
+                var color = image.GetPixel(x, sourceY);
+                var pixelOffset = rowOffset + x * 4;
+                payload[pixelOffset] = color.Blue;
+                payload[pixelOffset + 1] = color.Green;
+                payload[pixelOffset + 2] = color.Red;
+                payload[pixelOffset + 3] = color.Alpha;
+
+                if (color.Alpha == 0)
+                    payload[andRowOffset + (x >> 3)] |= (byte)(0x80 >> (x & 7));
+            }
+        }
+
+        return payload;
     }
 }

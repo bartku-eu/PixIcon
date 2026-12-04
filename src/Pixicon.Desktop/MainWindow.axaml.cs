@@ -325,7 +325,8 @@ public partial class MainWindow : Window
             return;
         }
 
-        _viewModel.SetStatus("status.savedSinglePackage", Path.GetFileName(outcome.OutputDirectory));
+        var folderName = Path.GetFileName(root.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
+        _viewModel.SetStatus("status.savedSinglePackage", string.IsNullOrEmpty(folderName) ? root : folderName);
     }
 
     private void SelectAllIcoSizes_Click(object? sender, RoutedEventArgs e) => _viewModel.SelectAllIcoSizes();

@@ -15,8 +15,9 @@ Pixicon is a lightweight desktop image-to-icon converter built with C#, .NET 10,
 - Convert a single image, several dropped files, or an entire folder. A folder becomes a queue with thumbnails, per-file status, and a live preview of the selected item.
 - Choose ICO sizes and PNG sizes independently in two compact groups. A size selected in both groups is saved as ICO + PNG; only in ICO saves just the icon entry; only in PNG saves just the PNG file. Each group has its own All button.
 - The 512 and 1024 px sizes appear only in the PNG group because the ICO format cannot represent them.
-- Multi-size ICO export packs one entry per ICO size up to 256 px into a single `icon.ico`; PNG output writes one file per PNG size.
-- Batch export writes one package per source image: `<name>/icon.ico` and `<name>/<size>.png`. Progress, cancellation, and per-file errors are reported in the queue.
+- Multi-size ICO export packs one entry per ICO size up to 256 px into a single `<name>.ico`. Entries use classic 32-bit BMP payloads so every size is recognized by Windows, not just the 256 px entry.
+- PNG output writes one file per PNG size.
+- Batch export creates a clean package with three subfolders: `source/` keeps the original files, `ico/` holds one multi-size `<name>.ico` per image, and `png/` holds `<name>-<size>.png` files. Progress, cancellation, and per-file errors are reported in the queue.
 - Live preview area adapts to the image's aspect ratio; square images use a square frame without side gutters.
 - Optional alpha preservation. When disabled, transparent pixels are composited onto white.
 - Resampling that preserves aspect ratio and centers non-square images on a square transparent or white canvas, with cubic filtering for large downscales.
@@ -25,6 +26,19 @@ Pixicon is a lightweight desktop image-to-icon converter built with C#, .NET 10,
 - Polish and English (US) UI translations. Add a JSON language file to `Resources/Languages` to make another locale available.
 - A compact, touch-friendly layout designed for small screens and 150% display scaling.
 - Cross-platform desktop UI for Windows and Linux (Fedora and Ubuntu), x64 Intel and AMD.
+
+## Output layout
+
+Folder and batch exports use the same package structure:
+
+```text
+<output folder>/
+  source/          original image files
+  ico/             <name>.ico — one multi-size icon per source image
+  png/             <name>-<size>.png — one file per PNG size
+```
+
+A size selected only in the ICO group appears only inside `ico/<name>.ico`. A size selected only in the PNG group appears only as `png/<name>-<size>.png`. A size selected in both appears in both places.
 
 ## Run
 

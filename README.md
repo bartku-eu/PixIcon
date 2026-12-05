@@ -61,8 +61,7 @@ The UI language defaults to English (US); Polish is available in Settings.
 
 ```powershell
 dotnet build Pixicon.sln -c Release
-dotnet publish src/Pixicon.Desktop/Pixicon.Desktop.csproj -c Release -r win-x64 --self-contained true
-dotnet publish src/Pixicon.Desktop/Pixicon.Desktop.csproj -c Release -r linux-x64 --self-contained true
+dotnet publish src/Pixicon.Desktop/Pixicon.Desktop.csproj -c Release -r win-x64 --self-contained false -p:ApplicationIcon=pixicon.ico -o Releases/Pixicon-<Version>
 ```
 
 The native desktop package should be built for the target OS and architecture. Linux builds target x64 and run on current Fedora and Ubuntu desktops with a supported Avalonia display backend.

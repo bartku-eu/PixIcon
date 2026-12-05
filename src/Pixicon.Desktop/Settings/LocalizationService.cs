@@ -6,7 +6,7 @@ public sealed record LanguageOption(string Code, string DisplayName);
 
 public sealed class LocalizationService
 {
-    private readonly string _languageDirectory = Path.Combine(AppContext.BaseDirectory, "Resources", "Languages");
+    private readonly string _languageDirectory = Path.Combine(AppContext.BaseDirectory, "lang");
     private Dictionary<string, string> _strings = new(StringComparer.OrdinalIgnoreCase);
     private IReadOnlyList<LanguageOption> _languages = [];
 

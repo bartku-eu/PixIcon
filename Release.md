@@ -40,7 +40,7 @@ Owner selected: **Windows only**, framework-dependent.
 
 ## 6. Packaging procedure (current)
 
-1. `dotnet publish src/Pixicon.Desktop/Pixicon.Desktop.csproj -c Release -r win-x64 --self-contained false -p:ApplicationIcon=pixicon.ico -o Releases/Pixicon-<Version>/App`
+1. `dotnet publish src/Pixicon.Desktop/Pixicon.Desktop.csproj -c Release -r win-x64 --self-contained false -p:ApplicationIcon=pixicon.ico -o Releases/Pixicon-<Version>`
 2. Remove native `.pdb` files (`libSkiaSharp.pdb`, `libHarfBuzzSharp.pdb`).
 3. Create `Start Pixicon.cmd` and `README-RC.txt` in the package root.
 4. Verify EXE icon (`wrestool`), deps version, runtime config, languages.

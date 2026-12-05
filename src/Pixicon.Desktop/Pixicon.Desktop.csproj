@@ -17,6 +17,6 @@
     <PackageReference Include="SkiaSharp" Version="3.119.4" />
     <AvaloniaResource Include="pixicon.ico" />
     <AvaloniaResource Include="pixicon.png" />
-    <None Update="Resources\Languages\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Resources\Languages\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="lang\%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

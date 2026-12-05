@@ -1,12 +1,10 @@
 # Pixicon tests
 
-This folder will contain automated tests for Pixicon.
+- `Pixicon.Desktop.Tests/` — functional, file-level and migration tests.
+  Run: `dotnet run --project tests/Pixicon.Desktop.Tests/Pixicon.Desktop.Tests.csproj`
+- `Pixicon.UiTests/` — Avalonia.Headless screenshot harness.
+  Run: `dotnet run --project tests/Pixicon.UiTests/Pixicon.UiTests.csproj`
 
-Planned contents:
-- `Pixicon.Desktop.Tests` — unit and service tests (icon export, batch export,
-  preferences migration, single-save mode).
-- `Pixicon.UiTests` — Avalonia.Headless UI tests and screenshot capture.
+Both projects reference `src/Pixicon.Desktop/Pixicon.Desktop.csproj`.
 
-Current test harnesses live outside the repository (`/tmp/pixvm`, `/tmp/pixshot`)
-and are being migrated here. Do not add generated test output (`bin/`, `obj/`,
-screenshots) to version control.
+Do not commit generated output (`bin/`, `obj/`, screenshots) — see `.gitignore`.

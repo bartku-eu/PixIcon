@@ -2,6 +2,18 @@
 
 Pixicon 1.1.5-rc.1 — Release Candidate (Windows x64, framework-dependent).
 
+## Status
+
+- Phase: RC (Release Candidate)
+- Version: 1.1.5-rc.1
+- Platform: Windows x64 (primary); Linux (Debian/Fedora) pending verification
+- Deployment: framework-dependent (requires .NET 10 Runtime x64)
+
+## Prerequisites
+
+- .NET 10 Desktop Runtime (x64), version 10.0.x
+- Windows 10 or Windows 11, x64
+
 Pixicon is a lightweight desktop image-to-icon converter built with C#, .NET 10, and Avalonia UI. The interface pairs a violet primary accent with warm yellow surfaces: a barely tinted background and purple controls in the light theme, and a deep violet workspace with yellow accents and a yellow window frame in the dark theme. Rounded corners and the custom minimize, maximize, and close buttons are drawn in-app.
 
 ## Screenshots
@@ -53,6 +65,8 @@ dotnet run --project src/Pixicon.Desktop/Pixicon.Desktop.csproj
 ```
 
 On Linux, use the same command from a terminal. The UI and conversion pipeline are cross-platform.
+
+Prerequisites for the published application: .NET 10 Desktop Runtime (x64), version 10.0.x.
 
 The selected theme, language, ICO sizes, PNG sizes, and transparency setting are saved in the user's application data folder.
 The UI language defaults to English (US); Polish is available in Settings.

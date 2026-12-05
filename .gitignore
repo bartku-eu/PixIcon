@@ -9,3 +9,7 @@ publish/
 /artifacts/
 Releases/
 desktop.ini
+
+# Linux dev: ApplicationData resolves to cwd
+/Pixicon/
+/pixicon/

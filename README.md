@@ -1,5 +1,7 @@
 # Pixicon
 
+Pixicon 1.1.5-rc.1 — Release Candidate (Windows x64, framework-dependent).
+
 Pixicon is a lightweight desktop image-to-icon converter built with C#, .NET 10, and Avalonia UI. The interface pairs a violet primary accent with warm yellow surfaces: a barely tinted background and purple controls in the light theme, and a deep violet workspace with yellow accents and a yellow window frame in the dark theme. Rounded corners and the custom minimize, maximize, and close buttons are drawn in-app.
 
 ## Screenshots

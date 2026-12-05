@@ -7,3 +7,5 @@
 *.log
 publish/
 /artifacts/
+Releases/
+desktop.ini

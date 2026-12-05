@@ -65,10 +65,10 @@ Recorded deviations (see `Project.md` section 15 for rationale):
 | Area | Standard | Current Pixicon | Status |
 |---|---|---|---|
 | Standard docs | six files in root | none existed | being added |
-| `tests/` | under `tests/` | external (`/tmp`) | planned migration |
-| `tools/` | scripts under `tools/` | scripts in `.github/workflows` | planned migration |
-| Package layout | EXE in root, no `App/` | `App/` wrapper + ZIP | migration in progress |
-| `.gitignore` | ignore `Releases/` | not ignored | being fixed |
+| `tests/` | under `tests/` | external (`/tmp`) | folders created; migration pending |
+| `tools/` | scripts under `tools/` | scripts in `.github/workflows` | folders created; migration pending |
+| Package layout | EXE in root, no `App/` | `App/` wrapper + ZIP | **migrated** (EXE at root, `lang/`) |
+| `.gitignore` | ignore `Releases/` | not ignored | **fixed** |
 | Design dimensions | 640×420 min, 40 title bar, 20/16 padding | 800×560, 44, 14/4 | documented exception (150% DPI) |
 | Versioning | pre-RTM towards 1.0.0 | 1.1.5-rc.1 (post-1.0) | 1.0.0 already shipped |
 

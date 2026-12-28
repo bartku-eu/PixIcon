@@ -7,7 +7,7 @@
 *.log
 publish/
 /artifacts/
-Releases/
+build-state.lock
 desktop.ini
 
 # Linux dev: ApplicationData resolves to cwd

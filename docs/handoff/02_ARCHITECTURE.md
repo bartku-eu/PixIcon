@@ -1,5 +1,7 @@
 # Pixicon — architektura i decyzje projektowe
 
+> **Uwaga (stan bieżący, faza RC):** ten dokument jest historycznym snapshotem z linii 1.0.0 i nie opisuje obecnego wydawania. Obecna faza to RC z Build ID `YYMMDDNNN` w `build-state.json` (bez wersji semantycznych przed RTM), główny cel to Windows 11 x64 (desktop + Surface Go 2 przy 150%), a Linux jest odłożony po RTM. Testy są w `tests/`, narzędzia w `tools/`, lokalne artefakty w `artifacts/` (bez folderu `Releases/`). Aktualny stan opisują `Project.md`, `README.md`, `Structure.md` i `Release.md`.
+
 ## Warstwy i przepływ danych
 
 1. `Program.Main` buduje aplikację Avalonia z platformą wykrywaną przez Avalonia i fontem Inter. `App` tworzy `MainWindow` dla desktop lifetime.

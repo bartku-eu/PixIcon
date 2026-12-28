@@ -1,0 +1,102 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:chrome="using:Avalonia.Controls.Chrome"
+        xmlns:controls="using:Pixicon.Desktop.Controls"
+        xmlns:vm="using:Pixicon.Desktop.ViewModels"
+        x:Class="Pixicon.Desktop.SizeEditorWindow"
+        x:DataType="vm:SizeEditorViewModel"
+        Title="{Binding WindowTitle}" Icon="/pixicon.ico"
+        Width="500" Height="446" MinWidth="500" MinHeight="446"
+        CanResize="False" WindowStartupLocation="CenterOwner"
+        WindowDecorations="None" ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="42"
+        Background="{DynamicResource AppBackground}" TransparencyLevelHint="Transparent" FontFamily="Inter" FontSize="14">
+  <Border Name="SizeEditorWindowFrame" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource WindowBorder}" BorderThickness="1" CornerRadius="9" Padding="1" ClipToBounds="True">
+    <Grid Name="SizeEditorContent" RowDefinitions="42,*" ClipToBounds="True" SizeChanged="SizeEditorContent_SizeChanged">
+      <Grid Grid.Row="0" ColumnDefinitions="*,44" Background="{DynamicResource SidebarBackground}">
+        <Border Grid.Column="0" Background="Transparent" Padding="18,0,8,0" chrome:WindowDecorationProperties.ElementRole="TitleBar">
+          <TextBlock Text="{Binding WindowTitle}" Foreground="{DynamicResource TextPrimary}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </Border>
+        <Button Grid.Column="1" Classes="caption close" Click="CloseWindow_Click" ToolTip.Tip="{Binding CloseText}" AutomationProperties.Name="{Binding CloseText}">
+          <Path Width="11" Height="11" Stretch="Uniform" Stroke="{DynamicResource CaptionClose}" StrokeThickness="1.5" Data="M 1,1 L 11,11 M 11,1 L 1,11" />
+        </Button>
+      </Grid>
+
+      <Grid Grid.Row="1" Margin="22,16,22,20" RowDefinitions="Auto,Auto,*,Auto">
+        <StackPanel Grid.Row="0" Spacing="3">
+          <TextBlock Text="{Binding Heading}" Foreground="{DynamicResource TextPrimary}" FontSize="21" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding Subtitle}" Foreground="{DynamicResource TextMuted}" FontSize="12" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Margin="0,12,0,0">
+          <Border Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentSoftBorder}" BorderThickness="1" CornerRadius="7" Padding="3">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="2" Width="190">
+              <Button Name="IcoTabButton" Classes="editorTab" Classes.active="{Binding IsIcoTab}"
+                      Command="{Binding SelectIcoTabCommand}" Content="{Binding TabIcoText}"
+                      AutomationProperties.Name="{Binding TabIcoText}" />
+              <Button Grid.Column="1" Name="PngTabButton" Classes="editorTab" Classes.active="{Binding IsPngTab}"
+                      Command="{Binding SelectPngTabCommand}" Content="{Binding TabPngText}"
+                      AutomationProperties.Name="{Binding TabPngText}" />
+            </Grid>
+          </Border>
+          <Button Grid.Column="2" Name="AllSizesButton" Classes="editorAll" Command="{Binding SelectAllCommand}"
+                  AutomationProperties.Name="{Binding AllText}" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Path Classes="buttonIcon" Width="14" Height="14" Data="{StaticResource IconChecklist}" Stroke="{DynamicResource AccentPrimary}" />
+              <TextBlock Text="{Binding AllText}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Margin="0,12,0,0" Spacing="8">
+          <ItemsControl ItemsSource="{Binding Items}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <controls:CenteredGridPanel Columns="3" ColumnSpacing="10" RowSpacing="10" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:SizeEditorItemViewModel">
+                <Button Classes="sizeEditorChip"
+                        Classes.selected="{Binding IsActiveSelected}"
+                        Classes.soft="{Binding IsSoftSelected}"
+                        Command="{Binding ToggleCommand}"
+                        ToolTip.Tip="{Binding ToolTip}"
+                        AutomationProperties.Name="{Binding ToolTip}">
+                  <StackPanel Spacing="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Classes="sizeEditorSize"
+                               Classes.selected="{Binding IsActiveSelected}"
+                               Classes.soft="{Binding IsSoftSelected}"
+                               Text="{Binding Label}" FontSize="14" FontWeight="SemiBold"
+                               HorizontalAlignment="Center" />
+                    <TextBlock Classes="sizeEditorFormat"
+                               Classes.selected="{Binding IsActiveSelected}"
+                               Classes.soft="{Binding IsSoftSelected}"
+                               Text="{Binding FormatLabel}" FontSize="9" FontWeight="SemiBold"
+                               HorizontalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+          <Button Name="CancelButton" Classes="secondary" Click="Cancel_Click" Height="40" MinHeight="40" Padding="16,0"
+                  AutomationProperties.Name="{Binding CancelText}">
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Path Classes="buttonIcon" Data="{StaticResource IconClose}" Stroke="{DynamicResource TextPrimary}" />
+              <TextBlock Text="{Binding CancelText}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Name="SaveSizesButton" Classes="primary" Click="Save_Click" Height="40" MinHeight="40" Padding="16,0"
+                  AutomationProperties.Name="{Binding SaveText}">
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Path Classes="buttonIcon" Data="{StaticResource IconCheck}" Stroke="{DynamicResource PrimaryForeground}" />
+              <TextBlock Text="{Binding SaveText}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

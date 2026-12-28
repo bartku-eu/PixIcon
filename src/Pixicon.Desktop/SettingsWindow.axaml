@@ -5,11 +5,11 @@
         x:Class="Pixicon.Desktop.SettingsWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="{Binding SettingsWindowTitle}" Icon="/pixicon.ico"
-        Width="440" Height="470" MinWidth="400" MinHeight="440"
+        Width="440" Height="520" MinWidth="400" MinHeight="500"
         CanResize="False" WindowStartupLocation="CenterOwner"
         WindowDecorations="None" ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="42"
         Background="{DynamicResource AppBackground}" TransparencyLevelHint="Transparent" FontFamily="Inter" FontSize="14">
-  <Border Name="SettingsWindowFrame" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource WindowBorder}" BorderThickness="1" CornerRadius="18" Padding="1" ClipToBounds="True">
+  <Border Name="SettingsWindowFrame" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource WindowBorder}" BorderThickness="1" CornerRadius="9" Padding="1" ClipToBounds="True">
     <Grid Name="SettingsContent" RowDefinitions="42,*" ClipToBounds="True" SizeChanged="SettingsContent_SizeChanged">
       <Grid Grid.Row="0" ColumnDefinitions="*,44" Background="{DynamicResource SidebarBackground}">
         <Border Grid.Column="0" Background="Transparent" Padding="18,0,8,0" chrome:WindowDecorationProperties.ElementRole="TitleBar">
@@ -20,7 +20,7 @@
         </Button>
       </Grid>
 
-      <Grid Grid.Row="1" Margin="22,18,22,20" RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="12">
+      <Grid Grid.Row="1" Margin="22,18,22,20" RowDefinitions="Auto,Auto,Auto,Auto,*,Auto" RowSpacing="12">
         <StackPanel Spacing="3">
           <TextBlock Text="{Binding SettingsWindowTitle}" Foreground="{DynamicResource TextPrimary}" FontSize="21" FontWeight="SemiBold" />
           <TextBlock Text="{Binding SettingsDescription}" Foreground="{DynamicResource TextMuted}" FontSize="12" TextWrapping="Wrap" />
@@ -40,7 +40,16 @@
           </ComboBox>
         </StackPanel>
 
-        <Border Grid.Row="3" Classes="card" Padding="14" VerticalAlignment="Bottom">
+        <StackPanel Grid.Row="3" Spacing="4">
+          <CheckBox Content="{Binding TrimTransparentMarginsTitle}" IsChecked="{Binding TrimTransparentMargins}"
+                    ToolTip.Tip="{Binding TrimTransparentMarginsHint}"
+                    AutomationProperties.Name="{Binding TrimTransparentMarginsTitle}"
+                    Foreground="{DynamicResource TextPrimary}" FontSize="12" MinHeight="28" Padding="0" />
+          <TextBlock Text="{Binding TrimTransparentMarginsHint}" Foreground="{DynamicResource TextMuted}"
+                     FontSize="10" TextWrapping="Wrap" Margin="26,0,0,0" />
+        </StackPanel>
+
+        <Border Grid.Row="4" Classes="card" Padding="14" VerticalAlignment="Bottom">
           <Grid ColumnDefinitions="64,*" ColumnSpacing="14">
             <Image Source="/pixicon.png" Width="60" Height="60" Stretch="Uniform" VerticalAlignment="Center" />
             <StackPanel Grid.Column="1" Spacing="5" VerticalAlignment="Center">
@@ -52,16 +61,16 @@
           </Grid>
         </Border>
 
-        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
-          <Button Classes="quiet" Click="Cancel_Click" Width="124">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="9">
-              <Path Width="13" Height="13" Stroke="{DynamicResource TextSecondary}" StrokeThickness="1.6" Data="M 2,2 L 12,12 M 12,2 L 2,12" />
+        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+          <Button Classes="secondary" Click="Cancel_Click" Height="40" MinHeight="40" Padding="16,0">
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Path Classes="buttonIcon" Data="{StaticResource IconClose}" Stroke="{DynamicResource TextPrimary}" />
               <TextBlock Text="{Binding CancelText}" VerticalAlignment="Center" />
             </StackPanel>
           </Button>
-          <Button Classes="primary" Click="Save_Click" Width="124">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="9">
-              <Path Width="15" Height="15" Stroke="{DynamicResource PrimaryForeground}" StrokeThickness="1.5" Data="M 2,1 L 10,1 L 13,4 L 13,13 L 1,13 L 1,1 Z M 4,1 L 4,5 L 10,5 L 10,1 M 4,9 L 10,9 L 10,13" />
+          <Button Classes="primary" Click="Save_Click" Height="40" MinHeight="40" Padding="16,0">
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Path Classes="buttonIcon" Data="{StaticResource IconCheck}" Stroke="{DynamicResource PrimaryForeground}" />
               <TextBlock Text="{Binding SettingsSaveText}" VerticalAlignment="Center" />
             </StackPanel>
           </Button>

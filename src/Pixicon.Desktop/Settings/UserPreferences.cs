@@ -22,6 +22,7 @@ public sealed class UserPreferences
     public bool ExportIco { get; set; } = true;
     public bool ExportPng { get; set; } = true;
     public bool PreserveAlpha { get; set; } = true;
+    public bool TrimTransparentMargins { get; set; }
 }
 
 public static class PreferencesStore

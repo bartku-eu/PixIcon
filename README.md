@@ -1,88 +1,96 @@
-# Pixicon
+<p align="center">
+  <img src="assets/icons/icon.png" width="128" alt="Pixicon" />
+</p>
 
-Pixicon 1.1.5-rc.1 — Release Candidate (Windows x64, framework-dependent).
+<h1 align="center">Pixicon</h1>
 
-## Status
+<p align="center">
+  <strong>PL:</strong> Lekki konwerter obrazów na ikony dla Windows — pojedyncze pliki, kolejka folderów, wiele rozmiarów ICO/PNG i podgląd wyniku na żywo.<br />
+  <strong>EN:</strong> A lightweight image-to-icon converter for Windows — single images, folder queues, multi-size ICO/PNG output and live preview.
+</p>
 
-- Phase: RC (Release Candidate)
-- Version: 1.1.5-rc.1
-- Platform: Windows x64 (primary); Linux (Debian/Fedora) pending verification
-- Deployment: framework-dependent (requires .NET 10 Runtime x64)
+<p align="center">
+  Status: <strong>RC</strong> (Release Candidate) · Build <strong>261225018</strong> · Windows 11 x64 (desktop + Surface Go 2 at 150%)
+</p>
 
-## Prerequisites
+## Zrzuty ekranu / Screenshots
 
-- .NET 10 Desktop Runtime (x64), version 10.0.x
-- Windows 10 or Windows 11, x64
-
-Pixicon is a lightweight desktop image-to-icon converter built with C#, .NET 10, and Avalonia UI. The interface pairs a violet primary accent with warm yellow surfaces: a barely tinted background and purple controls in the light theme, and a deep violet workspace with yellow accents and a yellow window frame in the dark theme. Rounded corners and the custom minimize, maximize, and close buttons are drawn in-app.
-
-## Screenshots
-
-| Light | Dark |
+| Jasny / Light | Ciemny / Dark |
 |:---:|:---:|
 | <img src="docs/screenshots/main-light.png" width="470" alt="Pixicon single-image mode in the light theme"> | <img src="docs/screenshots/main-dark.png" width="470" alt="Pixicon single-image mode in the dark theme"> |
 | <img src="docs/screenshots/batch-light.png" width="470" alt="Pixicon folder queue in the light theme"> | <img src="docs/screenshots/batch-dark.png" width="470" alt="Pixicon folder queue in the dark theme"> |
+| <img src="docs/screenshots/preview-light.png" width="470" alt="Pixicon generated-size preview in the light theme"> | <img src="docs/screenshots/preview-dark.png" width="470" alt="Pixicon generated-size preview in the dark theme"> |
 | <img src="docs/screenshots/settings-light.png" width="470" alt="Pixicon settings window in the light theme"> | <img src="docs/screenshots/settings-dark.png" width="470" alt="Pixicon settings window in the dark theme"> |
+| <img src="docs/screenshots/size-editor-light.png" width="470" alt="Pixicon size editor in the light theme"> | <img src="docs/screenshots/size-editor-dark.png" width="470" alt="Pixicon size editor in the dark theme"> |
 
-## Features
+## Funkcje / Features
 
-- Convert a single image, several dropped files, or an entire folder. A folder becomes a queue with thumbnails, per-file status, and a live preview of the selected item.
-- Choose ICO sizes and PNG sizes independently in two compact groups. A size selected in both groups is saved as ICO + PNG; only in ICO saves just the icon entry; only in PNG saves just the PNG file. Each group has its own All button.
-- The 512 and 1024 px sizes appear only in the PNG group because the ICO format cannot represent them.
-- Multi-size ICO export packs one entry per ICO size up to 256 px into a single `<name>.ico`. Entries use PNG payloads with a full alpha channel, and the largest size is written first so Explorer picks a sharp thumbnail.
-- PNG output writes one file per PNG size.
-- Batch export creates a clean package with three subfolders: `source/` keeps the original files, `ico/` holds one multi-size `<name>.ico` per image plus explicit `<name>-<size>.ico` copies, and `png/` holds `<name>-<size>.png` files. A `report.txt` lists every generated file and the entries inside the multi-size icons. Progress, cancellation, and per-file errors are reported in the queue.
-- Live preview area adapts to the image's aspect ratio; square images use a square frame without side gutters.
-- Optional alpha preservation. When disabled, transparent pixels are composited onto white.
-- Resampling that preserves aspect ratio and centers non-square images on a square transparent or white canvas, with cubic filtering for large downscales.
-- A settings sidebar inspired by the Promptly layout, a custom Pixicon app icon, and custom minimize, maximize/restore, and close buttons.
-- Light, dark, and system theme options, with preferences saved on the device.
-- Polish and English (US) UI translations. Add a JSON language file to `Resources/Languages` to make another locale available.
-- A compact, touch-friendly layout designed for small screens and 150% display scaling.
-- Cross-platform desktop UI for Windows and Linux (Fedora and Ubuntu), x64 Intel and AMD.
+### Polski
 
-## Output layout
+- **Tryby pracy:** konwersja pojedynczego obrazu, wielu przeciągniętych plików lub całego folderu z kolejką, miniaturami, statusem per plik i podglądem wybranego elementu.
+- **Presety rozmiarów:** Windows app, Web favicon, ICO only, PNG only, All sizes i Custom; ręczna zmiana w edytorze rozmiarów przełącza selektor na Custom.
+- **Niezależny wybór ICO/PNG:** 7 rozmiarów ICO (16–256 px) i 9 rozmiarów PNG (16–1024 px); 512 i 1024 px są dostępne tylko dla PNG; wybór wspólny zapisuje się jako ICO + PNG.
+- **Eksport ICO:** wiele wpisów w jednym pliku `<name>.ico` (do 256 px), z kanałem alfa i największym rozmiarem na początku.
+- **Eksport PNG i paczki:** jeden plik PNG na rozmiar; eksport folderu tworzy `source/`, `ico/` i/lub `png/` oraz raport postępu, anulowania i błędów.
+- **Przezroczystość i skalowanie:** opcjonalne przycinanie przezroczystych marginesów, zachowanie lub kompozycja alfa na białym tle, skalowanie z zachowaniem proporcji i wygładzaniem.
+- **Podgląd i interfejs:** podgląd wszystkich wygenerowanych rozmiarów, wklejanie obrazu ze schowka (`Ctrl+V`), motywy jasny/ciemny/systemowy, języki PL/EN, układ przyjazny dotykowi i skalowaniu 150%.
 
-Folder and batch exports use the same package structure:
+### English
 
-```text
-<output folder>/
-  source/          original image files
-  ico/             <name>.ico — one multi-size icon per source image
-                   <name>-<size>.ico — one single-size icon per selected ICO size
-  png/             <name>-<size>.png — one file per PNG size
-  report.txt       every generated file and the entries inside each multi-size icon
-```
+- **Modes:** convert a single image, several dropped files or an entire folder with a queue, thumbnails, per-file status and a preview of the selected item.
+- **Size presets:** Windows app, Web favicon, ICO only, PNG only, All sizes and Custom; manually editing sizes in the editor switches the selector to Custom.
+- **Independent ICO/PNG selection:** 7 ICO sizes (16–256 px) and 9 PNG sizes (16–1024 px); 512 and 1024 px are PNG-only; a size selected for both is saved as ICO + PNG.
+- **ICO export:** one multi-size `<name>.ico` (up to 256 px) with full alpha and the largest size written first.
+- **PNG and batch output:** one PNG per selected size; folder export creates `source/`, `ico/` and/or `png/` with progress, cancellation and per-file error reporting.
+- **Transparency and scaling:** optional transparent-margin trim, alpha preservation or compositing onto white, aspect-ratio-preserving resampling with filtering.
+- **Preview and UI:** generated-size preview, clipboard image paste (`Ctrl+V`), light/dark/system themes, PL/EN languages, touch-friendly layout for 150% scaling.
 
-A size selected only in the ICO group appears only inside `ico/<name>.ico` and as `ico/<name>-<size>.ico`. A size selected only in the PNG group appears only as `png/<name>-<size>.png`. A size selected in both appears in both places.
+## Technologia / Tech stack
 
-## Run
+| Obszar / Area | Szczegóły / Details |
+| --- | --- |
+| Język / Language | C# / .NET 10 |
+| UI | Avalonia UI, custom window frame and controls |
+| Grafika / Graphics | SkiaSharp (MIT) |
+| Platforma / Platform | Windows 11 x64 desktop + Surface Go 2 (150%) |
+| Build | `RC · Build 261225018`, Build ID `YYMMDDNNN` w `build-state.json` |
+| Weryfikacja / Verification | Release build, automated desktop tests and Avalonia.Headless UI checks on Linux; native Windows / Surface is the release gate |
 
-Install the .NET 10 SDK, then run:
+## Uruchomienie / Getting started
 
 ```powershell
 dotnet run --project src/Pixicon.Desktop/Pixicon.Desktop.csproj
 ```
 
-On Linux, use the same command from a terminal. The UI and conversion pipeline are cross-platform.
+**PL:** Wymagany .NET 10 SDK do zbudowania oraz .NET 10 Desktop Runtime x64 dla opublikowanej aplikacji. Ustawienia (motyw, język, rozmiary ICO/PNG, przezroczystość, przycinanie) są zapisywane w `%APPDATA%\Pixicon\settings.json`. Język domyślny to angielski (US); polski jest dostępny w Ustawieniach.
 
-Prerequisites for the published application: .NET 10 Desktop Runtime (x64), version 10.0.x.
+**EN:** Requires the .NET 10 SDK to build and the .NET 10 Desktop Runtime x64 for the published app. Settings (theme, language, ICO/PNG sizes, transparency, trim) are saved in `%APPDATA%\Pixicon\settings.json`. The default UI language is English (US); Polish is available in Settings.
 
-The selected theme, language, ICO sizes, PNG sizes, and transparency setting are saved in the user's application data folder.
-The UI language defaults to English (US); Polish is available in Settings.
-
-## Build and publish
+## Budowanie i testy / Build and tests
 
 ```powershell
-dotnet build Pixicon.sln -c Release
-dotnet publish src/Pixicon.Desktop/Pixicon.Desktop.csproj -c Release -r win-x64 --self-contained false -p:ApplicationIcon=pixicon.ico -o Releases/Pixicon-<Version>
+pwsh tools/build.ps1 -Phase RC
+dotnet run --project tests/Pixicon.Desktop.Tests/Pixicon.Desktop.Tests.csproj -c Release --no-build
+dotnet run --project tests/Pixicon.UiTests/Pixicon.UiTests.csproj -c Release --no-build
+pwsh tools/publish.ps1 -Phase RC
+pwsh tools/publish.ps1 -Phase RC -SelfContained
 ```
 
-The native desktop package should be built for the target OS and architecture. Linux builds target x64 and run on current Fedora and Ubuntu desktops with a supported Avalonia display backend.
+**PL:** `tools/publish.ps1` tworzy framework-dependent `artifacts/Pixicon-RC-<BuildID>/`; z `-SelfContained` dodatkowo wariant self-contained `artifacts/Pixicon-RC-<BuildID>-self-contained/`. Paczki milestonowe i GitHub Releases wymagają jawnej zgody właściciela. `Releases/` nie jest już używane.
 
-GitHub Actions builds Windows x64 and Linux x64 packages on pushes and pull requests. Publishing a GitHub Release runs the same builds and attaches both packages to the release.
-The application version is set in `src/Pixicon.Desktop/Pixicon.Desktop.csproj` and is shown in the Settings sidebar.
+**EN:** `tools/publish.ps1` creates framework-dependent `artifacts/Pixicon-RC-<BuildID>/`; with `-SelfContained` it also produces a self-contained `artifacts/Pixicon-RC-<BuildID>-self-contained/`. Milestone packages and GitHub Releases require explicit owner approval. `Releases/` is no longer used.
 
-## License
+## Ograniczenia / Limitations
 
-Image processing uses [SkiaSharp](https://github.com/mono/SkiaSharp), licensed under the MIT license.
+- **PL:** Główny bloker wydania to weryfikacja na fizycznym Windows 11 i Surface Go 2 przy 150% (skalowanie, natywna ramka okna, schowek, wejście). Testy headless nie sprawdzają tych elementów. Wariant self-contained jest przygotowany skryptem, ale nie jest jeszcze zatwierdzonym wydaniem. Linux nie jest budowany; służy tylko do weryfikacji headless.
+- **EN:** The main release gate is verification on real Windows 11 and Surface Go 2 at 150% (scaling, native window chrome, clipboard, input). Headless tests do not cover these. The self-contained variant is script-ready but not yet an approved release. Linux is not a build target; it is used for headless verification only.
+
+## Dokumentacja / Documentation
+
+[Project.md](Project.md) · [Release.md](Release.md) · [Structure.md](Structure.md) · [Github.md](Github.md) · [Design.md](Design.md) · [tools/README.md](tools/README.md) · [docs/handoff/AGENT_START_HERE.md](docs/handoff/AGENT_START_HERE.md)
+
+## Licencja / License
+
+MIT — zobacz [LICENSE](LICENSE). / MIT — see [LICENSE](LICENSE). Image processing uses SkiaSharp, licensed under MIT.
+
+© 2026 Bartosz Kuźduba · [github.com/bartku-eu](https://github.com/bartku-eu)

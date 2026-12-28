@@ -21,6 +21,7 @@
           <SolidColorBrush x:Key="AccentHover">#5C3FBC</SolidColorBrush>
           <SolidColorBrush x:Key="AccentSoft">#F0EAFC</SolidColorBrush>
           <SolidColorBrush x:Key="AccentSoftHover">#E4DBF8</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentSoftBorder">#D9CBF6</SolidColorBrush>
           <SolidColorBrush x:Key="AccentYellow">#DDB733</SolidColorBrush>
           <SolidColorBrush x:Key="AccentYellowSoft">#FCF3D2</SolidColorBrush>
           <SolidColorBrush x:Key="AccentIcon">#6D4FD0</SolidColorBrush>
@@ -55,7 +56,7 @@
           <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush">#EADCB4</SolidColorBrush>
           <Thickness x:Key="ComboBoxDropdownBorderThickness">1</Thickness>
           <Thickness x:Key="ComboBoxDropdownBorderPadding">5</Thickness>
-          <CornerRadius x:Key="OverlayCornerRadius">14</CornerRadius>
+          <CornerRadius x:Key="OverlayCornerRadius">8</CornerRadius>
           <SolidColorBrush x:Key="ComboBoxItemBackground">Transparent</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxItemForeground">#2F2542</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver">#E4DBF8</SolidColorBrush>
@@ -103,6 +104,7 @@
           <SolidColorBrush x:Key="AccentHover">#CCBBFF</SolidColorBrush>
           <SolidColorBrush x:Key="AccentSoft">#3D3162</SolidColorBrush>
           <SolidColorBrush x:Key="AccentSoftHover">#493C73</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentSoftBorder">#6A5790</SolidColorBrush>
           <SolidColorBrush x:Key="AccentYellow">#FFD24D</SolidColorBrush>
           <SolidColorBrush x:Key="AccentYellowSoft">#4A3F20</SolidColorBrush>
           <SolidColorBrush x:Key="AccentIcon">#FFD24D</SolidColorBrush>
@@ -137,7 +139,7 @@
           <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush">#685730</SolidColorBrush>
           <Thickness x:Key="ComboBoxDropdownBorderThickness">1</Thickness>
           <Thickness x:Key="ComboBoxDropdownBorderPadding">5</Thickness>
-          <CornerRadius x:Key="OverlayCornerRadius">14</CornerRadius>
+          <CornerRadius x:Key="OverlayCornerRadius">8</CornerRadius>
           <SolidColorBrush x:Key="ComboBoxItemBackground">Transparent</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxItemForeground">#F7F3FF</SolidColorBrush>
           <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver">#493C73</SolidColorBrush>
@@ -170,21 +172,42 @@
           <SolidColorBrush x:Key="ProgressBarBackground">#3D3162</SolidColorBrush>
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
+      <StreamGeometry x:Key="IconDownload">M 8,2 L 8,10.5 M 4.5,7 L 8,10.5 L 11.5,7 M 2.5,13.5 L 13.5,13.5</StreamGeometry>
+      <StreamGeometry x:Key="IconCheck">M 3,8.5 L 6.5,12 L 13,4.5</StreamGeometry>
+      <StreamGeometry x:Key="IconClose">M 3,3 L 13,13 M 13,3 L 3,13</StreamGeometry>
+      <StreamGeometry x:Key="IconEye">M 1.5,8 C 4,4.5 12,4.5 14.5,8 C 12,11.5 4,11.5 1.5,8 Z M 8,6 A 2,2 0 1 0 8,10 A 2,2 0 1 0 8,6</StreamGeometry>
+      <StreamGeometry x:Key="IconSliders">M 1.5,4 L 5.8,4 M 10.2,4 L 14.5,4 M 1.5,8 L 3.8,8 M 8.2,8 L 14.5,8 M 1.5,12 L 8.8,12 M 13.2,12 L 14.5,12 M 8,1.8 A 2.2,2.2 0 1 0 8,6.2 A 2.2,2.2 0 1 0 8,1.8 M 6,5.8 A 2.2,2.2 0 1 0 6,10.2 A 2.2,2.2 0 1 0 6,5.8 M 11,9.8 A 2.2,2.2 0 1 0 11,14.2 A 2.2,2.2 0 1 0 11,9.8</StreamGeometry>
+      <StreamGeometry x:Key="IconFolder">M 1.8,4.2 L 6,4.2 L 7.6,5.8 L 14.2,5.8 L 14.2,13 L 1.8,13 Z</StreamGeometry>
+      <StreamGeometry x:Key="IconImage">M 2,3 L 14,3 L 14,13 L 2,13 Z M 2,10.8 L 5.8,7 L 9,10.2 L 11,8.2 L 14,11.2 M 5.2,4.8 A 0.9,0.9 0 1 0 5.2,6.6 A 0.9,0.9 0 1 0 5.2,4.8</StreamGeometry>
+      <StreamGeometry x:Key="IconTrash">M 2.5,4.5 L 13.5,4.5 M 5.5,4.5 L 5.5,2.5 L 10.5,2.5 L 10.5,4.5 M 4,4.5 L 4.8,13.5 L 11.2,13.5 L 12,4.5 M 6.8,7 L 6.8,11.2 M 9.2,7 L 9.2,11.2</StreamGeometry>
+      <StreamGeometry x:Key="IconChecklist">M 2,4.5 L 3.5,6 L 6,3 M 8,4.5 L 14,4.5 M 2,10.5 L 3.5,12 L 6,9 M 8,10.5 L 14,10.5</StreamGeometry>
     </ResourceDictionary>
   </Application.Resources>
   <Application.Styles>
     <FluentTheme />
     <Style Selector="Button">
-      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="CornerRadius" Value="7" />
       <Setter Property="Cursor" Value="Hand" />
       <Setter Property="FontSize" Value="13" />
       <Setter Property="MinHeight" Value="44" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Path.buttonIcon">
+      <Setter Property="Width" Value="15" />
+      <Setter Property="Height" Value="15" />
+      <Setter Property="Stretch" Value="Uniform" />
+      <Setter Property="StrokeThickness" Value="1.7" />
+      <Setter Property="StrokeLineCap" Value="Round" />
+      <Setter Property="StrokeJoin" Value="Round" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="Button.primary">
       <Setter Property="Background" Value="{DynamicResource PrimaryBackground}" />
       <Setter Property="Foreground" Value="{DynamicResource PrimaryForeground}" />
       <Setter Property="BorderThickness" Value="0" />
-      <Setter Property="Padding" Value="16,11" />
+      <Setter Property="Padding" Value="16,0" />
       <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
     <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
@@ -199,7 +222,7 @@
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
       <Setter Property="BorderThickness" Value="0" />
-      <Setter Property="Padding" Value="12,9" />
+      <Setter Property="Padding" Value="12,0" />
     </Style>
     <Style Selector="Button.quiet:pointerover /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
@@ -211,7 +234,7 @@
       <Setter Property="MinHeight" Value="44" />
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="BorderThickness" Value="0" />
-      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="CornerRadius" Value="7" />
       <Setter Property="Padding" Value="0" />
       <Setter Property="HorizontalContentAlignment" Value="Center" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -224,7 +247,7 @@
       <Setter Property="Foreground" Value="{DynamicResource Danger}" />
       <Setter Property="BorderBrush" Value="{DynamicResource DangerBorder}" />
       <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="CornerRadius" Value="7" />
       <Setter Property="Padding" Value="12,8" />
       <Setter Property="FontSize" Value="12" />
       <Setter Property="FontWeight" Value="SemiBold" />
@@ -237,10 +260,10 @@
       <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
       <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtle}" />
       <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="CornerRadius" Value="8" />
     </Style>
     <Style Selector="ComboBox">
-      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="CornerRadius" Value="8" />
       <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
       <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
       <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtle}" />
@@ -258,7 +281,7 @@
       <Setter Property="Padding" Value="12,8" />
       <Setter Property="Margin" Value="3,2" />
       <Setter Property="MinHeight" Value="38" />
-      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="CornerRadius" Value="6" />
     </Style>
     <Style Selector="ComboBoxItem:pointerover">
       <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
@@ -277,52 +300,150 @@
       <Setter Property="FontSize" Value="12" />
       <Setter Property="MinHeight" Value="44" />
     </Style>
-    <Style Selector="ToggleButton.sizeChip">
-      <Setter Property="MinHeight" Value="30" />
-      <Setter Property="MinWidth" Value="0" />
-      <Setter Property="Padding" Value="9,4" />
-      <Setter Property="FontSize" Value="12" />
+    <Style Selector="Button.sizeEditorChip">
+      <Setter Property="Height" Value="54" />
+      <Setter Property="MinHeight" Value="54" />
+      <Setter Property="Padding" Value="6,4" />
       <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
       <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
       <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
       <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtle}" />
       <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="HorizontalContentAlignment" Value="Center" />
-      <Setter Property="VerticalContentAlignment" Value="Center" />
       <Setter Property="Cursor" Value="Hand" />
     </Style>
-    <Style Selector="ToggleButton.sizeChip:pointerover">
+    <Style Selector="Button.sizeEditorChip:pointerover">
       <Setter Property="BorderBrush" Value="{DynamicResource AccentPrimary}" />
     </Style>
-    <Style Selector="ToggleButton.sizeChip:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Style Selector="Button.sizeEditorChip:pointerover /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
     </Style>
-    <Style Selector="ToggleButton.sizeChip:checked">
+    <Style Selector="Button.sizeEditorChip.soft">
+      <Setter Property="Background" Value="{DynamicResource AccentSoft}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentSoftBorder}" />
+    </Style>
+    <Style Selector="Button.sizeEditorChip.soft:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
+    </Style>
+    <Style Selector="Button.sizeEditorChip.selected">
       <Setter Property="Background" Value="{DynamicResource PrimaryBackground}" />
       <Setter Property="Foreground" Value="{DynamicResource PrimaryForeground}" />
       <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBackground}" />
-      <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
-    <Style Selector="ToggleButton.sizeChip:checked /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource PrimaryBackground}" />
-    </Style>
-    <Style Selector="ToggleButton.sizeChip:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Style Selector="Button.sizeEditorChip.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Background" Value="{DynamicResource PrimaryHover}" />
     </Style>
-    <Style Selector="Button.sizeAll">
-      <Setter Property="MinHeight" Value="22" />
-      <Setter Property="MinWidth" Value="0" />
-      <Setter Property="Padding" Value="7,1" />
-      <Setter Property="FontSize" Value="10" />
+    <Style Selector="TextBlock.sizeEditorSize">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+    </Style>
+    <Style Selector="TextBlock.sizeEditorSize.soft">
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+    </Style>
+    <Style Selector="TextBlock.sizeEditorSize.selected">
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryForeground}" />
+    </Style>
+    <Style Selector="TextBlock.sizeEditorFormat">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+    </Style>
+    <Style Selector="TextBlock.sizeEditorFormat.soft">
+      <Setter Property="Foreground" Value="{DynamicResource AccentPrimary}" />
+    </Style>
+    <Style Selector="TextBlock.sizeEditorFormat.selected">
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryForeground}" />
+      <Setter Property="Opacity" Value="0.82" />
+    </Style>
+    <Style Selector="Button.previewSizes">
+      <Setter Property="MinHeight" Value="32" />
+      <Setter Property="Height" Value="32" />
+      <Setter Property="Padding" Value="8,0" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Background" Value="{DynamicResource AccentSoft}" />
+      <Setter Property="Foreground" Value="{DynamicResource AccentPrimary}" />
+      <Setter Property="CornerRadius" Value="6" />
+    </Style>
+    <Style Selector="Button.previewSizes:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource AccentPrimary}" />
+    </Style>
+    <Style Selector="Button.previewSizes:disabled">
+      <Setter Property="Opacity" Value="0.45" />
+    </Style>
+    <Style Selector="Button.editorTab">
+      <Setter Property="Height" Value="30" />
+      <Setter Property="MinHeight" Value="30" />
+      <Setter Property="Padding" Value="8,0" />
+      <Setter Property="CornerRadius" Value="5" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Button.editorTab:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
+    </Style>
+    <Style Selector="Button.editorTab.active">
+      <Setter Property="Background" Value="{DynamicResource PrimaryBackground}" />
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryForeground}" />
+    </Style>
+    <Style Selector="Button.editorTab.active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource PrimaryHover}" />
+    </Style>
+    <Style Selector="Button.editorAll">
+      <Setter Property="Height" Value="34" />
+      <Setter Property="MinHeight" Value="34" />
+      <Setter Property="Padding" Value="15,0" />
       <Setter Property="CornerRadius" Value="7" />
       <Setter Property="Background" Value="{DynamicResource AccentSoft}" />
       <Setter Property="Foreground" Value="{DynamicResource AccentPrimary}" />
       <Setter Property="BorderThickness" Value="0" />
-      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
-    <Style Selector="Button.sizeAll:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Style Selector="Button.editorAll:pointerover /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
       <Setter Property="Foreground" Value="{DynamicResource AccentPrimary}" />
+    </Style>
+    <Style Selector="Button.editSizes">
+      <Setter Property="Height" Value="34" />
+      <Setter Property="MinHeight" Value="34" />
+      <Setter Property="Padding" Value="8,0" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="Background" Value="{DynamicResource AccentSoft}" />
+      <Setter Property="Foreground" Value="{DynamicResource AccentPrimary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentSoftBorder}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.editSizes:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource AccentPrimary}" />
+    </Style>
+    <Style Selector="Button.secondary">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtle}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
     </Style>
     <Style Selector="CheckBox">
       <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />

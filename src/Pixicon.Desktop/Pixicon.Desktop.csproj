@@ -2,13 +2,28 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>1.1.5-rc.1</Version>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Phase Condition="'$(Phase)' == ''">RC</Phase>
+    <PythonCommand Condition="'$(PythonCommand)' == '' and '$(OS)' == 'Windows_NT'">python</PythonCommand>
+    <PythonCommand Condition="'$(PythonCommand)' == ''">python3</PythonCommand>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationIcon Condition="'$(OS)' == 'Windows_NT'">pixicon.ico</ApplicationIcon>
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
     <ApplicationManifest Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">app.manifest</ApplicationManifest>
   </PropertyGroup>
+  <Target Name="AllocateBuildId" BeforeTargets="GetAssemblyVersion;GenerateAssemblyInfo">
+    <Exec Condition="'$(BuildId)' == ''" Command="&quot;$(PythonCommand)&quot; &quot;$(MSBuildThisFileDirectory)../../tools/allocate_build_id.py&quot; --phase &quot;$(Phase)&quot;" ConsoleToMSBuild="true" StandardOutputImportance="low">
+      <Output TaskParameter="ConsoleOutput" ItemName="_BuildIdOutput" />
+    </Exec>
+    <PropertyGroup>
+      <BuildId Condition="'$(BuildId)' == ''">@(_BuildIdOutput)</BuildId>
+      <InformationalVersion>$(Phase) Build $(BuildId)</InformationalVersion>
+    </PropertyGroup>
+  </Target>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="12.1.4" />
     <PackageReference Include="Avalonia.Desktop" Version="12.1.4" />

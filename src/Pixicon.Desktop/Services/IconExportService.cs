@@ -36,16 +36,21 @@ public static class IconExportService
     public static SKBitmap Decode(string sourcePath) =>
         SKBitmap.Decode(sourcePath) ?? throw new InvalidDataException("Plik nie zawiera obsługiwanego obrazu.");
 
-    public static SKBitmap Render(SKBitmap source, int size, bool preserveAlpha)
+    public static SKBitmap Render(SKBitmap source, int size, bool preserveAlpha, SKRectI? contentBounds = null)
     {
+        var bounds = contentBounds is { Width: > 0, Height: > 0 }
+            ? contentBounds.Value
+            : new SKRectI(0, 0, source.Width, source.Height);
+
         var bitmap = new SKBitmap(new SKImageInfo(size, size, SKColorType.Rgba8888, SKAlphaType.Premul));
         using (var canvas = new SKCanvas(bitmap))
         {
             canvas.Clear(preserveAlpha ? SKColors.Transparent : SKColors.White);
-            var scale = Math.Min((double)size / source.Width, (double)size / source.Height);
-            var width = (float)Math.Max(1, Math.Round(source.Width * scale));
-            var height = (float)Math.Max(1, Math.Round(source.Height * scale));
+            var scale = Math.Min((double)size / bounds.Width, (double)size / bounds.Height);
+            var width = (float)Math.Max(1, Math.Round(bounds.Width * scale));
+            var height = (float)Math.Max(1, Math.Round(bounds.Height * scale));
             var destination = new SKRect((size - width) / 2, (size - height) / 2, (size + width) / 2, (size + height) / 2);
+            var sourceRect = new SKRect(bounds.Left, bounds.Top, bounds.Left + bounds.Width, bounds.Top + bounds.Height);
 
             // Mitchell keeps small sizes clean when a large source is scaled down a lot.
             var sampling = scale < 0.5
@@ -53,11 +58,49 @@ public static class IconExportService
                 : new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear);
 
             using var sourceImage = SKImage.FromBitmap(source);
-            canvas.DrawImage(sourceImage, destination, sampling);
+            canvas.DrawImage(sourceImage, sourceRect, destination, sampling);
             canvas.Flush();
         }
 
         return bitmap;
+    }
+
+    /// <summary>
+    /// Returns the smallest rectangle that contains every pixel with non-zero alpha.
+    /// Returns null when the image is fully opaque or fully transparent, so trimming
+    /// stays a harmless no-op in both cases.
+    /// </summary>
+    public static SKRectI? GetContentBounds(SKBitmap source)
+    {
+        if (source.Width <= 0 || source.Height <= 0 || source.AlphaType == SKAlphaType.Opaque)
+            return null;
+
+        var left = source.Width;
+        var top = source.Height;
+        var right = -1;
+        var bottom = -1;
+
+        for (var y = 0; y < source.Height; y++)
+        {
+            for (var x = 0; x < source.Width; x++)
+            {
+                if (source.GetPixel(x, y).Alpha == 0)
+                    continue;
+
+                if (x < left) left = x;
+                if (x > right) right = x;
+                if (y < top) top = y;
+                if (y > bottom) bottom = y;
+            }
+        }
+
+        if (right < left || bottom < top)
+            return null;
+
+        if (left == 0 && top == 0 && right == source.Width - 1 && bottom == source.Height - 1)
+            return null;
+
+        return new SKRectI(left, top, right + 1, bottom + 1);
     }
 
     /// <summary>
@@ -73,6 +116,7 @@ public static class IconExportService
         IReadOnlyList<int> pngSizes,
         bool preserveAlpha,
         bool writePerSizeIcons = false,
+        bool trimTransparentMargins = false,
         CancellationToken cancellationToken = default)
     {
         var requestedIco = icoSizes
@@ -88,13 +132,14 @@ public static class IconExportService
         var renderSizes = requestedIco.Union(requestedPng).OrderBy(size => size).ToArray();
 
         using var source = Decode(sourcePath);
+        var contentBounds = trimTransparentMargins ? GetContentBounds(source) : null;
         var rendered = new List<(int Size, SKBitmap Bitmap)>(renderSizes.Length);
         try
         {
             foreach (var size in renderSizes)
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                rendered.Add((size, Render(source, size, preserveAlpha)));
+                rendered.Add((size, Render(source, size, preserveAlpha, contentBounds)));
             }
 
             if (requestedIco.Length > 0)
@@ -187,6 +232,7 @@ public static class IconExportService
         string destinationPath,
         IReadOnlyList<int> sizes,
         bool preserveAlpha,
+        bool trimTransparentMargins = false,
         CancellationToken cancellationToken = default)
     {
         var icoSizes = sizes
@@ -199,13 +245,14 @@ public static class IconExportService
             throw new InvalidOperationException("ICO supports sizes up to 256 px only.");
 
         using var source = Decode(sourcePath);
+        var contentBounds = trimTransparentMargins ? GetContentBounds(source) : null;
         var rendered = new List<SKBitmap>(icoSizes.Length);
         try
         {
             foreach (var size in icoSizes)
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                rendered.Add(Render(source, size, preserveAlpha));
+                rendered.Add(Render(source, size, preserveAlpha, contentBounds));
             }
 
             await WriteIcoAsync(rendered, destinationPath, cancellationToken).ConfigureAwait(false);
@@ -223,11 +270,13 @@ public static class IconExportService
         string destinationPath,
         int size,
         bool preserveAlpha,
+        bool trimTransparentMargins = false,
         CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
         using var source = Decode(sourcePath);
-        using var bitmap = Render(source, size, preserveAlpha);
+        var contentBounds = trimTransparentMargins ? GetContentBounds(source) : null;
+        using var bitmap = Render(source, size, preserveAlpha, contentBounds);
         await WritePngAsync(bitmap, destinationPath, cancellationToken).ConfigureAwait(false);
     }
 

@@ -4,11 +4,11 @@
         xmlns:vm="using:Pixicon.Desktop.ViewModels"
         x:Class="Pixicon.Desktop.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-        Title="{Binding AppName}" Icon="/pixicon.ico" Width="1020" Height="660" MinWidth="800" MinHeight="560"
+        Title="{Binding AppName}" Icon="/pixicon.ico" Width="1020" Height="600" MinWidth="800" MinHeight="580"
         Background="{DynamicResource AppBackground}" TransparencyLevelHint="Transparent" FontFamily="Inter" FontSize="14"
         WindowStartupLocation="CenterScreen" WindowDecorations="None"
         ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="44" SizeChanged="Window_SizeChanged">
-  <Border Name="MainWindowFrame" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource WindowBorder}" BorderThickness="1" CornerRadius="20" Padding="1" ClipToBounds="True">
+  <Border Name="MainWindowFrame" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource WindowBorder}" BorderThickness="1" CornerRadius="10" Padding="1" ClipToBounds="True">
   <Grid Name="WindowContent" Margin="{Binding WindowDecorationMargin, RelativeSource={RelativeSource AncestorType=Window}}" RowDefinitions="44,*" ColumnDefinitions="244,*" ClipToBounds="True" SizeChanged="WindowContent_SizeChanged">
     <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource SidebarBorder}" BorderThickness="0,0,1,0" chrome:WindowDecorationProperties.ElementRole="TitleBar" />
     <Grid Grid.Row="0" Grid.Column="1" ColumnDefinitions="*,Auto" Background="{DynamicResource AppBackground}">
@@ -40,54 +40,49 @@
           </Button>
         </Grid>
 
-        <ScrollViewer Grid.Row="1" Margin="14,4,10,4" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <ScrollViewer Name="SidebarScroll" Grid.Row="1" Margin="14,4,10,4" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled">
           <StackPanel Spacing="4" Margin="0,0,4,0">
             <Border Height="1" Background="{DynamicResource SidebarBorder}" Margin="0,0,0,4" />
             <TextBlock Text="{Binding SettingsTitle}" Foreground="{DynamicResource TextMuted}" FontSize="10" FontWeight="Bold" Margin="2,0,0,1" />
-            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,1">
-              <TextBlock Text="{Binding IcoSizesLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" />
-              <Button Grid.Column="1" Classes="sizeAll" Content="{Binding SelectAllSizesText}" Click="SelectAllIcoSizes_Click"
-                      AutomationProperties.Name="{Binding SelectAllSizesText}" />
+            <Grid ColumnDefinitions="Auto,*" Margin="1,0,0,2">
+              <TextBlock Text="{Binding PresetLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <ComboBox Grid.Column="1" ItemsSource="{Binding PresetOptions}" SelectedItem="{Binding SelectedPresetOption, Mode=TwoWay}"
+                        Margin="6,0,0,0" Height="30" MinHeight="30" Padding="8,3" FontSize="11" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate>
+                    <TextBlock Text="{Binding Label}" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
             </Grid>
-            <ItemsControl ItemsSource="{Binding IcoSizeChoices}">
-              <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                  <WrapPanel Orientation="Horizontal" />
-                </ItemsPanelTemplate>
-              </ItemsControl.ItemsPanel>
-              <ItemsControl.ItemTemplate>
-                <DataTemplate x:DataType="vm:IconSizeChoice">
-                  <ToggleButton Classes="sizeChip" Content="{Binding Label}" IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                ToolTip.Tip="{Binding ToolTip}" AutomationProperties.Name="{Binding ToolTip}"
-                                Margin="0,0,4,4" />
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
+            <Border Classes="card" Padding="10" Margin="0,2,0,1">
+              <StackPanel Spacing="6">
+                <TextBlock Text="{Binding SelectedSizesTitle}" Foreground="{DynamicResource TextMuted}" FontSize="8" FontWeight="Bold" />
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                  <Border Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentSoftBorder}" BorderThickness="1" CornerRadius="5" Padding="7,2" VerticalAlignment="Top">
+                    <TextBlock Text="ICO" Foreground="{DynamicResource AccentPrimary}" FontSize="8.5" FontWeight="Bold" />
+                  </Border>
+                  <TextBlock Grid.Column="1" Text="{Binding SelectedIcoSizesText}" Foreground="{DynamicResource TextSecondary}" FontSize="9.5" TextWrapping="Wrap" VerticalAlignment="Center" />
+                </Grid>
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                  <Border Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentSoftBorder}" BorderThickness="1" CornerRadius="5" Padding="7,2" VerticalAlignment="Top">
+                    <TextBlock Text="PNG" Foreground="{DynamicResource AccentPrimary}" FontSize="8.5" FontWeight="Bold" />
+                  </Border>
+                  <TextBlock Grid.Column="1" Text="{Binding SelectedPngSizesText}" Foreground="{DynamicResource TextSecondary}" FontSize="9.5" TextWrapping="Wrap" VerticalAlignment="Center" />
+                </Grid>
+              </StackPanel>
+            </Border>
+            <Button Classes="editSizes" Click="EditSizes_Click" ToolTip.Tip="{Binding EditSizesText}" AutomationProperties.Name="{Binding EditSizesText}">
+              <StackPanel Orientation="Horizontal" Spacing="7" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Path Classes="buttonIcon" Data="{StaticResource IconSliders}" Stroke="{DynamicResource AccentPrimary}" />
+                <TextBlock Text="{Binding EditSizesText}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <TextBlock Text="{Binding EditSizesHint}" Foreground="{DynamicResource TextMuted}" FontSize="9" TextWrapping="Wrap" Margin="1,0,1,2" />
 
-            <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,1">
-              <TextBlock Text="{Binding PngSizesLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" />
-              <Button Grid.Column="1" Classes="sizeAll" Content="{Binding SelectAllSizesText}" Click="SelectAllPngSizes_Click"
-                      AutomationProperties.Name="{Binding SelectAllSizesText}" />
-            </Grid>
-            <ItemsControl ItemsSource="{Binding PngSizeChoices}">
-              <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                  <WrapPanel Orientation="Horizontal" />
-                </ItemsPanelTemplate>
-              </ItemsControl.ItemsPanel>
-              <ItemsControl.ItemTemplate>
-                <DataTemplate x:DataType="vm:IconSizeChoice">
-                  <ToggleButton Classes="sizeChip" Content="{Binding Label}" IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                ToolTip.Tip="{Binding ToolTip}" AutomationProperties.Name="{Binding ToolTip}"
-                                Margin="0,0,4,4" />
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-            <TextBlock Text="{Binding SizeHint}" Foreground="{DynamicResource TextMuted}" FontSize="9" TextWrapping="Wrap" Margin="1,0,1,2" />
-
-            <Border Background="{DynamicResource SurfaceBackground}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="10" Padding="7" Margin="0,3,0,1">
+            <Border Background="{DynamicResource SurfaceBackground}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="8" Padding="7" Margin="0,3,0,1">
               <Grid ColumnDefinitions="36,*" ColumnSpacing="8">
-                <Border Width="34" Height="34" CornerRadius="7" Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" ClipToBounds="True">
+                <Border Width="34" Height="34" CornerRadius="5" Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" ClipToBounds="True">
                   <Image Source="{Binding PreviewImage}" Stretch="Uniform" />
                 </Border>
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
@@ -96,6 +91,14 @@
                 </StackPanel>
               </Grid>
             </Border>
+            <Button Classes="previewSizes" Click="PreviewSizes_Click"
+                    IsEnabled="{Binding CanPreviewSizes}" ToolTip.Tip="{Binding PreviewSizesText}"
+                    AutomationProperties.Name="{Binding PreviewSizesText}">
+              <StackPanel Orientation="Horizontal" Spacing="7" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Path Classes="buttonIcon" Data="{StaticResource IconEye}" Stroke="{DynamicResource AccentPrimary}" />
+                <TextBlock Text="{Binding PreviewSizesText}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
             <Grid ColumnDefinitions="*,Auto" Margin="1,0,0,0" MinHeight="40">
               <StackPanel Spacing="1" VerticalAlignment="Center">
                 <TextBlock Text="{Binding PreserveAlphaTitle}" Foreground="{DynamicResource TextSecondary}" FontSize="11" FontWeight="SemiBold" TextWrapping="Wrap" />
@@ -108,10 +111,10 @@
 
         <StackPanel Grid.Row="2" Margin="14,0,14,10" Spacing="3">
           <Button Classes="primary" HorizontalAlignment="Stretch" Height="44" Click="SaveIcon_Click" IsEnabled="{Binding CanExport}">
-            <Grid ColumnDefinitions="32,*,32" VerticalAlignment="Center">
-              <Path Grid.Column="0" Width="16" Height="16" HorizontalAlignment="Center" Stroke="{DynamicResource PrimaryForeground}" StrokeThickness="1.7" Data="M 7,1 L 7,9 M 4,6 L 7,9 L 10,6 M 2,11 L 12,11" />
-              <TextBlock Grid.Column="1" Text="{Binding SaveButtonText}" VerticalAlignment="Center" HorizontalAlignment="Center" />
-            </Grid>
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Path Classes="buttonIcon" Data="{StaticResource IconDownload}" Stroke="{DynamicResource PrimaryForeground}" />
+              <TextBlock Text="{Binding SaveButtonText}" VerticalAlignment="Center" />
+            </StackPanel>
           </Button>
           <TextBlock Text="{Binding SaveHintText}" Foreground="{DynamicResource TextMuted}" FontSize="9" TextAlignment="Center" />
           <TextBlock Text="{Binding StatusMessage}" IsVisible="{Binding HasStatusMessage}" Foreground="{DynamicResource TextMuted}" FontSize="9" TextWrapping="Wrap" MinHeight="18" MaxHeight="48" VerticalAlignment="Center" Margin="2,4,2,0" />
@@ -123,28 +126,38 @@
       <Grid Grid.Column="0" RowDefinitions="*,Auto">
         <Grid Grid.Row="0" Name="PreviewHost" ClipToBounds="True" SizeChanged="PreviewHost_SizeChanged">
           <Grid Name="PreviewViewport" HorizontalAlignment="Center" VerticalAlignment="Center" ClipToBounds="True">
-            <Border Name="PreviewCanvas" Background="{DynamicResource SurfaceBackground}" BorderBrush="{DynamicResource PreviewBorder}" BorderThickness="1" CornerRadius="18" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ClipToBounds="True" IsVisible="{Binding HasImage}">
+            <Border Name="PreviewCanvas" Background="{DynamicResource SurfaceBackground}" BorderBrush="{DynamicResource PreviewBorder}" BorderThickness="1" CornerRadius="9" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ClipToBounds="True" IsVisible="{Binding HasImage}">
               <Grid Name="PreviewImageContent" ClipToBounds="True" SizeChanged="PreviewImageContent_SizeChanged">
                 <Image Name="PreviewImageControl" Source="{Binding PreviewImage}" Stretch="Uniform" />
                 <Button Classes="imageRemove" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12" Click="RemoveImage_Click" AutomationProperties.Name="{Binding RemoveImageText}" IsVisible="{Binding !IsBatchMode}">
-                  <StackPanel Orientation="Horizontal" Spacing="7">
-                    <Path Width="14" Height="15" Stroke="{DynamicResource Danger}" StrokeThickness="1.5" Data="M 2,4 L 12,4 M 4,4 L 4,13 L 10,13 L 10,4 M 5,2 L 9,2 M 5,6 L 5,11 M 9,6 L 9,11" />
+                  <StackPanel Orientation="Horizontal" Spacing="7" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Path Classes="buttonIcon" Data="{StaticResource IconTrash}" Stroke="{DynamicResource Danger}" />
                     <TextBlock Text="{Binding RemoveImageText}" VerticalAlignment="Center" />
                   </StackPanel>
                 </Button>
               </Grid>
             </Border>
-            <Border Name="DropOverlay" Background="{DynamicResource SurfaceAlt}" BorderBrush="{DynamicResource PreviewBorder}" BorderThickness="1" CornerRadius="18" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ClipToBounds="True" IsVisible="{Binding ShowDropOverlay}">
+            <Border Name="DropOverlay" Background="{DynamicResource SurfaceAlt}" BorderBrush="{DynamicResource PreviewBorder}" BorderThickness="1" CornerRadius="9" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ClipToBounds="True" IsVisible="{Binding ShowDropOverlay}">
               <Grid Name="DropContentClip" ClipToBounds="True" SizeChanged="DropContentClip_SizeChanged">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="9" Margin="16">
-                  <Border Width="56" Height="56" CornerRadius="18" Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentIcon}" BorderThickness="1" HorizontalAlignment="Center">
+                  <Border Width="56" Height="56" CornerRadius="9" Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentIcon}" BorderThickness="1" HorizontalAlignment="Center">
                     <Path Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform" Stroke="{DynamicResource AccentIcon}" StrokeThickness="1.8" StrokeLineCap="Round" Data="M 10,2 L 10,18 M 2,10 L 18,10" />
                   </Border>
                   <TextBlock Text="{Binding DropTitle}" Foreground="{DynamicResource TextPrimary}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" TextAlignment="Center" />
                   <TextBlock Text="{Binding DropHint}" Foreground="{DynamicResource TextMuted}" FontSize="12" HorizontalAlignment="Center" TextAlignment="Center" />
                   <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" Margin="0,2,0,0">
-                    <Button Classes="quiet" Content="{Binding ChooseImageText}" Click="ChooseImage_Click" />
-                    <Button Classes="quiet" Content="{Binding ChooseFolderText}" Click="ChooseFolder_Click" />
+                    <Button Classes="quiet" Click="ChooseImage_Click" AutomationProperties.Name="{Binding ChooseImageText}">
+                      <StackPanel Orientation="Horizontal" Spacing="7" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Path Classes="buttonIcon" Data="{StaticResource IconImage}" Stroke="{DynamicResource TextSecondary}" />
+                        <TextBlock Text="{Binding ChooseImageText}" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </Button>
+                    <Button Classes="quiet" Click="ChooseFolder_Click" AutomationProperties.Name="{Binding ChooseFolderText}">
+                      <StackPanel Orientation="Horizontal" Spacing="7" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Path Classes="buttonIcon" Data="{StaticResource IconFolder}" Stroke="{DynamicResource TextSecondary}" />
+                        <TextBlock Text="{Binding ChooseFolderText}" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </Button>
                   </StackPanel>
                   <TextBlock Text="{Binding SupportedFormatsText}" Foreground="{DynamicResource TextMuted}" FontSize="10" HorizontalAlignment="Center" />
                 </StackPanel>
@@ -157,8 +170,18 @@
         </Grid>
         <StackPanel Grid.Row="1" HorizontalAlignment="Center" Spacing="2" Margin="0,8,0,0" IsVisible="{Binding HasImage}">
           <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
-            <Button Classes="quiet" Content="{Binding ChangeImageText}" Click="ChooseImage_Click" Padding="16,8" />
-            <Button Classes="quiet" Content="{Binding ChooseFolderText}" Click="ChooseFolder_Click" Padding="16,8" />
+            <Button Classes="quiet" Click="ChooseImage_Click" Padding="12,0" Height="36" MinHeight="36" AutomationProperties.Name="{Binding ChangeImageText}">
+              <StackPanel Orientation="Horizontal" Spacing="7" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Path Classes="buttonIcon" Data="{StaticResource IconImage}" Stroke="{DynamicResource TextSecondary}" />
+                <TextBlock Text="{Binding ChangeImageText}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Classes="quiet" Click="ChooseFolder_Click" Padding="12,0" Height="36" MinHeight="36" AutomationProperties.Name="{Binding ChooseFolderText}">
+              <StackPanel Orientation="Horizontal" Spacing="7" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Path Classes="buttonIcon" Data="{StaticResource IconFolder}" Stroke="{DynamicResource TextSecondary}" />
+                <TextBlock Text="{Binding ChooseFolderText}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
           </StackPanel>
           <TextBlock Text="{Binding FileName}" Foreground="{DynamicResource TextMuted}" FontSize="10" MaxWidth="320" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" />
         </StackPanel>
@@ -174,7 +197,12 @@
           <StackPanel Grid.Row="1" Spacing="3" IsVisible="{Binding IsExporting}">
             <ProgressBar Minimum="0" Maximum="{Binding ExportTotal}" Value="{Binding ExportProgress}" />
             <TextBlock Text="{Binding ExportProgressText}" Foreground="{DynamicResource TextMuted}" FontSize="10" />
-            <Button Classes="quiet" Content="{Binding CancelExportText}" Click="CancelExport_Click" HorizontalAlignment="Stretch" Padding="8,5" MinHeight="30" />
+            <Button Classes="quiet" Click="CancelExport_Click" HorizontalAlignment="Stretch" Padding="8,0" MinHeight="32" Height="32" AutomationProperties.Name="{Binding CancelExportText}">
+              <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Path Classes="buttonIcon" Data="{StaticResource IconClose}" Stroke="{DynamicResource TextSecondary}" />
+                <TextBlock Text="{Binding CancelExportText}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
           </StackPanel>
 
           <ListBox Grid.Row="2" ItemsSource="{Binding BatchItems}" SelectedItem="{Binding SelectedBatchItem, Mode=TwoWay}"
@@ -183,7 +211,7 @@
             <ListBox.ItemTemplate>
               <DataTemplate x:DataType="vm:BatchItemViewModel">
                 <Grid ColumnDefinitions="38,*,Auto" ColumnSpacing="8" ToolTip.Tip="{Binding Error}">
-                  <Border Width="36" Height="36" CornerRadius="7" Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" ClipToBounds="True">
+                  <Border Width="36" Height="36" CornerRadius="5" Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" ClipToBounds="True">
                     <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" />
                   </Border>
                   <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
@@ -198,19 +226,33 @@
           </ListBox>
 
           <StackPanel Grid.Row="3" Spacing="2" IsVisible="{Binding !IsExporting}">
-            <Button Classes="quiet" Content="{Binding RemoveImageText}" Click="RemoveImage_Click"
-                    HorizontalAlignment="Stretch" Padding="6,5" MinHeight="28" FontSize="11" />
-            <Button Classes="quiet" Content="{Binding ClearQueueText}" Click="ClearQueue_Click"
-                    HorizontalAlignment="Stretch" Padding="6,5" MinHeight="28" FontSize="11" />
+            <Button Classes="quiet" Click="RemoveImage_Click"
+                    HorizontalAlignment="Stretch" Padding="6,0" MinHeight="32" Height="32" FontSize="11" AutomationProperties.Name="{Binding RemoveImageText}">
+              <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Path Classes="buttonIcon" Data="{StaticResource IconTrash}" Stroke="{DynamicResource TextSecondary}" />
+                <TextBlock Text="{Binding RemoveImageText}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Classes="quiet" Click="ClearQueue_Click"
+                    HorizontalAlignment="Stretch" Padding="6,0" MinHeight="32" Height="32" FontSize="11" AutomationProperties.Name="{Binding ClearQueueText}">
+              <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Path Classes="buttonIcon" Data="{StaticResource IconTrash}" Stroke="{DynamicResource TextSecondary}" />
+                <TextBlock Text="{Binding ClearQueueText}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
           </StackPanel>
         </Grid>
       </Border>
     </Grid>
 
-    <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Width="6" HorizontalAlignment="Left" Background="Transparent" ZIndex="100" PointerPressed="ResizeWest_PointerPressed" />
-    <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Width="6" HorizontalAlignment="Right" Background="Transparent" ZIndex="100" PointerPressed="ResizeEast_PointerPressed" />
-    <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Height="6" VerticalAlignment="Top" Background="Transparent" ZIndex="100" PointerPressed="ResizeNorth_PointerPressed" />
-    <Border Grid.RowSpan="2" Grid.ColumnSpan="2" Height="6" VerticalAlignment="Bottom" Background="Transparent" ZIndex="100" PointerPressed="ResizeSouth_PointerPressed" />
+    <Border Name="ResizeWest" Grid.RowSpan="2" Grid.ColumnSpan="2" Width="8" HorizontalAlignment="Left" Background="Transparent" ZIndex="100" Cursor="SizeWestEast" PointerPressed="ResizeWest_PointerPressed" />
+    <Border Name="ResizeEast" Grid.RowSpan="2" Grid.ColumnSpan="2" Width="8" HorizontalAlignment="Right" Background="Transparent" ZIndex="100" Cursor="SizeWestEast" PointerPressed="ResizeEast_PointerPressed" />
+    <Border Name="ResizeNorth" Grid.RowSpan="2" Grid.ColumnSpan="2" Height="8" VerticalAlignment="Top" Background="Transparent" ZIndex="100" Cursor="SizeNorthSouth" PointerPressed="ResizeNorth_PointerPressed" />
+    <Border Name="ResizeSouth" Grid.RowSpan="2" Grid.ColumnSpan="2" Height="8" VerticalAlignment="Bottom" Background="Transparent" ZIndex="100" Cursor="SizeNorthSouth" PointerPressed="ResizeSouth_PointerPressed" />
+    <Border Name="ResizeNorthWest" Grid.RowSpan="2" Grid.ColumnSpan="2" Width="14" Height="14" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Transparent" ZIndex="101" Cursor="TopLeftCorner" PointerPressed="ResizeNorthWest_PointerPressed" />
+    <Border Name="ResizeNorthEast" Grid.RowSpan="2" Grid.ColumnSpan="2" Width="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Top" Background="Transparent" ZIndex="101" Cursor="TopRightCorner" PointerPressed="ResizeNorthEast_PointerPressed" />
+    <Border Name="ResizeSouthWest" Grid.RowSpan="2" Grid.ColumnSpan="2" Width="14" Height="14" HorizontalAlignment="Left" VerticalAlignment="Bottom" Background="Transparent" ZIndex="101" Cursor="BottomLeftCorner" PointerPressed="ResizeSouthWest_PointerPressed" />
+    <Border Name="ResizeSouthEast" Grid.RowSpan="2" Grid.ColumnSpan="2" Width="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="Transparent" ZIndex="101" Cursor="BottomRightCorner" PointerPressed="ResizeSouthEast_PointerPressed" />
   </Grid>
   </Border>
 </Window>

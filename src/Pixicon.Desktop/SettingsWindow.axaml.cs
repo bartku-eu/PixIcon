@@ -16,8 +16,8 @@ public partial class SettingsWindow : Window
         ConfigureWindowSurface();
         Opened += (_, _) =>
         {
-            ApplyRoundedClip(SettingsContent, 17);
-            RoundedWindowRegion.Apply(this, 18);
+            ApplyRoundedClip(SettingsContent, 8);
+            RoundedWindowRegion.Apply(this, 9);
         };
         ScalingChanged += (_, _) => QueueWindowShapeRefresh();
         PositionChanged += (_, _) => QueueWindowShapeRefresh();
@@ -34,8 +34,8 @@ public partial class SettingsWindow : Window
         Dispatcher.UIThread.Post(() =>
         {
             _shapeRefreshQueued = false;
-            ApplyRoundedClip(SettingsContent, 17);
-            RoundedWindowRegion.Apply(this, 18);
+            ApplyRoundedClip(SettingsContent, 8);
+            RoundedWindowRegion.Apply(this, 9);
         }, DispatcherPriority.Loaded);
     }
 
@@ -50,7 +50,7 @@ public partial class SettingsWindow : Window
         Background = Brushes.Transparent;
     }
 
-    private void SettingsContent_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(SettingsContent, 17);
+    private void SettingsContent_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(SettingsContent, 8);
 
     private static void ApplyRoundedClip(Control control, double radius)
     {

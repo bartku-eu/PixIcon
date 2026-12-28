@@ -1,0 +1,84 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:chrome="using:Avalonia.Controls.Chrome"
+        xmlns:vm="using:Pixicon.Desktop.ViewModels"
+        x:Class="Pixicon.Desktop.SizePreviewWindow"
+        x:DataType="vm:SizePreviewViewModel"
+        Title="{Binding WindowTitle}" Icon="/pixicon.ico"
+        Width="760" Height="650" MinWidth="620" MinHeight="460" CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        WindowDecorations="None" ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="42"
+        Background="{DynamicResource AppBackground}" TransparencyLevelHint="Transparent" FontFamily="Inter" FontSize="14">
+  <Border Name="PreviewWindowFrame" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource WindowBorder}" BorderThickness="1" CornerRadius="9" Padding="1" ClipToBounds="True">
+    <Grid Name="PreviewWindowContent" RowDefinitions="42,*" ClipToBounds="True" SizeChanged="PreviewWindowContent_SizeChanged">
+      <Grid Grid.Row="0" ColumnDefinitions="*,44" Background="{DynamicResource SidebarBackground}">
+        <Border Grid.Column="0" Background="Transparent" Padding="18,0,8,0" chrome:WindowDecorationProperties.ElementRole="TitleBar">
+          <TextBlock Text="{Binding WindowTitle}" Foreground="{DynamicResource TextPrimary}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </Border>
+        <Button Grid.Column="1" Classes="caption close" Click="CloseWindow_Click" ToolTip.Tip="{Binding CloseText}" AutomationProperties.Name="{Binding CloseText}">
+          <Path Width="11" Height="11" Stretch="Uniform" Stroke="{DynamicResource CaptionClose}" StrokeThickness="1.5" Data="M 1,1 L 11,11 M 11,1 L 1,11" />
+        </Button>
+      </Grid>
+
+      <Grid Grid.Row="1" Margin="22,16,22,20" RowDefinitions="Auto,Auto,*" RowSpacing="12">
+        <StackPanel Spacing="3">
+          <TextBlock Text="{Binding WindowTitle}" Foreground="{DynamicResource TextPrimary}" FontSize="21" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding Subtitle}" Foreground="{DynamicResource TextMuted}" FontSize="12" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <TextBlock Text="{Binding BackgroundLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+          <ComboBox ItemsSource="{Binding BackgroundOptions}" SelectedItem="{Binding SelectedBackgroundOption, Mode=TwoWay}"
+                    Width="156" Height="32" MinHeight="32" Padding="9,3" FontSize="12">
+            <ComboBox.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding Label}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+        </StackPanel>
+
+        <Grid Grid.Row="2">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding ShowItems}">
+            <ItemsControl ItemsSource="{Binding Items}" Margin="0,0,4,0" VerticalAlignment="Top">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Columns="3" ColumnSpacing="8" RowSpacing="8" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:SizePreviewItem">
+                  <Border Classes="card" Padding="10" VerticalAlignment="Top">
+                    <StackPanel Spacing="7">
+                      <Border Height="112" CornerRadius="6" ClipToBounds="True"
+                              Background="{Binding BackgroundBrush}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1">
+                        <Image Source="{Binding Image}" Stretch="Uniform" Margin="8" />
+                      </Border>
+                      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                        <TextBlock Text="{Binding Label}" Foreground="{DynamicResource TextPrimary}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <Border Grid.Column="1" Background="{DynamicResource AccentSoft}" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+                          <TextBlock Text="{Binding FormatLabel}" Foreground="{DynamicResource AccentPrimary}" FontSize="9" FontWeight="SemiBold" />
+                        </Border>
+                      </Grid>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+
+          <TextBlock Text="{Binding LoadingText}" IsVisible="{Binding ShowLoading}"
+                     Foreground="{DynamicResource TextSecondary}" FontSize="13"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+          <TextBlock Text="{Binding EmptyText}" IsVisible="{Binding ShowEmpty}"
+                     Foreground="{DynamicResource TextMuted}" FontSize="13"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+          <TextBlock Text="{Binding ErrorMessage}" IsVisible="{Binding ShowError}"
+                     Foreground="{DynamicResource Danger}" FontSize="12" TextWrapping="Wrap"
+                     MaxWidth="520" TextAlignment="Center"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Grid>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

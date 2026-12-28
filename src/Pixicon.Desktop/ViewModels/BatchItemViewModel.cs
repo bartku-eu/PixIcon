@@ -13,14 +13,20 @@ public enum BatchItemState
 
 public sealed class BatchItemViewModel : ObservableObject, IDisposable
 {
+    private readonly bool _isTemporary;
     private Bitmap? _thumbnail;
     private BatchItemState _state = BatchItemState.Pending;
     private string _statusText = string.Empty;
     private string? _error;
 
-    public BatchItemViewModel(string sourcePath) => SourcePath = sourcePath;
+    public BatchItemViewModel(string sourcePath, bool isTemporary = false)
+    {
+        SourcePath = sourcePath;
+        _isTemporary = isTemporary;
+    }
 
     public string SourcePath { get; }
+    public bool IsTemporary => _isTemporary;
     public string FileName => Path.GetFileName(SourcePath);
 
     public Bitmap? Thumbnail
@@ -68,5 +74,16 @@ public sealed class BatchItemViewModel : ObservableObject, IDisposable
     {
         Thumbnail?.Dispose();
         Thumbnail = null;
+        if (!_isTemporary) return;
+
+        try
+        {
+            if (File.Exists(SourcePath))
+                File.Delete(SourcePath);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Temporary clipboard files are best-effort cleanup.
+        }
     }
 }

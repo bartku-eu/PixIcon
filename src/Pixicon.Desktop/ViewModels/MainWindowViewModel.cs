@@ -1,5 +1,4 @@
 using System.Collections.ObjectModel;
-using System.Reflection;
 using Avalonia.Media.Imaging;
 using Pixicon.Desktop.Infrastructure;
 using Pixicon.Desktop.Services;
@@ -7,7 +6,7 @@ using Pixicon.Desktop.Settings;
 
 namespace Pixicon.Desktop.ViewModels;
 
-public sealed class MainWindowViewModel : ObservableObject
+public sealed class MainWindowViewModel : ObservableObject, IDisposable
 {
     private static readonly int[] SupportedSizes = [16, 24, 32, 48, 64, 128, 256, 512, 1024];
 
@@ -30,6 +29,10 @@ public sealed class MainWindowViewModel : ObservableObject
     private int _exportTotal;
     private string _exportProgressText = string.Empty;
     private int _previewRequest;
+    private string _selectedPresetId = SizePresets.CustomId;
+    private string? _temporarySingleSourcePath;
+    private bool _applyingPreset;
+    private bool _disposed;
 
     public MainWindowViewModel()
     {
@@ -43,6 +46,7 @@ public sealed class MainWindowViewModel : ObservableObject
         _pendingLanguage = _preferences.Language;
 
         (_icoChoices, _pngChoices) = BuildSizeChoices();
+        _selectedPresetId = SizePresets.Resolve(SelectedIcoSizes, SelectedPngSizes);
         foreach (var choice in _icoChoices.Concat(_pngChoices))
             choice.PropertyChanged += SizeChoice_PropertyChanged;
         SyncPreferences();
@@ -89,6 +93,8 @@ public sealed class MainWindowViewModel : ObservableObject
         set
         {
             if (!SetProperty(ref _selectedBatchItem, value)) return;
+            OnPropertyChanged(nameof(PreviewSourcePath));
+            OnPropertyChanged(nameof(CanPreviewSizes));
             if (value is not null)
                 _ = ShowPreviewAsync(value.SourcePath);
         }
@@ -102,25 +108,55 @@ public sealed class MainWindowViewModel : ObservableObject
             if (!SetProperty(ref _previewImage, value)) return;
             OnPropertyChanged(nameof(HasImage));
             OnPropertyChanged(nameof(CanExport));
+            OnPropertyChanged(nameof(CanPreviewSizes));
             OnPropertyChanged(nameof(ShowDropOverlay));
             OnPropertyChanged(nameof(ShowPreviewUnavailable));
         }
     }
 
     public string? SourcePath { get => _sourcePath; private set => SetProperty(ref _sourcePath, value); }
+    public string? PreviewSourcePath => IsBatchMode ? _selectedBatchItem?.SourcePath ?? SourcePath : SourcePath;
     public string FileName => SourcePath is null ? T("file.none") : Path.GetFileName(SourcePath);
     public string StatusMessage => HasStatusMessage ? Format(_statusKey, _statusArguments) : string.Empty;
     public string AppName => "Pixicon";
     public string BrandTagline => T("app.tagline");
     public string SettingsTitle => T("settings.title");
-    public string IcoSizesLabel => T("settings.icoSizes");
-    public string PngSizesLabel => T("settings.pngSizes");
-    public string SizeHint => T("settings.sizeHint");
+    public string PresetLabel => T("settings.preset");
+    public string SelectedSizesTitle => T("settings.selectedSizes");
+    public string SelectedIcoSizesText => SizesSummary(SelectedIcoSizes);
+    public string SelectedPngSizesText => SizesSummary(SelectedPngSizes);
+    public string EditSizesText => T("button.editSizes");
+    public string EditSizesHint => T("settings.editSizesHint");
+    public IReadOnlyList<ChoiceOption> PresetOptions => SizePresets.BuiltIn
+        .Select(preset => new ChoiceOption(preset.Id, T(preset.LabelKey)))
+        .Append(new ChoiceOption(SizePresets.CustomId, T("preset.custom")))
+        .ToArray();
+
+    public ChoiceOption SelectedPresetOption
+    {
+        get => PresetOptions.FirstOrDefault(option => option.Value == _selectedPresetId)
+            ?? PresetOptions[^1];
+        set
+        {
+            if (value is null || value.Value == _selectedPresetId) return;
+            if (value.Value == SizePresets.CustomId)
+            {
+                _selectedPresetId = SizePresets.CustomId;
+                OnPropertyChanged();
+                return;
+            }
+
+            ApplyPreset(value.Value);
+        }
+    }
+
     public string IconPreviewTitle => T("settings.iconPreview");
     public string IconPreviewHint => T("settings.iconPreviewHint");
+    public string PreviewSizesText => T("button.previewSizes");
     public string PreserveAlphaTitle => T("settings.preserveAlpha");
     public string AlphaHint => T("settings.alphaHint");
-    public string SelectAllSizesText => T("button.allSizes");
+    public string TrimTransparentMarginsTitle => T("settings.trimMargins");
+    public string TrimTransparentMarginsHint => T("settings.trimMarginsHint");
     public string AppearanceTitle => T("settings.appearance");
     public string ThemeLabel => T("settings.theme");
     public string LanguageLabel => T("settings.language");
@@ -154,7 +190,7 @@ public sealed class MainWindowViewModel : ObservableObject
     public string QueueTitle => T("batch.title");
     public string QueueCountText => Format("batch.count", BatchItems.Count);
     public string CopyrightText => Format("about.copyright", [DateTime.Now.Year]);
-    public string BuildVersionText => Format("about.version", [GetVersion()]);
+    public string BuildVersionText => BuildMetadata.Display;
     public bool HasStatusMessage => !string.IsNullOrWhiteSpace(_statusKey);
     public bool HasImage => PreviewImage is not null;
     public bool IsBatchMode => _batchItems.Count > 0;
@@ -167,6 +203,11 @@ public sealed class MainWindowViewModel : ObservableObject
         && (SelectedIcoSizes.Count > 0 || SelectedPngSizes.Count > 0)
         && (IsBatchMode || HasImage);
 
+    public bool CanPreviewSizes =>
+        !IsExporting
+        && HasImage
+        && (SelectedIcoSizes.Count > 0 || SelectedPngSizes.Count > 0);
+
     public bool IsExporting
     {
         get => _isExporting;
@@ -174,6 +215,7 @@ public sealed class MainWindowViewModel : ObservableObject
         {
             if (!SetProperty(ref _isExporting, value)) return;
             OnPropertyChanged(nameof(CanExport));
+            OnPropertyChanged(nameof(CanPreviewSizes));
         }
     }
 
@@ -245,6 +287,18 @@ public sealed class MainWindowViewModel : ObservableObject
         {
             if (_preferences.PreserveAlpha == value) return;
             _preferences.PreserveAlpha = value;
+            OnPropertyChanged();
+            PreferencesStore.Save(_preferences);
+        }
+    }
+
+    public bool TrimTransparentMargins
+    {
+        get => _preferences.TrimTransparentMargins;
+        set
+        {
+            if (_preferences.TrimTransparentMargins == value) return;
+            _preferences.TrimTransparentMargins = value;
             OnPropertyChanged();
             PreferencesStore.Save(_preferences);
         }
@@ -326,6 +380,7 @@ public sealed class MainWindowViewModel : ObservableObject
         PreviewImage?.Dispose();
         PreviewImage = null;
         SourcePath = null;
+        CleanupTemporarySingleSource();
         OnPropertyChanged(nameof(FileName));
         SetStatus("status.removed");
     }
@@ -337,6 +392,46 @@ public sealed class MainWindowViewModel : ObservableObject
         _batchLoadCts?.Cancel();
         ClearBatchCore();
         SetStatus("status.queueCleared");
+    }
+
+    public async Task LoadPastedImageAsync(string path)
+    {
+        if (IsExporting)
+        {
+            TryDeleteFile(path);
+            return;
+        }
+
+        if (!IconExportService.IsSupportedImage(path))
+        {
+            TryDeleteFile(path);
+            SetStatus("status.unsupported");
+            return;
+        }
+
+        if (IsBatchMode)
+        {
+            var item = new BatchItemViewModel(path, isTemporary: true);
+            item.SetState(BatchItemState.Pending, null, T("batch.status.pending"));
+            _batchItems.Add(item);
+            OnBatchStateChanged();
+            SelectedBatchItem = item;
+            var token = _batchLoadCts?.Token ?? CancellationToken.None;
+            _ = LoadThumbnailsAsync([item], token);
+            SetStatus("status.pastedQueued");
+            return;
+        }
+
+        ClearBatchCore();
+        if (await ShowPreviewAsync(path))
+        {
+            _temporarySingleSourcePath = path;
+            SetStatus("status.pasted");
+        }
+        else
+        {
+            TryDeleteFile(path);
+        }
     }
 
     public async Task ExportBatchAsync(string destinationRoot)
@@ -356,7 +451,8 @@ public sealed class MainWindowViewModel : ObservableObject
         foreach (var item in items)
             item.SetState(BatchItemState.Pending, null, T("batch.status.pending"));
 
-        var options = new BatchExportOptions(destinationRoot, icoSizes, pngSizes, PreserveAlpha);
+        var options = new BatchExportOptions(
+            destinationRoot, icoSizes, pngSizes, PreserveAlpha, TrimTransparentMargins);
         _exportCts?.Dispose();
         _exportCts = new CancellationTokenSource();
         var token = _exportCts.Token;
@@ -430,6 +526,52 @@ public sealed class MainWindowViewModel : ObservableObject
             choice.IsSelected = true;
     }
 
+    public void ApplyPreset(string presetId)
+    {
+        var preset = SizePresets.BuiltIn.FirstOrDefault(item => item.Id == presetId);
+        if (preset is null)
+        {
+            if (_selectedPresetId == SizePresets.CustomId) return;
+            _selectedPresetId = SizePresets.CustomId;
+            OnPropertyChanged(nameof(SelectedPresetOption));
+            return;
+        }
+
+        _selectedPresetId = preset.Id;
+        ApplySizeSets(preset.IcoSizes.ToHashSet(), preset.PngSizes.ToHashSet());
+        OnPropertyChanged(nameof(SelectedPresetOption));
+    }
+
+    public void ApplySelectedSizes(IReadOnlyList<int> icoSizes, IReadOnlyList<int> pngSizes)
+    {
+        var ico = icoSizes
+            .Where(size => size <= IconExportService.MaxIcoSize)
+            .ToHashSet();
+        var png = pngSizes.ToHashSet();
+        ApplySizeSets(ico, png);
+    }
+
+    private void ApplySizeSets(HashSet<int> icoSizes, HashSet<int> pngSizes)
+    {
+        _applyingPreset = true;
+        try
+        {
+            foreach (var choice in _icoChoices)
+                choice.IsSelected = icoSizes.Contains(choice.Value);
+            foreach (var choice in _pngChoices)
+                choice.IsSelected = pngSizes.Contains(choice.Value);
+        }
+        finally
+        {
+            _applyingPreset = false;
+        }
+
+        SyncPreferences();
+        PreferencesStore.Save(_preferences);
+        NotifySelectionChanged();
+        UpdatePresetFromSelection();
+    }
+
     public void SetStatus(string key, params object?[] arguments)
     {
         _statusKey = key;
@@ -469,8 +611,10 @@ public sealed class MainWindowViewModel : ObservableObject
         PreviewImage?.Dispose();
         PreviewImage = null;
         SourcePath = null;
+        CleanupTemporarySingleSource();
 
         OnPropertyChanged(nameof(SelectedBatchItem));
+        OnPropertyChanged(nameof(PreviewSourcePath));
         OnPropertyChanged(nameof(FileName));
         OnBatchStateChanged();
     }
@@ -531,7 +675,8 @@ public sealed class MainWindowViewModel : ObservableObject
 
     private static Bitmap? DecodeThumbnail(string path)
     {
-        using var stream = File.OpenRead(path);
+        using var stream = new FileStream(
+            path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
         return Bitmap.DecodeToWidth(stream, 72);
     }
 
@@ -540,7 +685,8 @@ public sealed class MainWindowViewModel : ObservableObject
         var request = ++_previewRequest;
         try
         {
-            await using var stream = File.OpenRead(path);
+            await using var stream = new FileStream(
+                path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
             var bitmap = new Bitmap(stream);
             if (request != _previewRequest)
             {
@@ -553,6 +699,8 @@ public sealed class MainWindowViewModel : ObservableObject
             SourcePath = path;
             OnPropertyChanged(nameof(FileName));
             previous?.Dispose();
+            if (!IsBatchMode)
+                CleanupTemporarySingleSource();
             return true;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException or InvalidOperationException)
@@ -585,6 +733,8 @@ public sealed class MainWindowViewModel : ObservableObject
         OnPropertyChanged(nameof(SaveHintText));
         OnPropertyChanged(nameof(RemoveImageText));
         OnPropertyChanged(nameof(QueueCountText));
+        OnPropertyChanged(nameof(PreviewSourcePath));
+        OnPropertyChanged(nameof(CanPreviewSizes));
     }
 
     private (List<IconSizeChoice> Ico, List<IconSizeChoice> Png) BuildSizeChoices()
@@ -655,14 +805,76 @@ public sealed class MainWindowViewModel : ObservableObject
 
     private void SizeChoice_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName != nameof(IconSizeChoice.IsSelected)) return;
+        if (e.PropertyName != nameof(IconSizeChoice.IsSelected) || _applyingPreset) return;
 
         SyncPreferences();
         PreferencesStore.Save(_preferences);
+        NotifySelectionChanged();
+        UpdatePresetFromSelection();
+    }
+
+    private void NotifySelectionChanged()
+    {
         OnPropertyChanged(nameof(SelectedSizes));
         OnPropertyChanged(nameof(SelectedIcoSizes));
         OnPropertyChanged(nameof(SelectedPngSizes));
+        OnPropertyChanged(nameof(SelectedIcoSizesText));
+        OnPropertyChanged(nameof(SelectedPngSizesText));
         OnPropertyChanged(nameof(CanExport));
+        OnPropertyChanged(nameof(CanPreviewSizes));
+    }
+
+    private void UpdatePresetFromSelection()
+    {
+        var resolved = SizePresets.Resolve(SelectedIcoSizes, SelectedPngSizes);
+        if (resolved == _selectedPresetId) return;
+        _selectedPresetId = resolved;
+        OnPropertyChanged(nameof(SelectedPresetOption));
+    }
+
+    private void CleanupTemporarySingleSource()
+    {
+        if (_temporarySingleSourcePath is null) return;
+        TryDeleteFile(_temporarySingleSourcePath);
+        _temporarySingleSourcePath = null;
+    }
+
+    private static void TryDeleteFile(string path)
+    {
+        try
+        {
+            if (File.Exists(path))
+                File.Delete(path);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Temporary clipboard files are best-effort cleanup.
+        }
+    }
+
+    public void Dispose()
+    {
+        if (_disposed) return;
+        _disposed = true;
+
+        _batchLoadCts?.Cancel();
+        _batchLoadCts?.Dispose();
+        _batchLoadCts = null;
+        _exportCts?.Cancel();
+        _exportCts?.Dispose();
+        _exportCts = null;
+
+        _previewRequest++;
+        _selectedBatchItem = null;
+        foreach (var item in _batchItems)
+            item.Dispose();
+        _batchItems.Clear();
+
+        PreviewImage?.Dispose();
+        PreviewImage = null;
+        SourcePath = null;
+        CleanupTemporarySingleSource();
+        _localization.LanguageChanged -= Localization_LanguageChanged;
     }
 
     private void SyncPreferences()
@@ -694,14 +906,10 @@ public sealed class MainWindowViewModel : ObservableObject
     private string T(string key) => _localization.Get(key);
     private string Format(string key, params object?[] args) => _localization.Get(key, args);
 
-    private static string GetVersion()
-    {
-        var version = typeof(MainWindowViewModel).Assembly
-            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
-        return string.IsNullOrWhiteSpace(version)
-            ? typeof(MainWindowViewModel).Assembly.GetName().Version?.ToString(3) ?? "1.1.5-rc.1"
-            : version.Split('+', 2)[0];
-    }
+    private string SizesSummary(IReadOnlyList<int> sizes) =>
+        sizes.Count == 0
+            ? T("settings.noSizesSelected")
+            : string.Join(", ", sizes) + " px";
 
     private string StatusTextFor(BatchItemState state) => state switch
     {
@@ -724,14 +932,21 @@ public sealed class MainWindowViewModel : ObservableObject
         OnPropertyChanged(nameof(StatusMessage));
         OnPropertyChanged(nameof(BrandTagline));
         OnPropertyChanged(nameof(SettingsTitle));
-        OnPropertyChanged(nameof(IcoSizesLabel));
-        OnPropertyChanged(nameof(PngSizesLabel));
-        OnPropertyChanged(nameof(SizeHint));
+        OnPropertyChanged(nameof(PresetLabel));
+        OnPropertyChanged(nameof(SelectedSizesTitle));
+        OnPropertyChanged(nameof(SelectedIcoSizesText));
+        OnPropertyChanged(nameof(SelectedPngSizesText));
+        OnPropertyChanged(nameof(EditSizesText));
+        OnPropertyChanged(nameof(EditSizesHint));
+        OnPropertyChanged(nameof(PresetOptions));
+        OnPropertyChanged(nameof(SelectedPresetOption));
         OnPropertyChanged(nameof(IconPreviewTitle));
         OnPropertyChanged(nameof(IconPreviewHint));
+        OnPropertyChanged(nameof(PreviewSizesText));
         OnPropertyChanged(nameof(PreserveAlphaTitle));
         OnPropertyChanged(nameof(AlphaHint));
-        OnPropertyChanged(nameof(SelectAllSizesText));
+        OnPropertyChanged(nameof(TrimTransparentMarginsTitle));
+        OnPropertyChanged(nameof(TrimTransparentMarginsHint));
         OnPropertyChanged(nameof(AppearanceTitle));
         OnPropertyChanged(nameof(ThemeLabel));
         OnPropertyChanged(nameof(LanguageLabel));

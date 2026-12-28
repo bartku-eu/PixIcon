@@ -5,11 +5,12 @@ We are working on the Pixicon application project.
 1. Read `AGENTS.md` completely and follow it as the primary working agreement.
 2. Read `Project.md` completely. It contains the specification for Pixicon.
 3. Read and apply `Release.md`, `Structure.md`, `Github.md` and `Design.md`.
-4. The universal standards are in `/workspace/Projects/Agents Standard Developement Workflow/`.
-   Read `2.AGENTS.md`, `3.Project.md`, `4.Release.md`, `5.Structure.md`,
-   `6.Github.md` and `7.Design.md` as the source of truth.
+4. The universal standards are in `/workspace/Projects/Agents Workflow/`.
+   Read `AGENTS.md`, `Project.md`, `Release.md`, `Structure.md`, `Github.md`,
+   `Design.md`, `Environment.md` and `profiles/avalonia.md` as the source of truth.
 5. Inspect all supplied files and assets, and inspect the repository, current
-   environment, Git status, branches and remotes.
+   environment, `build-state.json`, `artifacts/` if present, Git status, branches
+   and remotes.
 6. Do not overwrite existing work or invent missing requirements.
 
 First, analyse the application and prepare a clear understanding, technical

@@ -1,68 +1,62 @@
-name: Build and release
+name: Build and test
 
 on:
   push:
     branches: [main]
-    tags: ['v*']
   pull_request:
     branches: [main]
-  release:
-    types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: ${{ matrix.rid }}
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: windows-latest
-            rid: win-x64
-          - os: ubuntu-latest
-            rid: linux-x64
+    name: win-x64
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Restore
         run: dotnet restore Pixicon.sln
-      - name: Build
-        run: dotnet build Pixicon.sln --configuration Release --no-restore
-      - name: Publish
-        run: dotnet publish src/Pixicon.Desktop/Pixicon.Desktop.csproj --configuration Release --runtime ${{ matrix.rid }} --self-contained true --output artifacts/${{ matrix.rid }}
-      - name: Package Windows build
-        if: runner.os == 'Windows'
+      - name: Allocate Build ID
+        id: build_id
         shell: pwsh
-        run: Compress-Archive -Path artifacts/win-x64/* -DestinationPath Pixicon-win-x64.zip
-      - name: Package Linux build
-        if: runner.os == 'Linux'
-        run: tar -czf Pixicon-linux-x64.tar.gz -C artifacts/linux-x64 .
+        run: |
+          $buildId = (python tools/allocate_build_id.py --phase RC | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0 -or $buildId -notmatch '^\d{9}$') {
+            throw 'Could not allocate Build ID from build-state.json.'
+          }
+          Write-Host "Build ID: $buildId (RC)"
+          "build_id=$buildId" >> $env:GITHUB_OUTPUT
+      - name: Build
+        env:
+          BUILD_ID: ${{ steps.build_id.outputs.build_id }}
+        run: dotnet build Pixicon.sln --configuration Release --no-restore "-p:BuildId=$env:BUILD_ID" "-p:Phase=RC"
+      - name: Run desktop tests
+        run: dotnet run --project tests/Pixicon.Desktop.Tests/Pixicon.Desktop.Tests.csproj --configuration Release --no-build
+      - name: Publish
+        env:
+          BUILD_ID: ${{ steps.build_id.outputs.build_id }}
+        run: dotnet publish src/Pixicon.Desktop/Pixicon.Desktop.csproj --configuration Release --runtime win-x64 --self-contained false -p:ApplicationIcon=pixicon.ico "-p:BuildId=$env:BUILD_ID" "-p:Phase=RC" --output "artifacts/Pixicon-RC-$env:BUILD_ID"
+      - name: Remove symbols
+        shell: pwsh
+        env:
+          BUILD_ID: ${{ steps.build_id.outputs.build_id }}
+        run: Get-ChildItem "artifacts/Pixicon-RC-$env:BUILD_ID" -Filter *.pdb -Recurse | Remove-Item -Force
+      - name: Package Windows build
+        shell: pwsh
+        env:
+          BUILD_ID: ${{ steps.build_id.outputs.build_id }}
+        run: Compress-Archive -Path "artifacts/Pixicon-RC-$env:BUILD_ID/*" -DestinationPath "artifacts/Pixicon-RC-$env:BUILD_ID-win-x64.zip"
       - uses: actions/upload-artifact@v4
         with:
-          name: Pixicon-${{ matrix.rid }}
-          path: Pixicon-${{ matrix.rid }}.*
+          name: Pixicon-RC-${{ steps.build_id.outputs.build_id }}-win-x64
+          path: artifacts/Pixicon-RC-${{ steps.build_id.outputs.build_id }}-win-x64.zip
           if-no-files-found: error
           retention-days: 14
-
-  attach-release-assets:
-    if: github.event_name == 'release'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          path: release-assets
-          pattern: Pixicon-*
-          merge-multiple: true
-      - name: Attach Windows and Linux packages to the GitHub release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$RELEASE_TAG" release-assets/Pixicon-win-x64.zip release-assets/Pixicon-linux-x64.tar.gz --clobber

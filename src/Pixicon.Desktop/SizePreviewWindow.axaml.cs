@@ -18,8 +18,8 @@ public partial class SizePreviewWindow : Window
         ConfigureWindowSurface();
         Opened += async (_, _) =>
         {
-            ApplyRoundedClip(PreviewWindowContent, 8);
-            RoundedWindowRegion.Apply(this, 9);
+            ApplyRoundedClip(PreviewWindowContent, 7);
+            RoundedWindowRegion.Apply(this, 8);
             if (DataContext is SizePreviewViewModel viewModel)
                 await viewModel.LoadAsync();
         };
@@ -41,8 +41,8 @@ public partial class SizePreviewWindow : Window
         Dispatcher.UIThread.Post(() =>
         {
             _shapeRefreshQueued = false;
-            ApplyRoundedClip(PreviewWindowContent, 8);
-            RoundedWindowRegion.Apply(this, 9);
+            ApplyRoundedClip(PreviewWindowContent, 7);
+            RoundedWindowRegion.Apply(this, 8);
         }, DispatcherPriority.Loaded);
     }
 
@@ -58,7 +58,7 @@ public partial class SizePreviewWindow : Window
     }
 
     private void PreviewWindowContent_SizeChanged(object? sender, SizeChangedEventArgs e) =>
-        ApplyRoundedClip(PreviewWindowContent, 8);
+        ApplyRoundedClip(PreviewWindowContent, 7);
 
     private static void ApplyRoundedClip(Control control, double radius)
     {

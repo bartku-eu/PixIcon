@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Status: <strong>RC</strong> (Release Candidate) · Build <strong>261225018</strong> · Windows 11 x64 (desktop + Surface Go 2 przy 150%)
+  Status: <strong>RC</strong> (Release Candidate) · Build <strong>261229007</strong> · Windows 11 x64 (desktop + Surface Go 2 przy 150%)
 </p>
 
 <p align="center">
@@ -30,11 +30,11 @@
 
 - **Tryby pracy:** konwersja pojedynczego obrazu, wielu przeciągniętych plików lub całego folderu z kolejką, miniaturami, statusem per plik i podglądem wybranego elementu.
 - **Presety rozmiarów:** Windows app, Web favicon, ICO only, PNG only, All sizes i Custom; ręczna zmiana w edytorze rozmiarów przełącza selektor na Custom.
-- **Niezależny wybór ICO/PNG:** 7 rozmiarów ICO (16–256 px) i 9 rozmiarów PNG (16–1024 px); 512 i 1024 px są dostępne tylko dla PNG; wybór wspólny zapisuje się jako ICO + PNG.
+- **Niezależny wybór ICO/PNG:** edytor rozmiarów ma osobne zakładki ICO i PNG; zakładka ICO pokazuje 7 prawidłowych rozmiarów (16–256 px), a zakładka PNG wszystkie 9 rozmiarów (16–1024 px). 512 i 1024 px są dostępne tylko dla PNG; wybór wspólny zapisuje się jako ICO + PNG.
 - **Eksport ICO:** wiele wpisów w jednym pliku `<name>.ico` (do 256 px), z kanałem alfa i największym rozmiarem na początku.
-- **Eksport PNG i paczki:** jeden plik PNG na rozmiar; eksport folderu tworzy `source/`, `ico/` i/lub `png/` oraz raport postępu, anulowania i błędów.
+- **Eksport PNG i paczki:** jeden plik PNG na rozmiar; eksport folderu tworzy `source/` oraz tylko wybrane foldery `ico/` i/lub `png/` (bez pustych folderów formatów i bez `report.txt`), z raportem postępu, anulowaniem i błędami per plik.
 - **Przezroczystość i skalowanie:** opcjonalne przycinanie przezroczystych marginesów, zachowanie lub kompozycja alfa na białym tle, skalowanie z zachowaniem proporcji i wygładzaniem.
-- **Podgląd i interfejs:** podgląd wszystkich wygenerowanych rozmiarów, wklejanie obrazu ze schowka (`Ctrl+V`), motywy jasny/ciemny/systemowy, języki PL/EN, układ przyjazny dotykowi i skalowaniu 150%.
+- **Podgląd i interfejs:** podgląd wszystkich wygenerowanych rozmiarów, wklejanie obrazu ze schowka (`Ctrl+V`), motywy jasny/ciemny/systemowy, języki PL/EN, układ przyjazny dotykowi i skalowaniu 150%. Kompaktowe okno ma ujednoliconą belkę (logo i nazwa po lewej, ikona ustawień i przyciski okna po prawej), karty sidebara i kolejki o spójnych stylach, równe marginesy oraz wyśrodkowane ikony w przyciskach.
 
 ## Technologia
 
@@ -44,7 +44,7 @@
 | UI | Avalonia UI, własna ramka okna i kontrolki |
 | Grafika | SkiaSharp (MIT) |
 | Platforma | Windows 11 x64 desktop + Surface Go 2 (150%) |
-| Build | `RC · Build 261225018`, Build ID `YYMMDDNNN` w `build-state.json` |
+| Build | `RC · Build 261229007`, Build ID `YYMMDDNNN` w `build-state.json` |
 | Weryfikacja | Release build, automatyczne testy desktopowe i testy UI Avalonia.Headless na Linux; natywny Windows / Surface to bramka wydania |
 
 ## Uruchomienie

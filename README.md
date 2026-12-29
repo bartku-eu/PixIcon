@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Status: <strong>RC</strong> (Release Candidate) · Build <strong>261225018</strong> · Windows 11 x64 (desktop + Surface Go 2 at 150%)
+  Status: <strong>RC</strong> (Release Candidate) · Build <strong>261229007</strong> · Windows 11 x64 (desktop + Surface Go 2 at 150%)
 </p>
 
 <p align="center">
@@ -30,11 +30,11 @@
 
 - **Modes:** convert a single image, several dropped files or an entire folder with a queue, thumbnails, per-file status and a preview of the selected item.
 - **Size presets:** Windows app, Web favicon, ICO only, PNG only, All sizes and Custom; manually editing sizes in the editor switches the selector to Custom.
-- **Independent ICO/PNG selection:** 7 ICO sizes (16–256 px) and 9 PNG sizes (16–1024 px); 512 and 1024 px are PNG-only; a size selected for both is saved as ICO + PNG.
+- **Independent ICO/PNG selection:** the size editor has separate ICO and PNG tabs; the ICO tab lists the 7 valid ICO sizes (16–256 px) and the PNG tab lists all 9 PNG sizes (16–1024 px). 512 and 1024 px are PNG-only; a size selected for both is saved as ICO + PNG.
 - **ICO export:** one multi-size `<name>.ico` (up to 256 px) with full alpha and the largest size written first.
-- **PNG and batch output:** one PNG per selected size; folder export creates `source/`, `ico/` and/or `png/` with progress, cancellation and per-file error reporting.
+- **PNG and batch output:** one PNG per selected size; folder export creates `source/` plus only the selected `ico/` and/or `png/` folders (no empty format folders, no `report.txt`), with progress, cancellation and per-file error reporting.
 - **Transparency and scaling:** optional transparent-margin trim, alpha preservation or compositing onto white, aspect-ratio-preserving resampling with filtering.
-- **Preview and UI:** generated-size preview, clipboard image paste (`Ctrl+V`), light/dark/system themes, PL/EN languages, touch-friendly layout for 150% scaling.
+- **Preview and UI:** generated-size preview, clipboard image paste (`Ctrl+V`), light/dark/system themes, PL/EN languages, touch-friendly layout for 150% scaling. The compact custom window has a unified title bar (logo/name left, settings gear and window controls right), matching card-style sidebar and queue panels, consistent margins and centered icon buttons.
 
 ## Tech stack
 
@@ -44,7 +44,7 @@
 | UI | Avalonia UI, custom window frame and controls |
 | Graphics | SkiaSharp (MIT) |
 | Platform | Windows 11 x64 desktop + Surface Go 2 (150%) |
-| Build | `RC · Build 261225018`, Build ID `YYMMDDNNN` in `build-state.json` |
+| Build | `RC · Build 261229007`, Build ID `YYMMDDNNN` in `build-state.json` |
 | Verification | Release build, automated desktop tests and Avalonia.Headless UI checks on Linux; native Windows / Surface is the release gate |
 
 ## Getting started

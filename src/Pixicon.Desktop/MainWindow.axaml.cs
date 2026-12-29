@@ -140,7 +140,7 @@ public partial class MainWindow : Window
         Background = Brushes.Transparent;
     }
 
-    private void WindowContent_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(WindowContent, WindowState == WindowState.Maximized ? 0 : 9);
+    private void WindowContent_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(WindowContent, WindowState == WindowState.Maximized ? 0 : 7);
 
     private void PreviewImageContent_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(PreviewImageContent, 8);
 
@@ -162,11 +162,11 @@ public partial class MainWindow : Window
     private void UpdateWindowShape()
     {
         var maximized = WindowState == WindowState.Maximized;
-        MainWindowFrame.CornerRadius = new CornerRadius(maximized ? 0 : 10);
-        ApplyRoundedClip(WindowContent, maximized ? 0 : 9);
+        MainWindowFrame.CornerRadius = new CornerRadius(maximized ? 0 : 8);
+        ApplyRoundedClip(WindowContent, maximized ? 0 : 7);
         ApplyRoundedClip(PreviewImageContent, 8);
         ApplyRoundedClip(DropContentClip, 8);
-        RoundedWindowRegion.Apply(this, maximized ? 0 : 10);
+        RoundedWindowRegion.Apply(this, maximized ? 0 : 8);
         ResizeWest.IsVisible = !maximized;
         ResizeEast.IsVisible = !maximized;
         ResizeNorth.IsVisible = !maximized;

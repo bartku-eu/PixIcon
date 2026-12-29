@@ -179,8 +179,75 @@ internal static class Program
         CheckButtonCentered(window, saveButton, "sidebar save button");
 
         var mainFrame = window.FindControl<Border>("MainWindowFrame");
-        Check("main window corner radius halved", mainFrame?.CornerRadius.TopLeft == 10,
+        Check("main window frame corner radius 8", mainFrame?.CornerRadius.TopLeft == 8,
             mainFrame?.CornerRadius.ToString() ?? "missing");
+        var windowContent = window.FindControl<Grid>("WindowContent");
+        Check("main title bar row is 36 DIP",
+            windowContent is not null && Math.Abs(windowContent.RowDefinitions[0].Height.Value - 36) < 0.01,
+            windowContent?.RowDefinitions[0].Height.ToString() ?? "missing");
+        Check("main window title bar hint is 36 DIP", window.ExtendClientAreaTitleBarHeightHint == 36,
+            window.ExtendClientAreaTitleBarHeightHint.ToString());
+        var captionButtons = window.GetVisualDescendants().OfType<Button>()
+            .Where(button => button.Classes.Contains("caption"))
+            .ToList();
+        Check("main caption buttons are 36x36",
+            captionButtons.Count == 3 && captionButtons.All(button =>
+                Math.Abs(button.Bounds.Width - 36) < 0.01 && Math.Abs(button.Bounds.Height - 36) < 0.01),
+            string.Join(",", captionButtons.Select(button => $"{button.Bounds.Width:0}x{button.Bounds.Height:0}")));
+        var sidebarCard = window.FindControl<Border>("SidebarCard");
+        Check("sidebar is a 236 DIP card",
+            sidebarCard is not null && sidebarCard.Classes.Contains("card") &&
+            Math.Abs(sidebarCard.Bounds.Width - 236) < 0.5 &&
+            sidebarCard.CornerRadius.TopLeft == 10 && sidebarCard.Padding.Left == 16 && sidebarCard.Padding.Top == 12,
+            sidebarCard is null ? "missing" : $"width={sidebarCard.Bounds.Width:0.0} radius={sidebarCard.CornerRadius.TopLeft:0} padding={sidebarCard.Padding}");
+        var titleLogo = window.FindControl<Image>("TitleBarLogo");
+        var titleName = window.FindControl<TextBlock>("TitleBarAppName");
+        Check("logo and app name are in title bar",
+            titleLogo is not null && Math.Abs(titleLogo.Bounds.Width - 24) < 0.01 &&
+            Math.Abs(titleLogo.Bounds.Height - 24) < 0.01 &&
+            titleName is not null && titleName.Text == "Pixicon",
+            titleLogo is null || titleName is null ? "missing" : $"{titleLogo.Bounds.Width:0}x{titleLogo.Bounds.Height:0} / {titleName.Text}");
+        var titleActions = window.FindControl<StackPanel>("TitleBarActions");
+        var settingsGear = window.FindControl<Button>("TitleBarSettingsButton");
+        Check("settings gear is in title bar actions",
+            titleActions is not null && settingsGear is not null &&
+            titleActions.Children.Contains(settingsGear) &&
+            Math.Abs(settingsGear.Bounds.Width - 36) < 0.01 &&
+            Math.Abs(settingsGear.Bounds.Height - 36) < 0.01,
+            settingsGear is null ? "missing" : $"{settingsGear.Bounds.Width:0}x{settingsGear.Bounds.Height:0}");
+        Check("title bar actions contain four buttons",
+            titleActions is not null && titleActions.Children.OfType<Button>().Count() == 4,
+            titleActions?.Children.Count.ToString() ?? "missing");
+        var dropOverlay = window.FindControl<Border>("DropOverlay");
+        if (sidebarCard is not null && dropOverlay is { IsVisible: true })
+        {
+            var sbTopLeft = sidebarCard.TranslatePoint(new Point(0, 0), window);
+            var sbBottomRight = sidebarCard.TranslatePoint(new Point(sidebarCard.Bounds.Width, sidebarCard.Bounds.Height), window);
+            var dropTopLeft = dropOverlay.TranslatePoint(new Point(0, 0), window);
+            var dropBottomRight = dropOverlay.TranslatePoint(new Point(dropOverlay.Bounds.Width, dropOverlay.Bounds.Height), window);
+            var ok = sbTopLeft is not null && sbBottomRight is not null &&
+                     dropTopLeft is not null && dropBottomRight is not null &&
+                     Math.Abs(dropTopLeft.Value.Y - sbTopLeft.Value.Y) <= 0.5 &&
+                     Math.Abs(dropBottomRight.Value.Y - sbBottomRight.Value.Y) <= 0.5 &&
+                     Math.Abs(dropTopLeft.Value.X - sbBottomRight.Value.X - 10) <= 0.5 &&
+                     Math.Abs(sbTopLeft.Value.X - (window.Width - dropBottomRight.Value.X)) <= 1.5 &&
+                     Math.Abs(sbTopLeft.Value.X - (window.Height - dropBottomRight.Value.Y)) <= 1.5;
+            var detail = sbTopLeft is null || sbBottomRight is null || dropTopLeft is null || dropBottomRight is null
+                ? "missing bounds"
+                : $"sidebar={sbTopLeft.Value.X:0.0},{sbTopLeft.Value.Y:0.0}-{sbBottomRight.Value.X:0.0},{sbBottomRight.Value.Y:0.0} " +
+                  $"drop={dropTopLeft.Value.X:0.0},{dropTopLeft.Value.Y:0.0}-{dropBottomRight.Value.X:0.0},{dropBottomRight.Value.Y:0.0}";
+            Check("drop panel uses the same margins and gap as cards", ok, detail);
+        }
+        else
+        {
+            Check("drop panel uses the same margins and gap as cards", false, "missing sidebar or drop panel");
+        }
+        CheckCardBorders(window, "main window");
+        var queueCard = window.FindControl<Border>("QueueCard");
+        Check("queue card stays 236 DIP wide",
+            queueCard is not null && Math.Abs(queueCard.Width - 236) < 0.01 &&
+            queueCard.CornerRadius.TopLeft == 10 && queueCard.Padding.Left == 16 && queueCard.Padding.Top == 12,
+            queueCard is null ? "missing" : $"width={queueCard.Width:0} radius={queueCard.CornerRadius.TopLeft:0} padding={queueCard.Padding}");
         void CheckResizeZone(string name, double expectedWidth, double expectedHeight)
         {
             var zone = window.FindControl<Border>(name);
@@ -294,8 +361,14 @@ internal static class Program
         Check("size editor default size", editor.Width == 500 && editor.Height == 446,
             $"{editor.Width}x{editor.Height}");
         var editorFrame = editor.FindControl<Border>("SizeEditorWindowFrame");
-        Check("size editor corner radius halved", editorFrame?.CornerRadius.TopLeft == 9,
+        Check("size editor frame corner radius 8", editorFrame?.CornerRadius.TopLeft == 8,
             editorFrame?.CornerRadius.ToString() ?? "missing");
+        var editorCloseButton = editor.GetVisualDescendants().OfType<Button>()
+            .FirstOrDefault(button => button.Classes.Contains("caption"));
+        Check("dialog close button is 36x36",
+            editorCloseButton is not null && Math.Abs(editorCloseButton.Bounds.Width - 36) < 0.01 &&
+            Math.Abs(editorCloseButton.Bounds.Height - 36) < 0.01,
+            editorCloseButton is null ? "missing" : $"{editorCloseButton.Bounds.Width:0}x{editorCloseButton.Bounds.Height:0}");
         List<Button> Chips() => editor.GetVisualDescendants().OfType<Button>()
             .Where(button => button.Classes.Contains("sizeEditorChip"))
             .ToList();
@@ -398,6 +471,20 @@ internal static class Program
         var cancelDialogButton = cancelEditor.FindControl<Button>("CancelButton");
         Click(cancelEditor, cancelDialogButton!);
         Check("size editor Cancel discards and closes", !cancelEditor.Confirmed && !cancelEditor.IsVisible);
+    }
+
+    private static void CheckCardBorders(Window window, string label)
+    {
+        var cards = window.GetVisualDescendants().OfType<Border>()
+            .Where(border => border.Classes.Contains("card") && border.IsVisible)
+            .ToList();
+        var ok = cards.Count > 0 && cards.All(card =>
+            card.CornerRadius.TopLeft == 10 && card.CornerRadius.TopRight == 10 &&
+            card.CornerRadius.BottomLeft == 10 && card.CornerRadius.BottomRight == 10 &&
+            card.Padding.Left == 16 && card.Padding.Right == 16 &&
+            card.Padding.Top == 12 && card.Padding.Bottom == 12);
+        Check(label + " cards use radius 10 and padding 16,12", ok,
+            string.Join("; ", cards.Select(card => $"{card.CornerRadius.TopLeft:0}/{card.Padding}")));
     }
 
     private static void CheckButtonCentered(Window window, Button? button, string label, bool snug = false)
@@ -530,8 +617,9 @@ internal static class Program
         if (variant == ThemeVariant.Light)
         {
             var settingsFrame = settings.FindControl<Border>("SettingsWindowFrame");
-            Check("settings corner radius halved", settingsFrame?.CornerRadius.TopLeft == 9,
+            Check("settings frame corner radius 8", settingsFrame?.CornerRadius.TopLeft == 8,
                 settingsFrame?.CornerRadius.ToString() ?? "missing");
+            CheckCardBorders(settings, "settings window");
             var settingsCancel = settings.GetVisualDescendants().OfType<Button>()
                 .FirstOrDefault(button => button.Classes.Contains("secondary"));
             var settingsSave = settings.GetVisualDescendants().OfType<Button>()
@@ -592,8 +680,9 @@ internal static class Program
         if (variant == ThemeVariant.Light)
         {
             var previewFrame = preview.FindControl<Border>("PreviewWindowFrame");
-            Check("preview window corner radius halved", previewFrame?.CornerRadius.TopLeft == 9,
+            Check("preview window frame corner radius 8", previewFrame?.CornerRadius.TopLeft == 8,
                 previewFrame?.CornerRadius.ToString() ?? "missing");
+            CheckCardBorders(preview, "preview window");
         }
         Save(preview, file);
         preview.Close();

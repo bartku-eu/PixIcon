@@ -9,7 +9,7 @@
         WindowStartupLocation="CenterOwner"
         WindowDecorations="None" ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="42"
         Background="{DynamicResource AppBackground}" TransparencyLevelHint="Transparent" FontFamily="Inter" FontSize="14">
-  <Border Name="PreviewWindowFrame" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource WindowBorder}" BorderThickness="1" CornerRadius="9" Padding="1" ClipToBounds="True">
+  <Border Name="PreviewWindowFrame" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource WindowBorder}" BorderThickness="1" CornerRadius="8" Padding="1" ClipToBounds="True">
     <Grid Name="PreviewWindowContent" RowDefinitions="42,*" ClipToBounds="True" SizeChanged="PreviewWindowContent_SizeChanged">
       <Grid Grid.Row="0" ColumnDefinitions="*,44" Background="{DynamicResource SidebarBackground}">
         <Border Grid.Column="0" Background="Transparent" Padding="18,0,8,0" chrome:WindowDecorationProperties.ElementRole="TitleBar">
@@ -48,7 +48,7 @@
               </ItemsControl.ItemsPanel>
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:SizePreviewItem">
-                  <Border Classes="card" Padding="10" VerticalAlignment="Top">
+                  <Border Classes="card" VerticalAlignment="Top">
                     <StackPanel Spacing="7">
                       <Border Height="112" CornerRadius="6" ClipToBounds="True"
                               Background="{Binding BackgroundBrush}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1">

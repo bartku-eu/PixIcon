@@ -18,8 +18,8 @@ public partial class SizeEditorWindow : Window
         ConfigureWindowSurface();
         Opened += (_, _) =>
         {
-            ApplyRoundedClip(SizeEditorContent, 8);
-            RoundedWindowRegion.Apply(this, 9);
+            ApplyRoundedClip(SizeEditorContent, 7);
+            RoundedWindowRegion.Apply(this, 8);
         };
         ScalingChanged += (_, _) => QueueWindowShapeRefresh();
         PositionChanged += (_, _) => QueueWindowShapeRefresh();
@@ -36,8 +36,8 @@ public partial class SizeEditorWindow : Window
         Dispatcher.UIThread.Post(() =>
         {
             _shapeRefreshQueued = false;
-            ApplyRoundedClip(SizeEditorContent, 8);
-            RoundedWindowRegion.Apply(this, 9);
+            ApplyRoundedClip(SizeEditorContent, 7);
+            RoundedWindowRegion.Apply(this, 8);
         }, DispatcherPriority.Loaded);
     }
 
@@ -52,7 +52,7 @@ public partial class SizeEditorWindow : Window
         Background = Brushes.Transparent;
     }
 
-    private void SizeEditorContent_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(SizeEditorContent, 8);
+    private void SizeEditorContent_SizeChanged(object? sender, SizeChangedEventArgs e) => ApplyRoundedClip(SizeEditorContent, 7);
 
     private static void ApplyRoundedClip(Control control, double radius)
     {

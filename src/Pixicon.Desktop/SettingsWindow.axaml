@@ -9,7 +9,7 @@
         CanResize="False" WindowStartupLocation="CenterOwner"
         WindowDecorations="None" ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="42"
         Background="{DynamicResource AppBackground}" TransparencyLevelHint="Transparent" FontFamily="Inter" FontSize="14">
-  <Border Name="SettingsWindowFrame" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource WindowBorder}" BorderThickness="1" CornerRadius="9" Padding="1" ClipToBounds="True">
+  <Border Name="SettingsWindowFrame" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource WindowBorder}" BorderThickness="1" CornerRadius="8" Padding="1" ClipToBounds="True">
     <Grid Name="SettingsContent" RowDefinitions="42,*" ClipToBounds="True" SizeChanged="SettingsContent_SizeChanged">
       <Grid Grid.Row="0" ColumnDefinitions="*,44" Background="{DynamicResource SidebarBackground}">
         <Border Grid.Column="0" Background="Transparent" Padding="18,0,8,0" chrome:WindowDecorationProperties.ElementRole="TitleBar">
@@ -49,7 +49,7 @@
                      FontSize="10" TextWrapping="Wrap" Margin="26,0,0,0" />
         </StackPanel>
 
-        <Border Grid.Row="4" Classes="card" Padding="14" VerticalAlignment="Bottom">
+        <Border Grid.Row="4" Classes="card" VerticalAlignment="Bottom">
           <Grid ColumnDefinitions="64,*" ColumnSpacing="14">
             <Image Source="/pixicon.png" Width="60" Height="60" Stretch="Uniform" VerticalAlignment="Center" />
             <StackPanel Grid.Column="1" Spacing="5" VerticalAlignment="Center">

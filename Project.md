@@ -204,23 +204,37 @@ export complete icon packages that open correctly in Windows and other tools.
 - Batch queue panel on the right in batch mode.
 
 ### 5.3 Views
-- **Main window:** preview, sidebar (preset, selected-sizes summary, Edit sizes
-  button, preview card and button, alpha), batch queue.
+- **Main window:** unified title bar (logo + app name on the left; settings gear
+  and window controls on the right), left sidebar card (preset, selected-sizes
+  summary, Edit sizes button, icon preview block and button, alpha, save/export
+  footer), center preview, right batch queue card in batch mode.
 - **Settings window:** theme, language, trim transparent margins, about.
-- **Size editor window:** heading/subtitle, ICO/PNG tabs, All button, 3×3 size
-  chips with format badges and disabled-state hint, Cancel/Save sizes.
+- **Size editor window:** heading/subtitle, ICO/PNG tabs, All button, size chips
+  with format badges (ICO tab lists its seven valid sizes; PNG tab lists all nine),
+  Cancel/Save sizes.
 - **Size preview window:** title/subtitle, background selector, size cards, loading/
   empty/error states.
 - **States:** loading, empty, preview, batch, export progress.
 
 ### 5.4 Project-specific design exceptions
-- Title bar height 44 DIP (standard 40) — documented for custom chrome.
-- Minimum window 800×580 (standard 640×420) — compact utility whose sidebar
+- Title bar height 36 DIP (standard 40) — unified with the app background; it
+  contains the 24×24 logo and app name on the left, and (right) the settings gear
+  followed by minimize/maximize/close, all 36×36 DIP. Dialog title bars remain
+  42 DIP with 36×36 close buttons.
+- Minimum window 800×580 (standard 640×420) — compact utility whose sidebar card
   fits without scrolling at the minimum height.
-- Page padding 14/4 (standard 20/16) — compact sidebar.
-- Sidebar width 244 DIP.
-- Custom window chrome with rounded corners (10 DIP main window, 9 DIP
-  dialogs); inner panels/cards/controls use a reduced matching scale (9/8/7/5 DIP).
+- Page padding 14/4 (standard 20/16) — compact sidebar content.
+- Left sidebar card and right batch queue card are both 236 DIP wide; main content
+  side margins are 10 DIP, bottom margin 10 DIP, and the top gap below the title
+  bar is 2 DIP. No separate 244 DIP sidebar column or sidebar background strip.
+- Window frames use an 8 DIP corner radius for the main window and dialogs, with
+  7 DIP content clipping (and matching native region). Preview/drop panels stay
+  at 9 DIP; buttons/chips keep 7–8 DIP.
+- Cards use a 10 DIP corner radius and unified 16/12 DIP padding across the left
+  sidebar card, right queue card, settings About card and preview cards; nested
+  sidebar summary/preview blocks use a lighter 8 DIP panel style with 10 DIP padding.
+- The empty-state drop panel shares the card margins: 2 DIP below the title bar,
+  10 DIP bottom margin, 10 DIP side margins and a 10 DIP gap from the sidebar card.
 - Trim checkbox is in Settings rather than the sidebar because the sidebar
   overflowed when the trim row was added; moving it was the approved fallback.
 
@@ -373,7 +387,7 @@ export complete icon packages that open correctly in Windows and other tools.
 ## 15. Project-specific rules and approvals
 
 - Approved deviations:
-  - Title bar 44 DIP (standard 40) — custom chrome.
+  - Title bar 36 DIP (standard 40) — compact custom chrome.
   - Minimum window 800×580 (standard 640×420) — compact sidebar utility; the
     height guarantees the sidebar never needs a scrollbar.
   - Page padding 14/4 (standard 20/16) — compact sidebar.

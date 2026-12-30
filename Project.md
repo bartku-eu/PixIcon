@@ -316,9 +316,10 @@ export complete icon packages that open correctly in Windows and other tools.
   current Build ID and two previous ones (`-self-contained` variants belong
   to the same Build ID).
 - **Approved RC milestone:** Windows x64 framework-dependent and self-contained
-  variants, each in its own `artifacts/milestones/Pixicon-RC-<BuildID>...`
-  folder after explicit owner approval; milestone packages are excluded from
-  automatic rotation.
+  ZIP packages under `artifacts/milestones/Pixicon-RC-<BuildID>/` after explicit
+  owner approval; milestone packages are excluded from automatic rotation.
+  Approved on 2026-12-30 for Build `261230007`, published as a public GitHub
+  Release with repository visibility set to public.
 - **RTM target:** Windows x64 only, after separate owner approval; production
   version is assigned only at RTM approval.
 - **Deployment variants:** framework-dependent for development/local artifacts;
@@ -388,7 +389,9 @@ export complete icon packages that open correctly in Windows and other tools.
 - [x] Local Windows x64 FDD artifact flow under `artifacts/` (no `Releases/` folder).
 - [x] Linux deferred from current platform scope, CI matrix and documentation.
 - [ ] Windows 11 desktop and Surface Go 2 (150%) real-device verification.
-- [ ] Approved RC milestone package (if requested) and RTM approval.
+- [x] Approved RC milestone packages (Build `261230007`, framework-dependent and
+  self-contained ZIPs, public GitHub Release).
+- [ ] RTM approval.
 
 ## 14. Known issues, assumptions and open decisions
 
@@ -422,11 +425,16 @@ export complete icon packages that open correctly in Windows and other tools.
   wrapper), `tests/` and `tools/` in repository, tracked `build-state.json` with
   `YYMMDDNNN` Build IDs, phase + Build ID display (`RC · Build <BuildID>`), fixed
   technical assembly/file versions `1.0.0.0`, and `.pdb` exclusion from packages.
-- Explicitly prohibited: pushing to remote, publishing releases, creating GitHub
-  Releases, or uploading binaries without explicit owner approval.
+- Explicitly prohibited without explicit owner approval: pushing to remote,
+  publishing releases, creating GitHub Releases, uploading binaries or changing
+  repository visibility.
 - Owner-approved: icon refresh from external `Icons/` folder (historical); quick-wins
   implementation, Windows-only cleanup, Build ID policy adoption, dropping the
   `Releases/` folder and the Option B sidebar simplification with size editor modal
   (2026-12-25, RC phase).
-- Approval required before: milestone package creation, RTM publication, license
-  selection, platform scope changes.
+- Owner-approved (2026-12-30): prepare RC Build `261230007` Windows x64
+  framework-dependent and self-contained ZIP packages, publish them as a GitHub
+  Release, and make the `bartku-eu/Pixicon` repository public while remaining in
+  the RC phase.
+- Approval required before: future milestone package creation/publication, RTM
+  publication, license selection, platform scope changes.

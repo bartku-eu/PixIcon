@@ -26,6 +26,17 @@
 | <img src="docs/screenshots/settings-light.png" width="470" alt="Pixicon — okno ustawień w jasnym motywie"> | <img src="docs/screenshots/settings-dark.png" width="470" alt="Pixicon — okno ustawień w ciemnym motywie"> |
 | <img src="docs/screenshots/size-editor-light.png" width="470" alt="Pixicon — edytor rozmiarów w jasnym motywie"> | <img src="docs/screenshots/size-editor-dark.png" width="470" alt="Pixicon — edytor rozmiarów w ciemnym motywie"> |
 
+## Wydania
+
+Aktualne wydanie: **Pixicon RC · Build 261230007** — [GitHub Releases](https://github.com/bartku-eu/Pixicon/releases)
+
+| Paczka | Tryb wdrożenia | Wymagania |
+| --- | --- | --- |
+| `Pixicon-RC-261230007-windows-x64-framework-dependent.zip` | Framework-dependent | Windows 11 x64 + .NET 10 Desktop Runtime x64 |
+| `Pixicon-RC-261230007-windows-x64-self-contained.zip` | Self-contained | Windows 11 x64; zawiera środowisko .NET |
+
+Pobierz ZIP ze strony wydań, rozpakuj i uruchom `Pixicon.Desktop.exe` z rozpakowanego folderu. Sumy kontrolne SHA-256 są publikowane razem z wydaniem. To kandydat RC, a nie wydanie RTM; zobacz sekcję Ograniczenia poniżej.
+
 ## Funkcje
 
 - **Tryby pracy:** konwersja pojedynczego obrazu, wielu przeciągniętych plików lub całego folderu z kolejką, miniaturami, statusem per plik i podglądem wybranego elementu.
@@ -69,7 +80,7 @@ pwsh tools/publish.ps1 -Phase RC -SelfContained
 
 ## Ograniczenia
 
-- Główny bloker wydania to weryfikacja na fizycznym Windows 11 i Surface Go 2 przy 150% (skalowanie, natywna ramka okna, schowek, wejście). Testy headless nie sprawdzają tych elementów. Lokalne artefakty publikacji RC są przechowywane w `artifacts/`; publiczny plik binarny ani GitHub Release nie są publikowane. Linux nie jest budowany; służy tylko do weryfikacji headless.
+- Główny bloker wydania to weryfikacja na fizycznym Windows 11 i Surface Go 2 przy 150% (skalowanie, natywna ramka okna, schowek, wejście). Testy headless nie sprawdzają tych elementów. Opublikowane paczki wydania to przenośne ZIP-y dla Windows x64 w wariantach framework-dependent i self-contained; RC pozostaje kandydatem przed RTM. Linux nie jest budowany; służy tylko do weryfikacji headless.
 
 ## Dokumentacja
 

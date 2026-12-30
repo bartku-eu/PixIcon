@@ -26,6 +26,17 @@
 | <img src="docs/screenshots/settings-light.png" width="470" alt="Pixicon settings window in the light theme"> | <img src="docs/screenshots/settings-dark.png" width="470" alt="Pixicon settings window in the dark theme"> |
 | <img src="docs/screenshots/size-editor-light.png" width="470" alt="Pixicon size editor in the light theme"> | <img src="docs/screenshots/size-editor-dark.png" width="470" alt="Pixicon size editor in the dark theme"> |
 
+## Releases
+
+Current release: **Pixicon RC · Build 261230007** — [GitHub Releases](https://github.com/bartku-eu/Pixicon/releases)
+
+| Package | Deployment | Requirements |
+| --- | --- | --- |
+| `Pixicon-RC-261230007-windows-x64-framework-dependent.zip` | Framework-dependent | Windows 11 x64 + .NET 10 Desktop Runtime x64 |
+| `Pixicon-RC-261230007-windows-x64-self-contained.zip` | Self-contained | Windows 11 x64; includes the .NET runtime |
+
+Download a ZIP from the Releases page, extract it, and run `Pixicon.Desktop.exe` from the extracted folder. SHA-256 checksums are published with the release. This is an RC candidate, not an RTM release; see Limitations below.
+
 ## Features
 
 - **Modes:** convert a single image, several dropped files or an entire folder with a queue, thumbnails, per-file status and a preview of the selected item.
@@ -69,7 +80,7 @@ pwsh tools/publish.ps1 -Phase RC -SelfContained
 
 ## Limitations
 
-- The main release gate is verification on real Windows 11 and Surface Go 2 at 150% (scaling, native window chrome, clipboard, input). Headless tests do not cover these. Local RC publish output is stored under `artifacts/`; no public binary or GitHub Release is published. Linux is not a build target; it is used for headless verification only.
+- The main release gate is verification on real Windows 11 and Surface Go 2 at 150% (scaling, native window chrome, clipboard, input). Headless tests do not cover these. Published release assets are portable Windows x64 ZIPs in framework-dependent and self-contained variants; the RC remains a pre-RTM candidate. Linux is not a build target; it is used for headless verification only.
 
 ## Documentation
 

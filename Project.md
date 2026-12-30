@@ -299,9 +299,13 @@ export complete icon packages that open correctly in Windows and other tools.
   post-RTM update; Linux is not a current build target.
 - **Development/local artifact:** Windows x64, Release, framework-dependent,
   written by `tools/publish.ps1` under `artifacts/Pixicon-<Phase>-<BuildID>/`.
+  After each successful publish, `tools/rotate_artifacts.py` keeps only the
+  current Build ID and two previous ones (`-self-contained` variants belong
+  to the same Build ID).
 - **Approved RC milestone:** Windows x64 framework-dependent and self-contained
-  variants, each in its own `artifacts/Pixicon-RC-<BuildID>...` folder after
-  explicit owner approval.
+  variants, each in its own `artifacts/milestones/Pixicon-RC-<BuildID>...`
+  folder after explicit owner approval; milestone packages are excluded from
+  automatic rotation.
 - **RTM target:** Windows x64 only, after separate owner approval; production
   version is assigned only at RTM approval.
 - **Deployment variants:** framework-dependent for development/local artifacts;
@@ -309,7 +313,8 @@ export complete icon packages that open correctly in Windows and other tools.
 - **Installer:** none yet.
 - **Auto-update:** none.
 - **Packaging output:** `artifacts/` and CI workflow artifacts only; no
-  `Releases/` folder.
+  `Releases/` folder. Local rotation preserves three newest Build IDs;
+  milestone packages live under `artifacts/milestones/` outside rotation.
 
 ## 11. Supplied assets and references
 
@@ -329,7 +334,7 @@ export complete icon packages that open correctly in Windows and other tools.
 | 1 | Pre-Alpha | Visual template and shell | Done |
 | 2 | Alpha | Initial functionality | Done |
 | 3 | Beta | Feature completion | Done |
-| 4 | RC | Production testing candidate | In progress (Build ID in `build-state.json`) |
+| 4 | RC | Production testing candidate | RC build prepared (`build-state.json`); real-device gate pending |
 | 5 | RTM | Final approved release | Not started |
 
 ## 13. Acceptance criteria
@@ -396,6 +401,10 @@ export complete icon packages that open correctly in Windows and other tools.
   - Trim checkbox placed in Settings (approved fallback after sidebar overflow).
   - No `Releases/` folder — owner decision (2026-12-25) to use `artifacts/` and CI
     workflow artifacts instead.
+  - Local artifact rotation — owner decision (2026-12-30): keep only the current
+    Build ID plus two older ones in `artifacts/`; remove older local builds on
+    every successful publish. Approved milestone packages in
+    `artifacts/milestones/` are excluded from rotation.
 - Migrated/conformant items: root-level EXE package layout with `lang/` (no `App/`
   wrapper), `tests/` and `tools/` in repository, tracked `build-state.json` with
   `YYMMDDNNN` Build IDs, phase + Build ID display (`RC · Build <BuildID>`), fixed

@@ -93,6 +93,15 @@ try {
     $resultRecorded = $true
     Write-BuildLog 'success' $output
     Write-Host "Published artifact: $output"
+
+    try {
+        & $python (Join-Path $PSScriptRoot 'rotate_artifacts.py') --root $root --keep 3 --protect $resolvedId
+        if ($LASTEXITCODE -ne 0) {
+            Write-Warning 'Artifact rotation failed; keeping published artifacts intact.'
+        }
+    } catch {
+        Write-Warning "Artifact rotation failed: $($_.Exception.Message)"
+    }
 } catch {
     if ($outputCreatedByThisRun -and $null -ne $output -and (Test-Path -LiteralPath $output)) {
         Remove-Item -LiteralPath $output -Recurse -Force

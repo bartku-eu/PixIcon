@@ -810,6 +810,74 @@ using (var stateDoc = JsonDocument.Parse(File.ReadAllText(allocatorStatePath)))
 }
 
 // ---------------------------------------------------------------------------
+// Local artifact rotation (current build + two previous Build IDs).
+// ---------------------------------------------------------------------------
+var rotationScript = Path.Combine(FindRepoRoot(), "tools", "rotate_artifacts.py");
+var rotationRoot = Path.Combine(root, "rotation");
+var rotationArtifacts = Path.Combine(rotationRoot, "artifacts");
+Directory.CreateDirectory(rotationArtifacts);
+var rotationBuildIds = new[]
+{
+    "261229001", "261229002", "261229003", "261229004", "261229005"
+};
+foreach (var buildId in rotationBuildIds)
+{
+    var folder = Path.Combine(rotationArtifacts, "Pixicon-RC-" + buildId);
+    Directory.CreateDirectory(folder);
+    File.WriteAllText(Path.Combine(folder, "app.txt"), buildId);
+}
+var rotationVariant = Path.Combine(rotationArtifacts, "Pixicon-RC-261229003-self-contained");
+Directory.CreateDirectory(rotationVariant);
+Directory.CreateDirectory(Path.Combine(rotationArtifacts, "milestones", "Pixicon-RC-261229001"));
+Directory.CreateDirectory(Path.Combine(rotationArtifacts, "unrelated"));
+var rotationLog = Path.Combine(rotationArtifacts, "build-log.txt");
+File.WriteAllText(rotationLog, "log");
+
+var rotationDryRun = RunProcess(python, rotationScript, "--root", rotationRoot, "--dry-run");
+Check("artifact rotation dry-run succeeds", rotationDryRun.Code == 0,
+    $"{rotationDryRun.Code}: {rotationDryRun.StdOut} {rotationDryRun.StdErr}");
+Check("artifact rotation dry-run keeps all directories",
+    rotationBuildIds.All(id => Directory.Exists(Path.Combine(rotationArtifacts, "Pixicon-RC-" + id))) &&
+    Directory.Exists(rotationVariant));
+Check("artifact rotation dry-run reports only old builds",
+    rotationDryRun.StdOut.Contains("Pixicon-RC-261229001") &&
+    rotationDryRun.StdOut.Contains("Pixicon-RC-261229002") &&
+    !rotationDryRun.StdOut.Contains("Pixicon-RC-261229003") &&
+    !rotationDryRun.StdOut.Contains("Pixicon-RC-261229005"),
+    rotationDryRun.StdOut);
+
+var rotationRun = RunProcess(python, rotationScript, "--root", rotationRoot);
+Check("artifact rotation succeeds", rotationRun.Code == 0,
+    $"{rotationRun.Code}: {rotationRun.StdOut} {rotationRun.StdErr}");
+Check("artifact rotation keeps newest three Build IDs",
+    Directory.Exists(Path.Combine(rotationArtifacts, "Pixicon-RC-261229003")) &&
+    Directory.Exists(Path.Combine(rotationArtifacts, "Pixicon-RC-261229004")) &&
+    Directory.Exists(Path.Combine(rotationArtifacts, "Pixicon-RC-261229005")) &&
+    !Directory.Exists(Path.Combine(rotationArtifacts, "Pixicon-RC-261229001")) &&
+    !Directory.Exists(Path.Combine(rotationArtifacts, "Pixicon-RC-261229002")));
+Check("artifact rotation keeps variants of one Build ID together",
+    Directory.Exists(rotationVariant) &&
+    Directory.Exists(Path.Combine(rotationArtifacts, "Pixicon-RC-261229003")));
+Check("artifact rotation ignores logs, milestones and unrelated directories",
+    File.Exists(rotationLog) &&
+    Directory.Exists(Path.Combine(rotationArtifacts, "milestones", "Pixicon-RC-261229001")) &&
+    Directory.Exists(Path.Combine(rotationArtifacts, "unrelated")));
+
+var protectRoot = Path.Combine(root, "rotation-protect");
+var protectArtifacts = Path.Combine(protectRoot, "artifacts");
+foreach (var buildId in new[] { "261230001", "261230002", "261230003", "261230004", "261230005" })
+    Directory.CreateDirectory(Path.Combine(protectArtifacts, "Pixicon-RC-" + buildId));
+var protectRun = RunProcess(python, rotationScript, "--root", protectRoot, "--keep", "2", "--protect", "261230001");
+Check("artifact rotation protects explicitly published Build ID",
+    protectRun.Code == 0 &&
+    Directory.Exists(Path.Combine(protectArtifacts, "Pixicon-RC-261230001")) &&
+    Directory.Exists(Path.Combine(protectArtifacts, "Pixicon-RC-261230004")) &&
+    Directory.Exists(Path.Combine(protectArtifacts, "Pixicon-RC-261230005")) &&
+    !Directory.Exists(Path.Combine(protectArtifacts, "Pixicon-RC-261230002")) &&
+    !Directory.Exists(Path.Combine(protectArtifacts, "Pixicon-RC-261230003")),
+    $"{protectRun.Code}: {protectRun.StdOut} {protectRun.StdErr}");
+
+// ---------------------------------------------------------------------------
 // Localization parity.
 // ---------------------------------------------------------------------------
 static string FindRepoRoot()

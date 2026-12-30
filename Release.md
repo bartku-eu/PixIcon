@@ -465,6 +465,11 @@ Clean conservatively.
 - Use a preview or dry-run for broad cleanup.
 - Preserve final RTM installers, portable ZIPs and prior releases the
   owner wants retained.
+- Project-specific local artifact retention (Pixicon, owner-approved
+  2026-12-30): `artifacts/` keeps only the current local Build ID and two
+  previous Build IDs; `tools/rotate_artifacts.py` removes older local build
+  folders after each successful publish. Approved milestone packages belong
+  under `artifacts/milestones/` and are permanently excluded from rotation.
 
 ## 14. Release report
 

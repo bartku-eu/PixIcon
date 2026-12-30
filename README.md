@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Status: <strong>RC</strong> (Release Candidate) · Build <strong>261229007</strong> · Windows 11 x64 (desktop + Surface Go 2 at 150%)
+  Status: <strong>RC</strong> (Release Candidate) · Build <strong>261230002</strong> · Windows 11 x64 (desktop + Surface Go 2 at 150%)
 </p>
 
 <p align="center">
@@ -44,7 +44,7 @@
 | UI | Avalonia UI, custom window frame and controls |
 | Graphics | SkiaSharp (MIT) |
 | Platform | Windows 11 x64 desktop + Surface Go 2 (150%) |
-| Build | `RC · Build 261229007`, Build ID `YYMMDDNNN` in `build-state.json` |
+| Build | `RC · Build 261230002`, Build ID `YYMMDDNNN` in `build-state.json` |
 | Verification | Release build, automated desktop tests and Avalonia.Headless UI checks on Linux; native Windows / Surface is the release gate |
 
 ## Getting started
@@ -65,11 +65,11 @@ pwsh tools/publish.ps1 -Phase RC
 pwsh tools/publish.ps1 -Phase RC -SelfContained
 ```
 
-`tools/publish.ps1` creates framework-dependent `artifacts/Pixicon-RC-<BuildID>/`; with `-SelfContained` it also produces a self-contained `artifacts/Pixicon-RC-<BuildID>-self-contained/`. Milestone packages and GitHub Releases require explicit owner approval. `Releases/` is no longer used.
+`tools/publish.ps1` creates framework-dependent `artifacts/Pixicon-RC-<BuildID>/`; with `-SelfContained` it also produces a self-contained `artifacts/Pixicon-RC-<BuildID>-self-contained/`. After a successful publish, older local build folders are rotated out so `artifacts/` keeps only the current Build ID and two previous ones (variants of one Build ID count as one build). Milestone packages and GitHub Releases require explicit owner approval; approved milestone packages, when prepared, are stored under `artifacts/milestones/` and excluded from rotation. `Releases/` is no longer used.
 
 ## Limitations
 
-- The main release gate is verification on real Windows 11 and Surface Go 2 at 150% (scaling, native window chrome, clipboard, input). Headless tests do not cover these. The self-contained variant is script-ready but not yet an approved release. Linux is not a build target; it is used for headless verification only.
+- The main release gate is verification on real Windows 11 and Surface Go 2 at 150% (scaling, native window chrome, clipboard, input). Headless tests do not cover these. The RC build is prepared locally in framework-dependent and self-contained variants under `artifacts/`; no public binary or GitHub Release is published. Linux is not a build target; it is used for headless verification only.
 
 ## Documentation
 

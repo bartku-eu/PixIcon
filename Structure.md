@@ -48,6 +48,10 @@ Rules:
 - `build-state.json` is tracked in Git and contains no secrets.
 - `Releases/` is created only when the first approved milestone package
   is prepared. Do not create empty milestone folders.
+- Project-specific exception for Pixicon: `Releases/` is not used. Local
+  build outputs live in ignored `artifacts/`, which retains only the newest
+  Build ID plus two previous ones after each publish; approved milestone
+  packages go under `artifacts/milestones/` and are excluded from rotation.
 - Keep only the folders the project actually needs.
 
 ## 3. Stack layouts

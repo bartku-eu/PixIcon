@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Status: <strong>RC</strong> (Release Candidate) · Build <strong>261229007</strong> · Windows 11 x64 (desktop + Surface Go 2 przy 150%)
+  Status: <strong>RC</strong> (Release Candidate) · Build <strong>261230002</strong> · Windows 11 x64 (desktop + Surface Go 2 przy 150%)
 </p>
 
 <p align="center">
@@ -44,7 +44,7 @@
 | UI | Avalonia UI, własna ramka okna i kontrolki |
 | Grafika | SkiaSharp (MIT) |
 | Platforma | Windows 11 x64 desktop + Surface Go 2 (150%) |
-| Build | `RC · Build 261229007`, Build ID `YYMMDDNNN` w `build-state.json` |
+| Build | `RC · Build 261230002`, Build ID `YYMMDDNNN` w `build-state.json` |
 | Weryfikacja | Release build, automatyczne testy desktopowe i testy UI Avalonia.Headless na Linux; natywny Windows / Surface to bramka wydania |
 
 ## Uruchomienie
@@ -65,11 +65,11 @@ pwsh tools/publish.ps1 -Phase RC
 pwsh tools/publish.ps1 -Phase RC -SelfContained
 ```
 
-`tools/publish.ps1` tworzy framework-dependent `artifacts/Pixicon-RC-<BuildID>/`; z `-SelfContained` dodatkowo wariant self-contained `artifacts/Pixicon-RC-<BuildID>-self-contained/`. Paczki milestonowe i GitHub Releases wymagają jawnej zgody właściciela. `Releases/` nie jest już używane.
+`tools/publish.ps1` tworzy framework-dependent `artifacts/Pixicon-RC-<BuildID>/`; z `-SelfContained` dodatkowo wariant self-contained `artifacts/Pixicon-RC-<BuildID>-self-contained/`. Po udanej publikacji starsze lokalne buildy są usuwane, tak aby w `artifacts/` zostawały tylko aktualny Build ID i dwa poprzednie (warianty jednego Build ID liczą się jako jeden build). Paczki milestonowe i GitHub Releases wymagają jawnej zgody właściciela; zatwierdzone paczki milestonowe są przechowywane w `artifacts/milestones/` i wyłączone z rotacji. `Releases/` nie jest już używane.
 
 ## Ograniczenia
 
-- Główny bloker wydania to weryfikacja na fizycznym Windows 11 i Surface Go 2 przy 150% (skalowanie, natywna ramka okna, schowek, wejście). Testy headless nie sprawdzają tych elementów. Wariant self-contained jest przygotowany skryptem, ale nie jest jeszcze zatwierdzonym wydaniem. Linux nie jest budowany; służy tylko do weryfikacji headless.
+- Główny bloker wydania to weryfikacja na fizycznym Windows 11 i Surface Go 2 przy 150% (skalowanie, natywna ramka okna, schowek, wejście). Testy headless nie sprawdzają tych elementów. Build RC jest przygotowany lokalnie w wariantach framework-dependent i self-contained w `artifacts/`; publiczny plik binarny ani GitHub Release nie są publikowane. Linux nie jest budowany; służy tylko do weryfikacji headless.
 
 ## Dokumentacja
 

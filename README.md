@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Status: <strong>RC</strong> (Release Candidate) · Build <strong>261230002</strong> · Windows 11 x64 (desktop + Surface Go 2 at 150%)
+  Status: <strong>RC</strong> (Release Candidate) · Build <strong>261230007</strong> · Windows 11 x64 (desktop + Surface Go 2 at 150%)
 </p>
 
 <p align="center">
@@ -34,7 +34,7 @@
 - **ICO export:** one multi-size `<name>.ico` (up to 256 px) with full alpha and the largest size written first.
 - **PNG and batch output:** one PNG per selected size; folder export creates `source/` plus only the selected `ico/` and/or `png/` folders (no empty format folders, no `report.txt`), with progress, cancellation and per-file error reporting.
 - **Transparency and scaling:** optional transparent-margin trim, alpha preservation or compositing onto white, aspect-ratio-preserving resampling with filtering.
-- **Preview and UI:** generated-size preview, clipboard image paste (`Ctrl+V`), light/dark/system themes, PL/EN languages, touch-friendly layout for 150% scaling. The compact custom window has a unified title bar (logo/name left, settings gear and window controls right), matching card-style sidebar and queue panels, consistent margins and centered icon buttons.
+- **Preview and UI:** generated-size preview, clipboard image paste (`Ctrl+V`), light/dark/system themes, PL/EN languages, touch-friendly layout for 150% scaling. The compact custom window has a unified title bar (logo/name left, settings gear and window controls right), matching card-style sidebar and queue panels, consistent margins and centered icon buttons. Settings includes the two-pane About panel with separate Version/Build fields, creator BARTKU.EU and website/GitHub links.
 
 ## Tech stack
 
@@ -44,7 +44,7 @@
 | UI | Avalonia UI, custom window frame and controls |
 | Graphics | SkiaSharp (MIT) |
 | Platform | Windows 11 x64 desktop + Surface Go 2 (150%) |
-| Build | `RC · Build 261230002`, Build ID `YYMMDDNNN` in `build-state.json` |
+| Build | `RC · Build 261230007`, Build ID `YYMMDDNNN` in `build-state.json` |
 | Verification | Release build, automated desktop tests and Avalonia.Headless UI checks on Linux; native Windows / Surface is the release gate |
 
 ## Getting started
@@ -69,7 +69,7 @@ pwsh tools/publish.ps1 -Phase RC -SelfContained
 
 ## Limitations
 
-- The main release gate is verification on real Windows 11 and Surface Go 2 at 150% (scaling, native window chrome, clipboard, input). Headless tests do not cover these. The RC build is prepared locally in framework-dependent and self-contained variants under `artifacts/`; no public binary or GitHub Release is published. Linux is not a build target; it is used for headless verification only.
+- The main release gate is verification on real Windows 11 and Surface Go 2 at 150% (scaling, native window chrome, clipboard, input). Headless tests do not cover these. Local RC publish output is stored under `artifacts/`; no public binary or GitHub Release is published. Linux is not a build target; it is used for headless verification only.
 
 ## Documentation
 
@@ -79,4 +79,4 @@ pwsh tools/publish.ps1 -Phase RC -SelfContained
 
 MIT — see [LICENSE](LICENSE). Image processing uses SkiaSharp, licensed under MIT.
 
-© 2026 Bartosz Kuźduba · [github.com/bartku-eu](https://github.com/bartku-eu)
+© 2026 BARTKU.EU · [bartku.eu](https://bartku.eu) · [github.bartku.eu](https://github.bartku.eu)

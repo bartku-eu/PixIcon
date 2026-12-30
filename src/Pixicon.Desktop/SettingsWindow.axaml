@@ -5,7 +5,7 @@
         x:Class="Pixicon.Desktop.SettingsWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="{Binding SettingsWindowTitle}" Icon="/pixicon.ico"
-        Width="440" Height="520" MinWidth="400" MinHeight="500"
+        Width="480" Height="760" MinWidth="440" MinHeight="640"
         CanResize="False" WindowStartupLocation="CenterOwner"
         WindowDecorations="None" ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="42"
         Background="{DynamicResource AppBackground}" TransparencyLevelHint="Transparent" FontFamily="Inter" FontSize="14">
@@ -20,48 +20,133 @@
         </Button>
       </Grid>
 
-      <Grid Grid.Row="1" Margin="22,18,22,20" RowDefinitions="Auto,Auto,Auto,Auto,*,Auto" RowSpacing="12">
-        <StackPanel Spacing="3">
-          <TextBlock Text="{Binding SettingsWindowTitle}" Foreground="{DynamicResource TextPrimary}" FontSize="21" FontWeight="SemiBold" />
-          <TextBlock Text="{Binding SettingsDescription}" Foreground="{DynamicResource TextMuted}" FontSize="12" TextWrapping="Wrap" />
-        </StackPanel>
-
-        <StackPanel Grid.Row="1" Spacing="6">
-          <TextBlock Text="{Binding ThemeLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="12" FontWeight="SemiBold" />
-          <ComboBox ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding PendingThemeOption, Mode=TwoWay}" Height="44" HorizontalAlignment="Stretch">
-            <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
-          </ComboBox>
-        </StackPanel>
-
-        <StackPanel Grid.Row="2" Spacing="6">
-          <TextBlock Text="{Binding LanguageLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="12" FontWeight="SemiBold" />
-          <ComboBox ItemsSource="{Binding LanguageOptions}" SelectedItem="{Binding PendingLanguageOption, Mode=TwoWay}" Height="44" HorizontalAlignment="Stretch">
-            <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
-          </ComboBox>
-        </StackPanel>
-
-        <StackPanel Grid.Row="3" Spacing="4">
-          <CheckBox Content="{Binding TrimTransparentMarginsTitle}" IsChecked="{Binding TrimTransparentMargins}"
-                    ToolTip.Tip="{Binding TrimTransparentMarginsHint}"
-                    AutomationProperties.Name="{Binding TrimTransparentMarginsTitle}"
-                    Foreground="{DynamicResource TextPrimary}" FontSize="12" MinHeight="28" Padding="0" />
-          <TextBlock Text="{Binding TrimTransparentMarginsHint}" Foreground="{DynamicResource TextMuted}"
-                     FontSize="10" TextWrapping="Wrap" Margin="26,0,0,0" />
-        </StackPanel>
-
-        <Border Grid.Row="4" Classes="card" VerticalAlignment="Bottom">
-          <Grid ColumnDefinitions="64,*" ColumnSpacing="14">
-            <Image Source="/pixicon.png" Width="60" Height="60" Stretch="Uniform" VerticalAlignment="Center" />
-            <StackPanel Grid.Column="1" Spacing="5" VerticalAlignment="Center">
-              <TextBlock Text="{Binding AboutTitle}" Foreground="{DynamicResource TextMuted}" FontSize="10" FontWeight="Bold" />
-              <TextBlock Text="{Binding AppName}" Foreground="{DynamicResource AccentPrimary}" FontSize="16" FontWeight="SemiBold" />
-              <TextBlock Text="{Binding CopyrightText}" Foreground="{DynamicResource TextSecondary}" FontSize="11" />
-              <TextBlock Text="{Binding BuildVersionText}" Foreground="{DynamicResource TextMuted}" FontSize="11" />
+      <Grid Grid.Row="1" RowDefinitions="*,Auto">
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="22,18,22,12" Spacing="12">
+            <StackPanel Spacing="3">
+              <TextBlock Text="{Binding SettingsWindowTitle}" Foreground="{DynamicResource TextPrimary}" FontSize="21" FontWeight="SemiBold" />
+              <TextBlock Text="{Binding SettingsDescription}" Foreground="{DynamicResource TextMuted}" FontSize="12" TextWrapping="Wrap" />
             </StackPanel>
-          </Grid>
-        </Border>
 
-        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+            <StackPanel Spacing="6">
+              <TextBlock Text="{Binding ThemeLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="12" FontWeight="SemiBold" />
+              <ComboBox ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding PendingThemeOption, Mode=TwoWay}" Height="44" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+
+            <StackPanel Spacing="6">
+              <TextBlock Text="{Binding LanguageLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="12" FontWeight="SemiBold" />
+              <ComboBox ItemsSource="{Binding LanguageOptions}" SelectedItem="{Binding PendingLanguageOption, Mode=TwoWay}" Height="44" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+              <CheckBox Content="{Binding TrimTransparentMarginsTitle}" IsChecked="{Binding TrimTransparentMargins}"
+                        ToolTip.Tip="{Binding TrimTransparentMarginsHint}"
+                        AutomationProperties.Name="{Binding TrimTransparentMarginsTitle}"
+                        Foreground="{DynamicResource TextPrimary}" FontSize="12" MinHeight="28" Padding="0" />
+              <TextBlock Text="{Binding TrimTransparentMarginsHint}" Foreground="{DynamicResource TextMuted}"
+                         FontSize="10" TextWrapping="Wrap" Margin="26,0,0,0" />
+            </StackPanel>
+
+            <Border Name="AboutPanel" Background="{DynamicResource SurfaceBackground}"
+                    BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1"
+                    CornerRadius="10" ClipToBounds="True">
+              <StackPanel>
+                <Border Name="AboutApplicationPane" Padding="16">
+                  <StackPanel>
+                    <Grid ColumnDefinitions="48,*" ColumnSpacing="12">
+                      <Image Source="/pixicon.png" Width="48" Height="48" Stretch="Uniform" />
+                      <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                        <TextBlock Text="{Binding AppName}" Foreground="{DynamicResource TextPrimary}" FontSize="19" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding AboutTagline}" Foreground="{DynamicResource TextSecondary}" FontSize="11" TextWrapping="Wrap" />
+                      </StackPanel>
+                    </Grid>
+                    <TextBlock Text="{Binding AboutDescription}" Foreground="{DynamicResource TextSecondary}"
+                               FontSize="11.5" LineHeight="17" TextWrapping="Wrap" Margin="0,10,0,0" />
+                    <Border Height="1" Background="{DynamicResource BorderSubtle}" Opacity="0.55" Margin="0,12,0,0" />
+                    <Grid Margin="0,11,0,0" ColumnDefinitions="112,*">
+                      <StackPanel Spacing="1">
+                        <TextBlock Text="{Binding AboutVersionLabel}" Foreground="{DynamicResource TextMuted}" FontSize="9.5" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding AboutVersionValue}" Foreground="{DynamicResource TextPrimary}" FontSize="13" FontWeight="SemiBold" />
+                      </StackPanel>
+                      <StackPanel Grid.Column="1" Spacing="1">
+                        <TextBlock Text="{Binding AboutBuildLabel}" Foreground="{DynamicResource TextMuted}" FontSize="9.5" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding AboutBuildValue}" Foreground="{DynamicResource TextPrimary}" FontSize="13" FontWeight="SemiBold" />
+                      </StackPanel>
+                    </Grid>
+                  </StackPanel>
+                </Border>
+
+                <Border Name="AboutSeparator" Height="1" Background="{DynamicResource BorderSubtle}" />
+
+                <Border Name="AboutCreatorPane" Background="{DynamicResource SurfaceAlt}" CornerRadius="0,0,9,9" Padding="16">
+                  <StackPanel>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                      <TextBlock Text="{Binding AboutCreatorLabel}" Foreground="{DynamicResource TextMuted}" FontSize="9.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+                      <TextBlock Grid.Column="1" Text="{Binding AboutCreatorName}" Foreground="{DynamicResource TextPrimary}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </Grid>
+
+                    <Grid Margin="0,10,0,0" ColumnDefinitions="*,*" ColumnSpacing="7" RowDefinitions="Auto,Auto" RowSpacing="7">
+                      <Button Name="AboutWebsiteButton" Grid.Row="0" Grid.Column="0" Classes="aboutLink" Click="Website_Click"
+                              ToolTip.Tip="{Binding WebsiteUrl}" AutomationProperties.Name="{Binding AboutWebsiteAccessibleName}">
+                        <Grid ColumnDefinitions="14,*,Auto" ColumnSpacing="7">
+                          <Path Classes="aboutIcon stroke" Data="{StaticResource IconGlobe}" Stroke="{DynamicResource AccentPrimary}" />
+                          <TextBlock Grid.Column="1" Text="{Binding AboutWebsiteLabel}" Foreground="{DynamicResource TextPrimary}"
+                                     FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                          <Path Grid.Column="2" Classes="aboutExternal" Data="{StaticResource IconExternal}" />
+                        </Grid>
+                      </Button>
+
+                      <Button Name="AboutGitHubButton" Grid.Row="0" Grid.Column="1" Classes="aboutLink" Click="GitHub_Click"
+                              ToolTip.Tip="{Binding GitHubUrl}" AutomationProperties.Name="{Binding AboutGitHubAccessibleName}">
+                        <Grid ColumnDefinitions="14,*,Auto" ColumnSpacing="7">
+                          <Path Classes="aboutIcon" Data="{StaticResource IconGitHub}" Fill="{DynamicResource AccentPrimary}" />
+                          <TextBlock Grid.Column="1" Text="{Binding AboutGitHubLabel}" Foreground="{DynamicResource TextPrimary}"
+                                     FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                          <Path Grid.Column="2" Classes="aboutExternal" Data="{StaticResource IconExternal}" />
+                        </Grid>
+                      </Button>
+
+                      <Grid Name="AboutFacebookSlot" Grid.Row="1" Grid.Column="0" Height="32"
+                            AutomationProperties.Name="{Binding AboutFacebookLabel}">
+                        <Rectangle RadiusX="7" RadiusY="7" Fill="Transparent" Stroke="{DynamicResource BorderSubtle}"
+                                   StrokeThickness="1" StrokeDashArray="3,2" />
+                        <Grid ColumnDefinitions="14,*,Auto" ColumnSpacing="7" Margin="10,0,9,0">
+                          <Path Classes="aboutIcon" Data="{StaticResource IconFacebook}" Fill="{DynamicResource TextMuted}" Opacity="0.75" />
+                          <TextBlock Grid.Column="1" Text="{Binding AboutFacebookLabel}" Foreground="{DynamicResource TextMuted}"
+                                     FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                          <TextBlock Grid.Column="2" Text="{Binding AboutComingSoon}" Foreground="{DynamicResource TextMuted}"
+                                     FontSize="9" VerticalAlignment="Center" />
+                        </Grid>
+                      </Grid>
+
+                      <Grid Name="AboutXSlot" Grid.Row="1" Grid.Column="1" Height="32"
+                            AutomationProperties.Name="{Binding AboutXLabel}">
+                        <Rectangle RadiusX="7" RadiusY="7" Fill="Transparent" Stroke="{DynamicResource BorderSubtle}"
+                                   StrokeThickness="1" StrokeDashArray="3,2" />
+                        <Grid ColumnDefinitions="14,*,Auto" ColumnSpacing="7" Margin="10,0,9,0">
+                          <Path Classes="aboutIcon" Data="{StaticResource IconX}" Fill="{DynamicResource TextMuted}" Opacity="0.75" />
+                          <TextBlock Grid.Column="1" Text="{Binding AboutXLabel}" Foreground="{DynamicResource TextMuted}"
+                                     FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                          <TextBlock Grid.Column="2" Text="{Binding AboutComingSoon}" Foreground="{DynamicResource TextMuted}"
+                                     FontSize="9" VerticalAlignment="Center" />
+                        </Grid>
+                      </Grid>
+                    </Grid>
+
+                    <Border Height="1" Background="{DynamicResource BorderSubtle}" Margin="0,12,0,0" />
+                    <TextBlock Text="{Binding CopyrightText}" Foreground="{DynamicResource TextMuted}" FontSize="10.5" Margin="0,10,0,0" />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="22,0,22,20" Spacing="10">
           <Button Classes="secondary" Click="Cancel_Click" Height="40" MinHeight="40" Padding="16,0">
             <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
               <Path Classes="buttonIcon" Data="{StaticResource IconClose}" Stroke="{DynamicResource TextPrimary}" />

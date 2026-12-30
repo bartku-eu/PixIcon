@@ -108,5 +108,17 @@
   "status.batchDoneWithErrors": "Exported {0} of {1} images. {2} failed.",
   "status.batchCancelled": "Export cancelled after {0} of {1} images.",
   "status.batchFailed": "Export failed: {0}",
-  "about.copyright": "© {0} Bartku Software"
+  "about.copyright": "© {0} BARTKU.EU",
+  "about.tagline": "Image-to-icon converter",
+  "about.description": "Create complete ICO and PNG icon sets from a single image, multiple files, or entire folders.",
+  "about.version": "VERSION",
+  "about.build": "BUILD",
+  "about.creator": "CREATOR",
+  "about.linkWebsite": "Website",
+  "about.linkWebsiteAccessible": "Website: {0}",
+  "about.linkGithub": "GitHub",
+  "about.linkGithubAccessible": "GitHub: {0}",
+  "about.linkFacebook": "Facebook",
+  "about.linkX": "X",
+  "about.comingSoon": "Coming soon"
 }

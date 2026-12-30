@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Status: <strong>RC</strong> (Release Candidate) · Build <strong>261230002</strong> · Windows 11 x64 (desktop + Surface Go 2 przy 150%)
+  Status: <strong>RC</strong> (Release Candidate) · Build <strong>261230007</strong> · Windows 11 x64 (desktop + Surface Go 2 przy 150%)
 </p>
 
 <p align="center">
@@ -34,7 +34,7 @@
 - **Eksport ICO:** wiele wpisów w jednym pliku `<name>.ico` (do 256 px), z kanałem alfa i największym rozmiarem na początku.
 - **Eksport PNG i paczki:** jeden plik PNG na rozmiar; eksport folderu tworzy `source/` oraz tylko wybrane foldery `ico/` i/lub `png/` (bez pustych folderów formatów i bez `report.txt`), z raportem postępu, anulowaniem i błędami per plik.
 - **Przezroczystość i skalowanie:** opcjonalne przycinanie przezroczystych marginesów, zachowanie lub kompozycja alfa na białym tle, skalowanie z zachowaniem proporcji i wygładzaniem.
-- **Podgląd i interfejs:** podgląd wszystkich wygenerowanych rozmiarów, wklejanie obrazu ze schowka (`Ctrl+V`), motywy jasny/ciemny/systemowy, języki PL/EN, układ przyjazny dotykowi i skalowaniu 150%. Kompaktowe okno ma ujednoliconą belkę (logo i nazwa po lewej, ikona ustawień i przyciski okna po prawej), karty sidebara i kolejki o spójnych stylach, równe marginesy oraz wyśrodkowane ikony w przyciskach.
+- **Podgląd i interfejs:** podgląd wszystkich wygenerowanych rozmiarów, wklejanie obrazu ze schowka (`Ctrl+V`), motywy jasny/ciemny/systemowy, języki PL/EN, układ przyjazny dotykowi i skalowaniu 150%. Kompaktowe okno ma ujednoliconą belkę (logo i nazwa po lewej, ikona ustawień i przyciski okna po prawej), karty sidebara i kolejki o spójnych stylach, równe marginesy oraz wyśrodkowane ikony w przyciskach. Ustawienia zawierają dwuczęściowy panel O aplikacji z osobnymi polami Wersja/Build, twórcą BARTKU.EU oraz linkami do strony i GitHuba.
 
 ## Technologia
 
@@ -44,7 +44,7 @@
 | UI | Avalonia UI, własna ramka okna i kontrolki |
 | Grafika | SkiaSharp (MIT) |
 | Platforma | Windows 11 x64 desktop + Surface Go 2 (150%) |
-| Build | `RC · Build 261230002`, Build ID `YYMMDDNNN` w `build-state.json` |
+| Build | `RC · Build 261230007`, Build ID `YYMMDDNNN` w `build-state.json` |
 | Weryfikacja | Release build, automatyczne testy desktopowe i testy UI Avalonia.Headless na Linux; natywny Windows / Surface to bramka wydania |
 
 ## Uruchomienie
@@ -69,7 +69,7 @@ pwsh tools/publish.ps1 -Phase RC -SelfContained
 
 ## Ograniczenia
 
-- Główny bloker wydania to weryfikacja na fizycznym Windows 11 i Surface Go 2 przy 150% (skalowanie, natywna ramka okna, schowek, wejście). Testy headless nie sprawdzają tych elementów. Build RC jest przygotowany lokalnie w wariantach framework-dependent i self-contained w `artifacts/`; publiczny plik binarny ani GitHub Release nie są publikowane. Linux nie jest budowany; służy tylko do weryfikacji headless.
+- Główny bloker wydania to weryfikacja na fizycznym Windows 11 i Surface Go 2 przy 150% (skalowanie, natywna ramka okna, schowek, wejście). Testy headless nie sprawdzają tych elementów. Lokalne artefakty publikacji RC są przechowywane w `artifacts/`; publiczny plik binarny ani GitHub Release nie są publikowane. Linux nie jest budowany; służy tylko do weryfikacji headless.
 
 ## Dokumentacja
 
@@ -79,4 +79,4 @@ pwsh tools/publish.ps1 -Phase RC -SelfContained
 
 MIT — zobacz [LICENSE](LICENSE). Przetwarzanie obrazów używa SkiaSharp na licencji MIT.
 
-© 2026 Bartosz Kuźduba · [github.com/bartku-eu](https://github.com/bartku-eu)
+© 2026 BARTKU.EU · [bartku.eu](https://bartku.eu) · [github.bartku.eu](https://github.bartku.eu)

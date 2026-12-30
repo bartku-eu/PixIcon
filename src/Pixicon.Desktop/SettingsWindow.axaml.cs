@@ -10,6 +10,9 @@ namespace Pixicon.Desktop;
 
 public partial class SettingsWindow : Window
 {
+    private static readonly Uri WebsiteUri = new("https://bartku.eu");
+    private static readonly Uri GitHubUri = new("https://github.bartku.eu");
+
     public SettingsWindow()
     {
         InitializeComponent();
@@ -61,6 +64,17 @@ public partial class SettingsWindow : Window
 
         var safeRadius = Math.Min(radius, Math.Min(width, height) / 2);
         control.Clip = new RectangleGeometry(new Rect(0, 0, width, height), safeRadius, safeRadius);
+    }
+
+    private void Website_Click(object? sender, RoutedEventArgs e) => OpenUri(WebsiteUri);
+
+    private void GitHub_Click(object? sender, RoutedEventArgs e) => OpenUri(GitHubUri);
+
+    private void OpenUri(Uri uri)
+    {
+        var launcher = TopLevel.GetTopLevel(this)?.Launcher;
+        if (launcher is not null)
+            _ = launcher.LaunchUriAsync(uri);
     }
 
     private void Save_Click(object? sender, RoutedEventArgs e)

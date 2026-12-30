@@ -261,12 +261,25 @@ export complete icon packages that open correctly in Windows and other tools.
 
 ## 8. About and creator information
 
-- **Build/version display:** phase and Build ID in Settings → About, for example
-  `RC · Build 261225002`, sourced from `AssemblyInformationalVersion`.
+- **About panel:** Settings keeps the existing About location and uses one card
+  divided by a 1 DIP separator. At the narrow Settings width (< 560 DIP) the panes
+  stack vertically with a horizontal separator and 16 DIP compact pane padding; the
+  content area scrolls instead of clipping while Cancel/Save stay pinned.
+- **Application pane:** 48 DIP logo, `Pixicon`, tagline, short description and two
+  separate metadata fields: `Version` shows the current phase (`RC`) and `Build`
+  shows the nine-digit Build ID, both read from `AssemblyInformationalVersion`
+  (never hardcoded or combined in one badge).
 - **Technical metadata:** `AssemblyVersion` and `FileVersion` are fixed at
   `1.0.0.0`; the nine-digit Build ID is never placed in numeric assembly fields.
-- **Creator:** Bartku Software (copyright year).
-- **Social/support:** placeholders (inactive) — to be filled.
+- **Creator pane:** localized `Creator`/`Twórca` heading, `BARTKU.EU` (former
+  "BARTKU DEV STUDIO"/Bartku Software naming is retired), links in order Website,
+  GitHub, Facebook, X, and copyright `© {year} BARTKU.EU` pinned at the bottom.
+- **Active links:** `Website` → `https://bartku.eu` and `GitHub` →
+  `https://github.bartku.eu` — clickable buttons opening the system browser, with
+  icon, label, tooltip, accessible name and visible keyboard focus state.
+- **Inactive social links:** `Facebook` and `X` are inactive slots with a dashed
+  border and localized `wkrótce`/`Coming soon` label; no fake URLs are invented.
+  No additional social or support links are shown until real destinations exist.
 
 ## 9. Technology and architecture
 

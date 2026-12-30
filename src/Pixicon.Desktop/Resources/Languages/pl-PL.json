@@ -108,5 +108,17 @@
   "status.batchDoneWithErrors": "Wyeksportowano {0} z {1} obrazów. Błędy: {2}.",
   "status.batchCancelled": "Eksport anulowany po {0} z {1} obrazów.",
   "status.batchFailed": "Eksport nie powiódł się: {0}",
-  "about.copyright": "© {0} Bartku Software"
+  "about.copyright": "© {0} BARTKU.EU",
+  "about.tagline": "Konwerter obrazów na ikony",
+  "about.description": "Twórz kompletne zestawy ikon ICO i PNG z jednego obrazu, wielu plików lub całych folderów.",
+  "about.version": "WERSJA",
+  "about.build": "BUILD",
+  "about.creator": "TWÓRCA",
+  "about.linkWebsite": "Strona",
+  "about.linkWebsiteAccessible": "Strona internetowa: {0}",
+  "about.linkGithub": "GitHub",
+  "about.linkGithubAccessible": "GitHub: {0}",
+  "about.linkFacebook": "Facebook",
+  "about.linkX": "X",
+  "about.comingSoon": "wkrótce"
 }

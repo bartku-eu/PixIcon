@@ -736,6 +736,25 @@ var buildIdFromInfo = informational.Split(' ').Last();
 var metadataVm = new MainWindowViewModel();
 Check("about display phase and build id", metadataVm.BuildVersionText == $"RC · Build {buildIdFromInfo}",
     metadataVm.BuildVersionText);
+Check("about version field is separate phase", metadataVm.AboutVersionLabel == "VERSION" &&
+    metadataVm.AboutVersionValue == "RC", $"{metadataVm.AboutVersionLabel}/{metadataVm.AboutVersionValue}");
+Check("about build field is separate build id", metadataVm.AboutBuildLabel == "BUILD" &&
+    metadataVm.AboutBuildValue == buildIdFromInfo, $"{metadataVm.AboutBuildLabel}/{metadataVm.AboutBuildValue}");
+Check("about creator is BARTKU.EU", metadataVm.AboutCreatorLabel == "CREATOR" &&
+    metadataVm.AboutCreatorName == "BARTKU.EU", $"{metadataVm.AboutCreatorLabel}/{metadataVm.AboutCreatorName}");
+Check("about links order and labels", metadataVm.AboutWebsiteLabel == "Website" &&
+    metadataVm.AboutGitHubLabel == "GitHub" && metadataVm.AboutFacebookLabel == "Facebook" &&
+    metadataVm.AboutXLabel == "X", $"{metadataVm.AboutWebsiteLabel}/{metadataVm.AboutGitHubLabel}/{metadataVm.AboutFacebookLabel}/{metadataVm.AboutXLabel}");
+Check("about website link", metadataVm.WebsiteUrl == "https://bartku.eu" &&
+    metadataVm.AboutWebsiteAccessibleName == "Website: https://bartku.eu",
+    metadataVm.AboutWebsiteAccessibleName);
+Check("about github link", metadataVm.GitHubUrl == "https://github.bartku.eu" &&
+    metadataVm.AboutGitHubAccessibleName == "GitHub: https://github.bartku.eu",
+    metadataVm.AboutGitHubAccessibleName);
+Check("about inactive socials say coming soon", metadataVm.AboutComingSoon == "Coming soon",
+    metadataVm.AboutComingSoon);
+Check("about copyright uses BARTKU.EU", metadataVm.CopyrightText == $"© {DateTime.Now.Year} BARTKU.EU" &&
+    !metadataVm.CopyrightText.Contains("Bartku Software"), metadataVm.CopyrightText);
 metadataVm.Dispose();
 
 var python = OperatingSystem.IsWindows() ? "python" : "python3";
@@ -934,10 +953,26 @@ var requiredKeys = new[]
     "sizeEditor.save",
     "settings.trimMargins", "settings.trimMarginsHint", "button.previewSizes", "preview.title", "preview.subtitle",
     "preview.background", "preview.bg.checker", "preview.bg.light", "preview.bg.dark", "preview.loading",
-    "preview.empty", "preview.error", "status.pasted", "status.pastedQueued", "status.clipboardEmpty", "status.clipboardFailed"
+    "preview.empty", "preview.error", "status.pasted", "status.pastedQueued", "status.clipboardEmpty", "status.clipboardFailed",
+    "about.tagline", "about.description", "about.version", "about.build", "about.creator",
+    "about.linkWebsite", "about.linkWebsiteAccessible", "about.linkGithub", "about.linkGithubAccessible",
+    "about.linkFacebook", "about.linkX", "about.comingSoon", "about.copyright"
 };
 Check("localization has new keys", requiredKeys.All(key => en.ContainsKey(key) && pl.ContainsKey(key)),
     string.Join(",", requiredKeys.Where(key => !en.ContainsKey(key) || !pl.ContainsKey(key))));
+Check("localization about labels are localized",
+    pl["about.version"] == "WERSJA" && pl["about.creator"] == "TWÓRCA" &&
+    pl["about.comingSoon"] == "wkrótce" && pl["about.linkWebsite"] == "Strona",
+    $"{pl["about.version"]}/{pl["about.creator"]}/{pl["about.comingSoon"]}/{pl["about.linkWebsite"]}");
+Check("localization has no old placeholder branding",
+    en.Values.Concat(pl.Values).All(value =>
+        !value.Contains("Bartku Software") && !value.Contains("BARTKU DEV STUDIO") &&
+        !value.Contains("no address", StringComparison.OrdinalIgnoreCase) &&
+        !value.Contains("brak adresu", StringComparison.OrdinalIgnoreCase)),
+    string.Join(" | ", en.Values.Concat(pl.Values).Where(value =>
+        value.Contains("Bartku Software") || value.Contains("BARTKU DEV STUDIO") ||
+        value.Contains("no address", StringComparison.OrdinalIgnoreCase) ||
+        value.Contains("brak adresu", StringComparison.OrdinalIgnoreCase))));
 
 Console.WriteLine(failures == 0 ? "ALL PASS" : $"{failures} FAILURES");
 return failures == 0 ? 0 : 1;

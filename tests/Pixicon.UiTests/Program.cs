@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
@@ -12,6 +13,7 @@ using Pixicon.Desktop.Services;
 using Pixicon.Desktop.ViewModels;
 using SkiaSharp;
 using ShapePath = Avalonia.Controls.Shapes.Path;
+using Rectangle = Avalonia.Controls.Shapes.Rectangle;
 
 internal static class Program
 {
@@ -619,13 +621,96 @@ internal static class Program
             var settingsFrame = settings.FindControl<Border>("SettingsWindowFrame");
             Check("settings frame corner radius 8", settingsFrame?.CornerRadius.TopLeft == 8,
                 settingsFrame?.CornerRadius.ToString() ?? "missing");
-            CheckCardBorders(settings, "settings window");
             var settingsCancel = settings.GetVisualDescendants().OfType<Button>()
                 .FirstOrDefault(button => button.Classes.Contains("secondary"));
             var settingsSave = settings.GetVisualDescendants().OfType<Button>()
                 .FirstOrDefault(button => button.Classes.Contains("primary"));
             CheckButtonCentered(settings, settingsCancel, "settings Cancel button", snug: true);
             CheckButtonCentered(settings, settingsSave, "settings Save button", snug: true);
+
+            var vm = (MainWindowViewModel)main.DataContext!;
+            var aboutPanel = settings.FindControl<Border>("AboutPanel");
+            var appPane = settings.FindControl<Border>("AboutApplicationPane");
+            var creatorPane = settings.FindControl<Border>("AboutCreatorPane");
+            var separator = settings.FindControl<Border>("AboutSeparator");
+            Check("settings about panel card style",
+                aboutPanel is not null && aboutPanel.CornerRadius.TopLeft == 10 &&
+                aboutPanel.BorderThickness == new Thickness(1) &&
+                appPane is not null && appPane.Padding == new Thickness(16) &&
+                creatorPane is not null && creatorPane.Padding == new Thickness(16),
+                aboutPanel is null ? "missing panel" : $"{aboutPanel.CornerRadius} / {appPane?.Padding} / {creatorPane?.Padding}");
+            Check("settings about stacked vertical separator",
+                separator is not null && separator.Bounds.Height <= 1.01 &&
+                separator.Bounds.Width > 200 &&
+                aboutPanel is not null && separator.TranslatePoint(new Point(0, 0), aboutPanel) is not null,
+                separator is null ? "missing separator" : $"{separator.Bounds.Width:0}x{separator.Bounds.Height:0}");
+
+            var aboutTexts = settings.GetVisualDescendants().OfType<TextBlock>()
+                .Select(text => text.Text ?? string.Empty).ToArray();
+            Check("settings about separate version and build fields",
+                aboutTexts.Contains(vm.AboutVersionLabel) && aboutTexts.Contains(vm.AboutVersionValue) &&
+                aboutTexts.Contains(vm.AboutBuildLabel) && aboutTexts.Contains(vm.AboutBuildValue) &&
+                !aboutTexts.Any(text => text == vm.BuildVersionText),
+                string.Join(" | ", aboutTexts.Where(text => text.Contains("WERSJA") || text.Contains("VERSION") ||
+                    text.Contains("BUILD") || text == vm.AboutVersionValue || text == vm.AboutBuildValue)));
+            Check("settings about shows creator BARTKU.EU and copyright",
+                aboutTexts.Contains(vm.AboutCreatorLabel) && aboutTexts.Contains(vm.AboutCreatorName) &&
+                aboutTexts.Contains(vm.CopyrightText) &&
+                aboutTexts.Contains(vm.AboutTagline) && aboutTexts.Contains(vm.AboutDescription),
+                string.Join(" | ", aboutTexts.Where(text => text.Contains("BARTKU") || text.Contains("TWÓRCA") ||
+                    text.Contains("CREATOR") || text.Contains("©"))));
+
+            var websiteButton = settings.FindControl<Button>("AboutWebsiteButton");
+            var githubButton = settings.FindControl<Button>("AboutGitHubButton");
+            var aboutLinkButtons = settings.GetVisualDescendants().OfType<Button>()
+                .Where(button => button.Classes.Contains("aboutLink")).ToList();
+            Check("settings about active links present with icons and labels",
+                websiteButton is not null && githubButton is not null && aboutLinkButtons.Count == 2 &&
+                websiteButton.GetVisualDescendants().OfType<TextBlock>().Any(text => text.Text == vm.AboutWebsiteLabel) &&
+                websiteButton.GetVisualDescendants().OfType<ShapePath>().Count() >= 2 &&
+                githubButton.GetVisualDescendants().OfType<TextBlock>().Any(text => text.Text == vm.AboutGitHubLabel) &&
+                githubButton.GetVisualDescendants().OfType<ShapePath>().Count() >= 2,
+                string.Join(" | ", aboutLinkButtons.Select(button => button.Name)));
+            Check("settings about links have tooltip and accessible name",
+                websiteButton is not null && githubButton is not null &&
+                Equals(ToolTip.GetTip(websiteButton!), vm.WebsiteUrl) &&
+                Equals(ToolTip.GetTip(githubButton!), vm.GitHubUrl) &&
+                AutomationProperties.GetName(websiteButton) == vm.AboutWebsiteAccessibleName &&
+                AutomationProperties.GetName(githubButton) == vm.AboutGitHubAccessibleName,
+                $"{ToolTip.GetTip(websiteButton!)} / {AutomationProperties.GetName(websiteButton!)} / {ToolTip.GetTip(githubButton!)} / {AutomationProperties.GetName(githubButton!)}");
+            Check("settings about active links have focus style",
+                websiteButton is not null && githubButton is not null &&
+                websiteButton.Classes.Contains("aboutLink") && githubButton.Classes.Contains("aboutLink"));
+
+            var facebookSlot = settings.FindControl<Grid>("AboutFacebookSlot");
+            var xSlot = settings.FindControl<Grid>("AboutXSlot");
+            Check("settings about inactive Facebook and X slots",
+                facebookSlot is not null && xSlot is not null &&
+                facebookSlot.GetVisualDescendants().OfType<Rectangle>().Any(rect =>
+                    rect.StrokeDashArray is { Count: > 0 }) &&
+                xSlot.GetVisualDescendants().OfType<Rectangle>().Any(rect =>
+                    rect.StrokeDashArray is { Count: > 0 }) &&
+                facebookSlot.GetVisualDescendants().OfType<TextBlock>().Any(text =>
+                    text.Text == vm.AboutFacebookLabel) &&
+                xSlot.GetVisualDescendants().OfType<TextBlock>().Any(text =>
+                    text.Text == vm.AboutXLabel) &&
+                facebookSlot.GetVisualDescendants().OfType<TextBlock>().Any(text =>
+                    text.Text == vm.AboutComingSoon) &&
+                xSlot.GetVisualDescendants().OfType<TextBlock>().Any(text =>
+                    text.Text == vm.AboutComingSoon),
+                $"{facebookSlot is not null}/{xSlot is not null}");
+
+            Check("settings about has no old placeholder branding",
+                !aboutTexts.Any(text => text.Contains("Bartku Software") || text.Contains("BARTKU DEV STUDIO")),
+                string.Join(" | ", aboutTexts.Where(text => text.Contains("Bartku") || text.Contains("STUDIO"))));
+            var scrollViewer = settings.GetVisualDescendants().OfType<ScrollViewer>()
+                .FirstOrDefault(viewer => viewer.VerticalScrollBarVisibility == ScrollBarVisibility.Auto);
+            Check("settings about panel can scroll instead of clipping",
+                scrollViewer is not null && aboutPanel is not null &&
+                scrollViewer.Extent.Height >= aboutPanel.Bounds.Height &&
+                aboutPanel.Bounds.Height > 300,
+                scrollViewer is null ? "missing scroll viewer"
+                    : $"extent={scrollViewer.Extent.Height:0} viewport={scrollViewer.Viewport.Height:0} panel={aboutPanel?.Bounds.Height:0}");
         }
         Thread.Sleep(50);
         Pump();

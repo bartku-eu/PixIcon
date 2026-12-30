@@ -28,14 +28,14 @@
 
 ## Wydania
 
-Aktualne wydanie: **Pixicon RC · Build 261230007** — [GitHub Releases](https://github.com/bartku-eu/Pixicon/releases)
+Aktualne wydanie: **[Pixicon RC · Build 261230007](https://github.com/bartku-eu/Pixicon/releases/tag/rc-261230007)** — [wszystkie wydania](https://github.com/bartku-eu/Pixicon/releases)
 
-| Paczka | Tryb wdrożenia | Wymagania |
+| Paczka (kliknij, aby pobrać) | Tryb wdrożenia | Wymagania |
 | --- | --- | --- |
-| `Pixicon-RC-261230007-windows-x64-framework-dependent.zip` | Framework-dependent | Windows 11 x64 + .NET 10 Desktop Runtime x64 |
-| `Pixicon-RC-261230007-windows-x64-self-contained.zip` | Self-contained | Windows 11 x64; zawiera środowisko .NET |
+| [`Pixicon-RC-261230007-windows-x64-framework-dependent.zip`](https://github.com/bartku-eu/Pixicon/releases/download/rc-261230007/Pixicon-RC-261230007-windows-x64-framework-dependent.zip) | Framework-dependent | Windows 11 x64 + .NET 10 Desktop Runtime x64 |
+| [`Pixicon-RC-261230007-windows-x64-self-contained.zip`](https://github.com/bartku-eu/Pixicon/releases/download/rc-261230007/Pixicon-RC-261230007-windows-x64-self-contained.zip) | Self-contained | Windows 11 x64; zawiera środowisko .NET |
 
-Pobierz ZIP ze strony wydań, rozpakuj i uruchom `Pixicon.Desktop.exe` z rozpakowanego folderu. Sumy kontrolne SHA-256 są publikowane razem z wydaniem. To kandydat RC, a nie wydanie RTM; zobacz sekcję Ograniczenia poniżej.
+Kliknij nazwę paczki powyżej, aby bezpośrednio pobrać ZIP z tego wydania. Rozpakuj archiwum i uruchom `Pixicon.Desktop.exe` z rozpakowanego folderu. [Sumy kontrolne SHA-256](https://github.com/bartku-eu/Pixicon/releases/download/rc-261230007/SHA256SUMS.txt) są publikowane razem z wydaniem. To kandydat RC, a nie wydanie RTM; zobacz sekcję Ograniczenia poniżej.
 
 ## Funkcje
 

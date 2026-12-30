@@ -28,14 +28,14 @@
 
 ## Releases
 
-Current release: **Pixicon RC · Build 261230007** — [GitHub Releases](https://github.com/bartku-eu/Pixicon/releases)
+Current release: **[Pixicon RC · Build 261230007](https://github.com/bartku-eu/Pixicon/releases/tag/rc-261230007)** — [all releases](https://github.com/bartku-eu/Pixicon/releases)
 
-| Package | Deployment | Requirements |
+| Package (click to download) | Deployment | Requirements |
 | --- | --- | --- |
-| `Pixicon-RC-261230007-windows-x64-framework-dependent.zip` | Framework-dependent | Windows 11 x64 + .NET 10 Desktop Runtime x64 |
-| `Pixicon-RC-261230007-windows-x64-self-contained.zip` | Self-contained | Windows 11 x64; includes the .NET runtime |
+| [`Pixicon-RC-261230007-windows-x64-framework-dependent.zip`](https://github.com/bartku-eu/Pixicon/releases/download/rc-261230007/Pixicon-RC-261230007-windows-x64-framework-dependent.zip) | Framework-dependent | Windows 11 x64 + .NET 10 Desktop Runtime x64 |
+| [`Pixicon-RC-261230007-windows-x64-self-contained.zip`](https://github.com/bartku-eu/Pixicon/releases/download/rc-261230007/Pixicon-RC-261230007-windows-x64-self-contained.zip) | Self-contained | Windows 11 x64; includes the .NET runtime |
 
-Download a ZIP from the Releases page, extract it, and run `Pixicon.Desktop.exe` from the extracted folder. SHA-256 checksums are published with the release. This is an RC candidate, not an RTM release; see Limitations below.
+Click a package name above to download the ZIP directly from this release. Extract it and run `Pixicon.Desktop.exe` from the extracted folder. [SHA-256 checksums](https://github.com/bartku-eu/Pixicon/releases/download/rc-261230007/SHA256SUMS.txt) are published with the release. This is an RC candidate, not an RTM release; see Limitations below.
 
 ## Features
 
